@@ -16,8 +16,10 @@ def records(name):
 
 
 def draw():
-    models = {r['model_key']: r['model_label']
-              for r in records('models')}
+    configs = records('models')
+    models = {r['model_key']: r['model_label'] for r in configs}
+    harness = {r['model_key']: r['harness'] for r in configs}
+    display = {'codex': 'Codex', 'claude-code': 'Claude Code'}
     tasks = records('tasks')
     questions = [r['question'] for r in tasks]
     trials = records('trials')
@@ -29,6 +31,9 @@ def draw():
             or not set(scores.values()) <= {0, 1}):
         raise ValueError('Expected exactly one binary result per model and task')
 
+    if len(configs) != 10 or any(r['harness'] != harness[r['model_key']] for r in trials):
+        raise ValueError('Harnesses in the model and trial tables must agree')
+
     totals = {m: sum(scores[m, q] for q in questions) for m in models}
     order = sorted(models, key=lambda m: (-totals[m], m))
     columns = [sum(scores[m, q] for m in models) for q in questions]
@@ -36,7 +41,8 @@ def draw():
     # The Illustrator layout contains outlined lettering and no score marks.
     # Guard its printed labels and margins before filling in the 400 circles.
     frame = LAYOUT.read_text(encoding='utf-8')
-    labels = ' '.join(f'{models[m]} passed {totals[m]} of 40.' for m in order)
+    labels = ' '.join(f'{models[m]} ({display[harness[m]]}) passed {totals[m]} of 40.'
+                      for m in order)
     total = sum(columns)
     summary = f'Overall, {total} of 400 evaluations passed ({total / 4:.2f}%). {labels}'
     slot = '<!-- Passes by task: ' + ' '.join(map(str, columns)) + ' -->'
@@ -50,11 +56,11 @@ def draw():
         lines.append(f'\t<g id="{name.replace(" ", "_")}">')
         y = 155 + 41.8 * i
         for j, q in enumerate(questions):
-            x = 293 + 21.8 * j + 8 * (j // 5)
+            x = 453 + 21.8 * j + 8 * (j // 5)
             score = scores[model, q]
             ident = f'M{i+1:02}_x5F_T{q}_x5F_S{score}'
             verdict = 'Passed' if score else 'Did not pass'
-            title = f'{name} / Task {q} / {verdict}'
+            title = f'{name} / {display[harness[model]]} / Task {q} / {verdict}'
             if score:
                 style = 'fill="#883629"'
                 radius = '7.76'

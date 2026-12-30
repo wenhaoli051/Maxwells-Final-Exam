@@ -26,22 +26,9 @@ The last command runs a small numerical example inside an isolated Harbor contai
 
 Each model contributes one result per task. The models passed **87 of 400 evaluations (21.75%)**. On 11 tasks, none of the models passed. See the summaries by [model](results/by_model.csv), [task](results/by_task.csv) and [dimension](results/by_dimension.csv).
 
-| Model | Tasks passed | Pass rate |
-|---|---:|---:|
-| GPT-6.2 Astra | 24/40 | 60.0% |
-| Claude Fable 5.2 | 15/40 | 37.5% |
-| Claude Opus 5.5 | 15/40 | 37.5% |
-| Gemini 4 Carbon | 12/40 | 30.0% |
-| GPT-6.2 Sol | 10/40 | 25.0% |
-| DeepSeek V4.1 Flash | 3/40 | 7.5% |
-| Kimi K3.1 Pro | 3/40 | 7.5% |
-| Hunyuan Hy4 | 2/40 | 5.0% |
-| Qwen4 Max | 2/40 | 5.0% |
-| MiniMax M3.1 Flash | 1/40 | 2.5% |
+![Results for ten models on 40 tasks, with the harness, pass count and pass rate for each model. Filled red circles mark passes and open grey circles mark failures.](results/matrix.svg)
 
-![Results by task for ten models. Dark red filled circles denote passes and open gray circles denote failures.](results/matrix.svg)
-
-The matrix follows tasks 1–40 in [catalogue order](CATALOG.md). Each row represents a model. The bottom row counts the models that passed each task.
+The two Claude models used Claude Code. The other eight used Codex. Columns follow the [task catalogue](CATALOG.md) from 1 to 40. The bottom row counts how many models passed each task.
 
 The [trial table](results/trials.csv) contains one final decision (`effective_score`) per model and task, along with timing, token usage and concise review summaries. A score of 1 means the model passed. A score of 0 means it did not pass. The [evaluation protocol](PROTOCOL.md) explains the fields and how we compute pass rates.
 
