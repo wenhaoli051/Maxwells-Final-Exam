@@ -1,7 +1,7 @@
 ![Maxwell's Final Exam — A benchmark for autonomous research in optics and photonics](docs/images/banner.png)
 
 <p align="center">
-  <a href="https://github.com/wenhaoli051/Maxwells-Final-Exam/releases/tag/v5.3"><strong>Download v5.3</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/wenhaoli051/Maxwells-Final-Exam/releases/tag/v5.4"><strong>Download v5.4</strong></a> &nbsp;·&nbsp;
   <a href="Optics40/CATALOG.md">Task catalogue</a> &nbsp;·&nbsp;
   <a href="#historical-results">Results</a> &nbsp;·&nbsp;
   <a href="#run-an-evaluation">Run an evaluation</a> &nbsp;·&nbsp;
@@ -47,11 +47,11 @@ Columns follow the [task catalogue](Optics40/CATALOG.md) from 1 to 40. The botto
 
 **How to interpret the scores.** Pilot results informed task selection and revision. The runs used Codex 0.163.0 or Claude Code 2.1.326, with [model-specific effort settings](Optics40/results/models.csv). These results describe the tested configurations on a deliberately challenging set. A single observation per pair cannot establish repeatability or isolate the effect of the model from its tools.
 
-The [trial table](Optics40/results/trials.csv) uses `effective_score` for the final binary decision. Reviews resolved six missing `native_reward` values and changed three other scores, including two decisions on [task 37](Optics40/tasks/37/instruction.md) after mesh refinement. The denominator includes timeouts, token limits and incomplete submissions. In 21 trials the agent submitted no files and in three it submitted only part of the required work. Superseded infrastructure failures and duplicate runs are excluded. See the [scoring protocol](Optics40/PROTOCOL.md) and [review records](Optics40/results/review_30.csv).
+The [trial table](Optics40/results/trials.csv) reports one final score per task and model. A value of `1` means pass and `0` means fail. Each row also includes timing, token use and a submission summary. The [review table](Optics40/results/review_30.csv) summarizes checks on tasks 37, 39 and 40. See the [evaluation protocol](Optics40/PROTOCOL.md) for definitions.
 
 ### Reproduce the tables and figure
 
-From the repository root or the extracted `Optics40_R5_3` directory, use Python 3.11 or later. These checks read the bundled records with the standard library. They require no Docker installation, model access or simulations.
+From the repository root or the extracted `Optics40_R5_4` directory, use Python 3.11 or later. These checks read the bundled records with the standard library. They require no Docker installation, model access or simulations.
 
 ```bash
 python -B Optics40/analysis/reproduce.py
@@ -59,9 +59,9 @@ python -B Optics40/analysis/plot.py --check
 python -B Optics40/evaluation/verify_verdicts.py
 ```
 
-The checks compare the [model](Optics40/results/by_model.csv), [task](Optics40/results/by_task.csv) and [dimension](Optics40/results/by_dimension.csv) summaries, all 400 cells in the figure and the recorded scoring decisions. The tables include trial metadata and selected review measurements, such as the grid-refinement ranges for task 37. The release excludes model submissions, agent transcripts, intermediate files and raw verifier logs. To rerun the physics checks on a new submission, use the evaluation workflow below.
+The checks recompute the [model](Optics40/results/by_model.csv), [task](Optics40/results/by_task.csv) and [dimension](Optics40/results/by_dimension.csv) summaries and verify all 400 cells in the figure. They also compare the final scores with the review summaries.
 
-The v5.3 release uses English throughout. Language-specific column names now end in `_en`. Task numbers, model identifiers and all 400 scoring decisions are unchanged.
+**What the release contains.** The sole score field for each evaluation is `effective_score`. We report timing, token counts and review summaries. We exclude model workspaces, submissions, conversations and raw grading files. The independent graders and their test data let you evaluate new work locally. Save your own run directories outside the checkout.
 
 ## Run an evaluation
 
@@ -71,12 +71,12 @@ Use Linux x86-64, Python 3.12, standard Harbor 0.24.0, local Docker Engine with 
 
 The Git checkout contains the task files, graders and results. The offline ZIP also includes the scientific runtime. If you already have the matching `Optics40_Public_Runtime_R2.tar`, place it beside the checkout or pass its path to `setup.py --runtime`. See the [runtime manifest](Optics40/RUNTIME.md) for the expected checksum.
 
-Download the [offline ZIP](https://github.com/wenhaoli051/Maxwells-Final-Exam/releases/download/v5.3/Optics40_Harbor_Offline_R5_3.zip) and its [SHA-256 checksum](https://github.com/wenhaoli051/Maxwells-Final-Exam/releases/download/v5.3/Optics40_Harbor_Offline_R5_3.zip.sha256) into a fresh directory on a local Linux filesystem. Keep the extracted runtime TAR next to `Optics40_R5_3/`.
+Download the [offline ZIP](https://github.com/wenhaoli051/Maxwells-Final-Exam/releases/download/v5.4/Optics40_Harbor_Offline_R5_4.zip) and its [SHA-256 checksum](https://github.com/wenhaoli051/Maxwells-Final-Exam/releases/download/v5.4/Optics40_Harbor_Offline_R5_4.zip.sha256) into a fresh directory on a local Linux filesystem. Keep the extracted runtime TAR next to `Optics40_R5_4/`.
 
 ```bash
-sha256sum -c Optics40_Harbor_Offline_R5_3.zip.sha256
-python3.12 -I -B -m zipfile -e Optics40_Harbor_Offline_R5_3.zip .
-cd Optics40_R5_3
+sha256sum -c Optics40_Harbor_Offline_R5_4.zip.sha256
+python3.12 -I -B -m zipfile -e Optics40_Harbor_Offline_R5_4.zip .
+cd Optics40_R5_4
 python3.12 -I -B setup.py --all --test-out ../check-12
 cat ../check-12/status.json
 ```

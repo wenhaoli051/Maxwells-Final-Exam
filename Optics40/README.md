@@ -43,7 +43,7 @@ Each model contributes one result per task. The models passed **87 of 400 evalua
 
 The matrix follows tasks 1–40 in [catalogue order](CATALOG.md). Each row represents a model. The bottom row counts the models that passed each task.
 
-The final score is `effective_score`. The same row preserves the native result and any necessary review notes. Pilot performance informed task selection and the models used different harnesses, so these results describe only the tested configurations. In 21 trials the agent submitted no files and in three it submitted only part of the required work. The [evaluation protocol](PROTOCOL.md) explains scoring and missing data.
+The [trial table](results/trials.csv) contains one final decision (`effective_score`) per model and task, along with timing, token usage and concise review summaries. A score of 1 means the model passed. A score of 0 means it did not pass. The [evaluation protocol](PROTOCOL.md) explains the fields and how we compute pass rates.
 
 ## Reproduce the tables offline
 

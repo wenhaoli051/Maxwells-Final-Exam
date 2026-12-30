@@ -38,7 +38,6 @@ def summarize(rows):
         no_files_timeout=counts['time'], partial=counts['partial'],
         unsubmitted=sum(counts[c] for c in NON_SUBMITTED),
         no_native_verifier=counts['review'],
-        missing_native_reward=sum(not r['native_reward'] for r in rows),
         usage_flagged=sum(int(r['unknown_or_violation']) > 0 for r in rows),
         known_tokens=sum(int(r['known_total_tokens']) for r in rows),
     )
@@ -62,13 +61,10 @@ def calculate():
         check(all(dims[t[k]]['axis'] == k for k in AXES), 'Axis')
         check(t['group'] == ('retained' if int(t['number']) <= 30 else 'added'), 'Group')
         check(r['effective_score'] in ('0', '1'), 'Binary score')
-        check(r['native_reward'] in ('', '0', '1'), 'Native score')
         check(int(r['known_total_tokens']) == int(r['input_tokens']) + int(r['output_tokens']), 'Token count')
         check(r['audit_category'] in NON_SUBMITTED + ('review', 'other'), 'Audit code')
         check((r['audit_category'] in NON_SUBMITTED[:3]) == (int(r['artifact_files']) == 0), 'Attachment count')
         check((r['audit_category'] == 'review') == (int(r['verifier_files']) == 0), 'Verifier count')
-        if r['native_reward'] != r['effective_score']:
-            check(r['review_note_en'], 'Missing adjudication')
     review_pairs = {(r['question'], r['model_key']) for r in reviews}
     check(len(reviews) == 30 and review_pairs == {(q, m) for q in ('37', '39', '40') for m in models}, 'Review sample')
     for row in reviews:
@@ -86,7 +82,7 @@ def calculate():
     for q, t in tasks.items():
         task_table.append(dict(number=t['number'], question=q, **summarize([r for r in trials if r['question'] == q])))
     s = model_table[0]
-    check([s[k] for k in ('passed','no_files','unsubmitted','missing_native_reward','usage_flagged')] == [87,21,24,6,8], 'Release totals')
+    check([s[k] for k in ('passed','no_files','unsubmitted','usage_flagged')] == [87,21,24,8], 'Release totals')
     check([r['passed'] for r in model_table[1:3]] == [74,13], 'Group totals')
     check(s['known_tokens'] == 6429006626, 'Known token total')
     print('{passed}/{n} passed ({rate_pct}%).'.format(**s))

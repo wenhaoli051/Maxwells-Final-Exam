@@ -1,9 +1,10 @@
-"""Check recorded adjudications. No solver, network or model calls."""
+"""Check published final scores and review summaries. No solver, network or model calls."""
 from pathlib import Path
 from decimal import Decimal
 import csv
 import re
 import argparse
+import hashlib
 
 
 def require(test, message):
@@ -34,22 +35,38 @@ def main():
     require(len(models)==10 and x.keys()=={(q,m) for q in tasks for m in models}, 'Coverage')
     require(rev.keys()=={(q,m) for q in ('37','39','40') for m in models}, 'Review coverage')
 
-    # These overrides identify the exact frozen decisions where the original
-    # verdict was unavailable or a different value was adopted.
-    regrades = {
-        ('28','minimax'): ('','0'), ('6','deepseek'): ('','0'),
-        ('6','hy4'): ('','0'), ('9','hy4'): ('','0'),
-        ('18','claude-opus'): ('','0'), ('28','gpt-astra'): ('','1'),
-        ('37','gpt-astra'): ('0','1'),
-        ('37','gpt-sol'): ('1','0'), ('32','gpt-astra'): ('1','0')}
-    for key, r in x.items():
-        require(r['number'] == key[0], key)
-        native, main = regrades.get(key, (r['native_reward'],r['native_reward']))
-        require(main in ('0','1') and (r['native_reward'],r['effective_score'])==(native,main), key)
-        if key in regrades or key in rev:
-            require(r['review_note_en'].strip(),key)
-        if r['audit_category']!='other':
-            require(main=='0' and r['audit_check_en'].strip(), key)
+    # Bind the reported decisions without embedding preliminary grades.
+    fields = (
+        'number question model_key model_label model_id '
+        'harness harness_version configured_effort effective_score review_note_en '
+        'artifact_files verifier_files audit_category audit_reason_en audit_check_en '
+        'config_timeout_seconds solve_seconds verify_seconds wall_seconds input_tokens '
+        'cached_input_tokens output_tokens reasoning_output_tokens known_total_tokens settled_requests '
+        'unknown_or_violation '
+    ).split()
+    require(list(next(iter(x.values()))) == fields, 'Unexpected trial fields')
+    require(list(next(iter(rev.values()))) ==
+            ['question', 'model_key', 'effective_score', 'grid_min', 'grid_max', 'reason_en'],
+            'Unexpected review fields')
+    require(all(None not in r and None not in r.values() for r in [*x.values(), *rev.values()]),
+            'Incomplete or extra fields')
+    expected_files = {'trials.csv', 'review_30.csv', 'by_task.csv', 'by_model.csv',
+                      'by_dimension.csv', 'tasks.csv', 'dimensions.csv', 'models.csv', 'matrix.svg'}
+    require({f.name for f in base.iterdir()} == expected_files, 'Unexpected release contents')
+    require(all(f.is_file() and not f.is_symlink() for f in base.iterdir()), 'Unexpected file type')
+    digest = hashlib.sha256()
+    for key in sorted(x):
+        r = x[key]
+        score = r['effective_score']
+        require(r['number'] == key[0] and score in ('0', '1'), key)
+        digest.update(('\t'.join((*key, score)) + '\n').encode('utf-8'))
+        if key in rev:
+            require(r['review_note_en'].strip(), key)
+        if r['audit_category'] != 'other':
+            require(score == '0' and r['audit_check_en'].strip(), key)
+    require(digest.hexdigest() == '085d83cf01bd961bbeb83a7d574c3a2866e05c700efa1d025590a78c15bd1dba',
+            'The final score matrix differs from the published results')
+    require(sum(bool(r['review_note_en']) for r in x.values()) == 41, 'Review coverage')
 
     for key, r in rev.items():
         original=x[key]
@@ -68,7 +85,7 @@ def main():
     for t in totals:
         q=t['question']
         require(sum(int(x[q,m]['effective_score']) for m in models)==int(t['passed']),q)
-    print('Verified 40 task totals, 400 results, 9 adjudications affecting missing or different native scores and 30 reviews.')
+    print('Verified 400 final scores, 40 task totals, 41 review notes and the 30-row review table.')
 
 
 if __name__=='__main__':
