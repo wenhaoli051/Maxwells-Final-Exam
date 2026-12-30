@@ -24,22 +24,24 @@ python3.12 -B lab.py demo Q30 --out ../optics40-trials
 
 ## 评测结果
 
-每个模型和题目组合只计一份采纳记录。累计通过 **87 / 400（21.75%）**。完整汇总见 [分模型](results/by_model.csv)、[分任务](results/by_task.csv) 和 [分维度](results/by_dimension.csv)。
+10 个模型分别作答全部 40 道题，每个模型在每道题上只计一次结果。400 次评测共通过 **87 次（21.75%）**。有 11 道题没有模型通过。详见[分模型](results/by_model.csv)、[分任务](results/by_task.csv)和[分维度](results/by_dimension.csv)统计。
 
 | 模型 | 通过题数 | 通过率 |
 |---|---:|---:|
-| GPT-6.2 Astra | 24 / 40 | 60.0% |
-| Claude Opus 5.5 | 15 / 40 | 37.5% |
-| Claude Fable 5.2 | 15 / 40 | 37.5% |
-| Gemini 4 Carbon | 12 / 40 | 30.0% |
-| GPT-6.2 Sol | 10 / 40 | 25.0% |
-| DeepSeek V4.1 Flash | 3 / 40 | 7.5% |
-| Kimi K3.1 Pro | 3 / 40 | 7.5% |
-| Qwen4 Max | 2 / 40 | 5.0% |
-| 混元 Hy4 | 2 / 40 | 5.0% |
-| MiniMax M3.1 Flash | 1 / 40 | 2.5% |
+| GPT-6.2 Astra | 24/40 | 60.0% |
+| Claude Fable 5.2 | 15/40 | 37.5% |
+| Claude Opus 5.5 | 15/40 | 37.5% |
+| Gemini 4 Carbon | 12/40 | 30.0% |
+| GPT-6.2 Sol | 10/40 | 25.0% |
+| DeepSeek V4.1 Flash | 3/40 | 7.5% |
+| Kimi K3.1 Pro | 3/40 | 7.5% |
+| 混元 Hy4 | 2/40 | 5.0% |
+| Qwen4 Max | 2/40 | 5.0% |
+| MiniMax M3.1 Flash | 1/40 | 2.5% |
 
-![10 个模型在 40 道题上的逐题结果](results/matrix.svg)
+![10 个模型在各题上的结果。暗红实心圆表示通过，灰色空心圆表示未通过。](results/matrix.svg)
+
+矩阵按[任务目录](CATALOG.md)中的 01–40 编号排列。每行对应一个模型，最下方一行列出每道题有多少个模型通过。
 
 `effective_score` 是正式计分字段。原生结果和必要的复核说明保存在同一行。选题过程参考过模型表现，各模型使用的工具框架也有差异，结果仅描述这组测试。21 次没有留下答卷文件，另有 3 次文件未交齐。读者可在 [统计口径](PROTOCOL.md) 中核对计分及缺失情况。
 

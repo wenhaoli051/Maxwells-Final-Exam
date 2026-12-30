@@ -26,22 +26,24 @@ The [task catalogue](Optics40/CATALOG.md) uses the codes above. For example, the
 
 ## Historical results
 
-Ten model and harness configurations each attempted the same 40 tasks. The dataset retains one result per pair, with **87 passes in 400 evaluations (21.75%)**. The first 30 tasks come from the initial collection. Ten additional tasks extend the benchmark. Across the two groups, 11 tasks had no passes.
+We evaluated ten models on the same 40 tasks, counting one result per model and task. Overall, **87 of 400 evaluations (21.75%)** passed. On 11 tasks, none of the models passed.
 
-| Model | Harness | Retained (30) | Added (10) | Passed (40) | Pass rate |
-| --- | --- | ---: | ---: | ---: | ---: |
-| GPT-6.2 Astra | Codex | 22 | 2 | 24 | 60.0% |
-| Claude Fable 5.2 | Claude Code | 11 | 4 | 15 | 37.5% |
-| Claude Opus 5.5 | Claude Code | 14 | 1 | 15 | 37.5% |
-| Gemini 4 Carbon | Codex | 9 | 3 | 12 | 30.0% |
-| GPT-6.2 Sol | Codex | 7 | 3 | 10 | 25.0% |
-| DeepSeek V4.1 Flash | Codex | 3 | 0 | 3 | 7.5% |
-| Kimi K3.1 Pro | Codex | 3 | 0 | 3 | 7.5% |
-| Hunyuan Hy4 | Codex | 2 | 0 | 2 | 5.0% |
-| Qwen4 Max | Codex | 2 | 0 | 2 | 5.0% |
-| MiniMax M3.1 Flash | Codex | 1 | 0 | 1 | 2.5% |
+| Model | Harness | Tasks passed | Pass rate |
+| --- | --- | ---: | ---: |
+| GPT-6.2 Astra | Codex | 24/40 | 60.0% |
+| Claude Fable 5.2 | Claude Code | 15/40 | 37.5% |
+| Claude Opus 5.5 | Claude Code | 15/40 | 37.5% |
+| Gemini 4 Carbon | Codex | 12/40 | 30.0% |
+| GPT-6.2 Sol | Codex | 10/40 | 25.0% |
+| DeepSeek V4.1 Flash | Codex | 3/40 | 7.5% |
+| Kimi K3.1 Pro | Codex | 3/40 | 7.5% |
+| Hunyuan Hy4 | Codex | 2/40 | 5.0% |
+| Qwen4 Max | Codex | 2/40 | 5.0% |
+| MiniMax M3.1 Flash | Codex | 1/40 | 2.5% |
 
-![Passes by model and task. Green cells mark passes. Columns 01–30 are retained tasks and 31–40 are additions.](Optics40/results/matrix.svg)
+![Results by task for ten models. A filled red circle marks a pass and an open grey circle marks a failed attempt.](Optics40/results/matrix.svg)
+
+Columns follow the [task catalogue](Optics40/CATALOG.md) from 01 to 40. The bottom row shows how many models passed each task.
 
 **How to interpret the scores.** Pilot results informed task selection and revision. The runs used Codex 0.163.0 or Claude Code 2.1.326, with [model-specific effort settings](Optics40/results/models.csv). These results describe the tested configurations on a deliberately challenging set. A single observation per pair cannot establish repeatability or isolate the effect of the model from its tools.
 
