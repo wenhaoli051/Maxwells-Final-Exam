@@ -1,19 +1,87 @@
 ![Maxwell’s Final Exam — A benchmark for autonomous research in optics and photonics](docs/images/banner.png)
 
 <p align="center">
+  <a href="#benchmark-results">Results</a> &nbsp;·&nbsp;
+  <a href="#benchmark-overview">Tasks</a> &nbsp;·&nbsp;
+  <a href="#evaluation-protocol">Protocol</a> &nbsp;·&nbsp;
+  <a href="#analysis">Analysis</a> &nbsp;·&nbsp;
   <a href="#case-studies">Case studies</a> &nbsp;·&nbsp;
-  <a href="#historical-results">Results</a> &nbsp;·&nbsp;
-  <a href="Optics40/CATALOG.md">Task catalogue</a> &nbsp;·&nbsp;
-  <a href="#reproduce-the-results">Reproduce the results</a> &nbsp;·&nbsp;
-  <a href="#run-an-evaluation">Run an evaluation</a> &nbsp;·&nbsp;
-  <a href="Optics40/PROTOCOL.md">Protocol</a>
+  <a href="#getting-started">Quick start</a> &nbsp;·&nbsp;
+  <a href="#reproducibility">Data &amp; code</a>
 </p>
 
 **Maxwell’s Final Exam** tests whether AI agents can solve 40 research problems across eight areas of optics and photonics. Agents design devices, predict physical behavior and write programs that must work on new measurements. Independent graders check the submitted designs, calculations and supporting evidence.
 
-Ten systems passed **87 of 400 evaluations (21.75%)**. GPT-6.2 Astra led with **24 of 40 tasks**. On **11 tasks**, no system passed. The cases below explore why a design can meet its main optical target and still fail verification.
+Ten systems passed **87 of 400 evaluations (21.75%)**. GPT-6.2 Astra led with **24 of 40 tasks (60%)**. On **11 tasks**, no system passed.
 
-## Case studies
+<a name="historical-results"></a>
+
+## Benchmark Results
+
+Each row shows a model and its harness. Each column corresponds to a task in the [catalogue](Optics40/CATALOG.md). A filled circle marks a pass. The bottom row counts how many systems passed each task.
+
+![Results by task for ten systems and 40 tasks. Filled red circles mark passes. The final row counts passes per task.](Optics40/results/matrix.svg)
+
+[All 400 decisions](Optics40/results/trials.csv) · [By model](Optics40/results/by_model.csv) · [By task](Optics40/results/by_task.csv) · [By dimension](Optics40/results/by_dimension.csv) · [Review summaries](Optics40/results/review_30.csv)
+
+<a name="explore-the-tasks"></a>
+
+## Benchmark Overview
+
+The [catalogue](Optics40/CATALOG.md), paper, results and runner share the same task numbers, **1–40**. Use the number in the task path and in commands. The atlas below groups the problems by optical domain, scientific objective and physical level.
+
+![Optical domains, scientific objectives and physical levels covered by the tasks.](docs/images/atlas.png)
+
+Each task also has a [research skill code](Optics40/results/dimensions.csv). For example, the wide-field triplet combines imaging (**O4**), optical design (**C**), a system of coupled elements (**L3**) and optimization under constraints (**K4**).
+
+| Task | What the agent must demonstrate |
+| --- | --- |
+| [15 · Wide-field achromatic triplet](Optics40/tasks/15/instruction.md) | Design a 50 mm f/5.6 objective and maintain image quality across wavelengths, field angles and manufacturing perturbations without refocusing the sensor. |
+| [25 · Photonic lantern](Optics40/tasks/25/instruction.md) | Route three input modes to different outputs, preserve power for coherent superpositions and predict which modes exchange power when the taper is shortened. |
+| [20 · Stellar radial velocity](Optics40/tasks/20/instruction.md) | Write a program that schedules follow-up observations and forecasts the star's reflex motion or reports a non-detection. The program must pass all 12 synthetic systems. |
+
+[Browse the dataset](Optics40/results/tasks.csv) · [Inspect the original graders](Original/tasks) · [View the evaluation protocol](Optics40/PROTOCOL.md)
+
+## Evaluation Protocol
+
+| Aspect | How we evaluated the systems |
+| --- | --- |
+| Coverage | One final result for each of 10 systems on each of 40 tasks. |
+| Harness | Claude Fable 5.2 and Claude Opus 5.5 used Claude Code. The other eight models used Codex. |
+| Solver budget | Up to 3 hours, 8 CPU cores, 16 GiB of RAM, no GPU and no external network in the solver container. Tool calls count toward solving time. |
+| Token budget | 45 million input and output tokens combined per trial. The [usage notes](Optics40/PROTOCOL.md#resources-and-usage) document resumed runs and incomplete usage records. |
+| Verification | Independent graders check the sealed submission against each task’s [criteria](Optics40/SCORING.md). Seventeen tasks also require records of scientific tool calls from the host. Grading has a separate time allowance. |
+| Scoring | Each pass earns 1 point. Failed checks, timeouts without a passing submission and missing submissions earn 0. A valid replacement for an infrastructure failure counts once. |
+
+Pilot runs informed task selection and revision. With one result per model and task, the scores describe the systems as tested. They cannot establish repeatability or isolate a model’s contribution from its tools.
+
+[Full protocol](Optics40/PROTOCOL.md) · [Model settings](Optics40/results/models.csv) · [Submission requirements](grading.csv)
+
+## Analysis
+
+### Where did the systems succeed?
+
+Across the ten systems, pooled pass rates ranged from **5/50 in imaging (10%)** to **21/70 in fibers (30%)**. The strongest domain varied by model. For example, Claude Opus 5.5 passed all four optical-field tasks and one of the seven fiber tasks.
+
+![Plate IV. Model pass counts across eight optical domains. Each tick represents one task. Long ticks indicate passes, and red highlights the highest counts in each column.](assets/plates/domain_performance.png)
+
+### What happened after a design met its main target?
+
+Of 167 attempts that met the main optical target, **87 passed** and **80 failed a further check (47.9%)**. The review attributed 36 of those 80 failures to physical inconsistencies, 27 to unverified simulations and 17 to convergence or robustness issues.
+
+![Plate V. The top row follows 400 attempts through the primary target and further checks. Below, each symbol represents one failure, grouped by model and primary cause.](assets/plates/verification_failures.png)
+
+### How much time and computation did the attempts use?
+
+Astra’s median solve took **34.1 minutes** and Fable’s **146.8 minutes**. The comparison includes all 40 attempts per system. Solve time includes tool calls and excludes setup and grading.
+
+![Plate VI. Recorded tokens on a logarithmic scale, solve time in minutes and pass rate. Lines span the middle half of observations. Open squares show median end-to-end time.](assets/plates/resource_efficiency.png)
+
+Eight trials carry usage flags. Token totals include known input and output usage, with cached input and reasoning output counted once. [Inspect the figure data and calculations](analysis/README.md).
+
+## Case Studies
+
+Three designs illustrate what the graders check. A fiber confines light across several operating conditions, a filter produces the desired image but fails a field check, and a lens changes rank under manufacturing errors.
 
 [22 · Fiber confinement](#22-fiber-confinement) &nbsp;·&nbsp; [14 · Edge detection](#14-edge-detection) &nbsp;·&nbsp; [15 · Lens tolerances](#15-lens-tolerances)
 
@@ -71,76 +139,17 @@ The stripes illustrate the measured modulation transfer function (MTF). Higher M
 
 > **Inspect the evidence.** The [case data guide](examples/README.md) covers four selected submissions, one each for Tasks 22 and 14 and two for Task 15. [Download the archives](https://github.com/wenhaoli051/Maxwells-Final-Exam/releases/tag/case-data-v1) separately and keep them outside blind evaluations.
 
-## Historical results
+<a name="run-an-evaluation"></a>
 
-Each row pairs a model with its evaluation harness. The two Claude models used Claude Code. The other eight systems used Codex. Each column is one task, numbered as in the [catalogue](Optics40/CATALOG.md).
-
-![Results by task for ten systems and 40 tasks. Filled red circles mark passes. The final row counts passes per task.](Optics40/results/matrix.svg)
-
-[All 400 decisions](Optics40/results/trials.csv) · [By model](Optics40/results/by_model.csv) · [By task](Optics40/results/by_task.csv) · [By dimension](Optics40/results/by_dimension.csv) · [Review summaries](Optics40/results/review_30.csv)
-
-### Where did the systems succeed?
-
-Across the ten systems, pooled pass rates ranged from **5/50 in imaging (10%)** to **21/70 in fibers (30%)**. The strongest domain varied by model. For example, Claude Opus 5.5 passed all four optical-field tasks and one of the seven fiber tasks.
-
-![Plate IV. Model pass counts across eight optical domains. Each tick represents one task. Long ticks indicate passes, and red highlights the highest counts in each column.](assets/plates/domain_performance.png)
-
-### What happened after a design met its main target?
-
-Of 167 attempts that met the main optical target, **87 passed** and **80 failed a further check (47.9%)**. The review attributed 36 of those 80 failures to physical inconsistencies, 27 to unverified simulations and 17 to convergence or robustness issues.
-
-![Plate V. The top row follows 400 attempts through the primary target and further checks. Below, each symbol represents one failure, grouped by model and primary cause.](assets/plates/verification_failures.png)
-
-### How much time and computation did the attempts use?
-
-Astra’s median solve took **34.1 minutes** and Fable’s **146.8 minutes**. The comparison includes all 40 attempts per system. Solve time includes tool calls and excludes setup and grading.
-
-![Plate VI. Recorded tokens on a logarithmic scale, solve time in minutes and pass rate. Lines span the middle half of observations. Open squares show median end-to-end time.](assets/plates/resource_efficiency.png)
-
-Eight trials carry usage flags. Token totals include known input and output usage, with cached input and reasoning output counted once. [Inspect the figure data and calculations](analysis/README.md).
-
-**Interpreting the results.** Pilot runs informed task selection and revision. Each model–task pair contributes one final result. These scores describe the tested configurations on a deliberately challenging set. They cannot establish repeatability or separate a model’s contribution from its tools. See the [protocol](Optics40/PROTOCOL.md) and [model settings](Optics40/results/models.csv).
-
-## Explore the tasks
-
-The [catalogue](Optics40/CATALOG.md), paper, results and runner share the same task numbers, **1–40**. Use the number in the task path and in commands. The atlas below groups the problems by optical domain, scientific objective and physical level.
-
-![Optical domains, scientific objectives and physical levels covered by the tasks.](docs/images/atlas.png)
-
-Each task also has a [research skill code](Optics40/results/dimensions.csv). For example, the wide-field triplet combines imaging (**O4**), optical design (**C**), a system of coupled elements (**L3**) and optimization under constraints (**K4**).
-
-| Task | What the agent must demonstrate |
-| --- | --- |
-| [15 · Wide-field achromatic triplet](Optics40/tasks/15/instruction.md) | Design a 50 mm f/5.6 objective and maintain image quality across wavelengths, field angles and manufacturing perturbations without refocusing the sensor. |
-| [25 · Photonic lantern](Optics40/tasks/25/instruction.md) | Route three input modes to different outputs, preserve power for coherent superpositions and predict which modes exchange power when the taper is shortened. |
-| [20 · Stellar radial velocity](Optics40/tasks/20/instruction.md) | Write a program that schedules follow-up observations and forecasts the star's reflex motion or reports a non-detection. The program must pass all 12 synthetic systems. |
-
-[Browse the dataset](Optics40/results/tasks.csv) · [Inspect the original graders](Original/tasks) · [View the evaluation protocol](Optics40/PROTOCOL.md)
-
-## Reproduce the results
-
-Use Python 3.11 or later from the repository root. These checks read the bundled records with the standard library. They require no Docker installation, model access or simulations.
-
-```bash
-python -B Optics40/analysis/reproduce.py
-python -B Optics40/analysis/plot.py --check
-python -B Optics40/evaluation/verify_verdicts.py
-python -B analysis/plot_highlights.py --check
-```
-
-The first three checks recompute the [model](Optics40/results/by_model.csv), [task](Optics40/results/by_task.csv) and [dimension](Optics40/results/by_dimension.csv) summaries and verify all 400 cells in the figure. They also compare the final scores with the review summaries. The fourth command regenerates nine analytical SVGs in memory and compares them with the files in `assets/cases` and `assets/figures`. Omit `--check` to redraw those charts. The illustrated plates on this page are separate PNGs in [assets/plates](assets/plates). The [figure guide](analysis/README.md) explains which measurements each version uses.
-
-**What the release contains.** The sole score field for each evaluation is `effective_score`. We report timing, token counts, review summaries and selected aggregate measurements for the figures. A [separate download](examples/README.md) contains four selected submissions. We exclude model workspaces, conversations and raw grading directories. The independent graders and their test data let you evaluate new work locally. Save your own run directories outside the checkout.
-
-## Run an evaluation
+## Getting Started
 
 ### 1. Install and run the self-test
 
 Use Linux x86-64, Python 3.12, standard Harbor 0.24.0, local Docker Engine with BuildKit and Compose, and either `zstd` or `libzstd.so.1`. Allow at least 25 GB of free space for setup, plus storage for submissions and logs. Activate the Harbor environment as a regular user with Docker access.
 
-The Git checkout contains the task files, graders and results. Running the scientific environments also requires the separate `Optics40_Public_Runtime_R2.tar`. The [runtime manifest](Optics40/RUNTIME.md) lists its size and checksum. The case downloads contain only evidence for the three studies. You can check the published statistics without the runtime.
+For a first installation, download the [v5.4 offline bundle and checksum](https://github.com/wenhaoli051/Maxwells-Final-Exam/releases/tag/v5.4). Follow the installation steps on that page, then check the self-test result below. The bundle includes the scientific runtime. GitHub’s automatic source archives omit it.
 
-With the matching runtime in the parent directory, run the following from the root of this checkout.
+If you cloned this repository, place `Optics40_Public_Runtime_R2.tar` in the parent directory and verify it against the [runtime manifest](Optics40/RUNTIME.md). From the checkout root, run
 
 ~~~bash
 python3.12 -I -B setup.py --runtime ../Optics40_Public_Runtime_R2.tar --all --test-out ../check-15
@@ -152,6 +161,9 @@ With `--all`, the installer prepares all 40 environments. Omit `--all` to build 
 ### 2. Submit a script or run an agent
 
 Use [run.py](run.py) for scientific scoring. It starts Harbor, records the required tool calls, stops the solver container, seals the submission and returns the independent verifier's score to Harbor. Use a new output directory outside the kit for every trial.
+
+<details>
+<summary><strong>Example commands for a solver script and a Harbor agent</strong></summary>
 
 Try the [example script](Host/trace_smoke.sh) without a model. To submit your own work, replace the script with a self-contained Bash file that writes to the paths in the task instructions. The runner streams it into the container without adjacent host files.
 
@@ -167,7 +179,9 @@ python3.12 -I -B run.py 15 --agent terminus-2 --model "${MODEL:?set MODEL}" --ou
 cat ../agent-15/status.json
 ```
 
-Each solver has **3 hours, 8 CPUs, 16 GiB of RAM, no GPU and no external network**. Tool calls count toward solving time. Allow extra resources for the host, tools and independent grading. To match the historical budget of 45 million cumulative input and output tokens per trial, enforce it in your host agent or gateway. The [protocol](Optics40/PROTOCOL.md) documents exceptions and usage flags in the historical records.
+</details>
+
+To match the [evaluation protocol](#evaluation-protocol), enforce the 45 million token limit in your host agent or gateway. Allow extra resources for the host, tools and independent grading.
 
 ### 3. Check the evidence and score
 
@@ -176,6 +190,34 @@ Consult the [submission requirements](grading.csv) and [scoring criteria](Optics
 Read `status.json` first. When `complete` is true and `requires_attention` is false, `reward` is 1 for a pass and 0 for a failure. Leave missing scores and execution errors unresolved until investigated. Task 10 can return `method_review_pending` for expert review of the Meep and NGSolve calculations. Keep the full output directory, including `score/`, `sealed/` and any host records, for [independent regrading](REPLAY.md).
 
 **Blind evaluation requires an evaluator-controlled host.** The package includes test data and reference values used by the graders. The checkout excludes author solutions, historical submissions and provider credentials. Keep the optional case downloads away from the solver. Expose only the current task's solver environment to the model. Keep the repository, grading files, host records, credentials and Docker socket out of the solver container. Use only trusted agent code on the host.
+
+<a name="reproduce-the-results"></a>
+
+## Reproducibility
+
+The [trial table](Optics40/results/trials.csv) contains one row per model and task. Use `effective_score` for the final decision. The [data index](Optics40/PROTOCOL.md#data-index) explains the timing, token counts, submission status and review fields. [Four selected submissions](examples/README.md) are available separately. The repository excludes model workspaces, conversations and raw grading directories.
+
+Use Python 3.11 or later from the repository root. The following checks use only the standard library. You can verify the published results without Docker, model access or the scientific runtime.
+
+<details>
+<summary><strong>Recompute the scores and check the figures</strong></summary>
+
+```bash
+python -B Optics40/analysis/reproduce.py
+python -B Optics40/analysis/plot.py --check
+python -B Optics40/evaluation/verify_verdicts.py
+python -B analysis/plot_highlights.py --check
+```
+
+The first three checks recompute the [model](Optics40/results/by_model.csv), [task](Optics40/results/by_task.csv) and [dimension](Optics40/results/by_dimension.csv) summaries and verify all 400 cells in the figure. They also compare the final scores with the review summaries. The fourth command regenerates nine analytical SVGs in memory and compares them with the files in `assets/cases` and `assets/figures`. Omit `--check` to redraw those charts. The illustrated plates on this page are separate PNGs in [assets/plates](assets/plates). The [figure guide](analysis/README.md) explains which measurements each version uses.
+
+</details>
+
+## Citation & License
+
+When citing [*Maxwell’s Final Exam*](https://github.com/wenhaoli051/Maxwells-Final-Exam), include the release tag or the commit you evaluated (`git rev-parse HEAD`).
+
+This revision has no project-wide license file. See the [runtime documentation](Optics40/RUNTIME.md) for third-party software and data terms.
 
 ---
 
