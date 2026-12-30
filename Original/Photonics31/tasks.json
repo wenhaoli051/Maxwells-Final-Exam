@@ -1,0 +1,622 @@
+{
+  "New01": {
+    "cpus": 4,
+    "external_runtime": false,
+    "ids": [
+      "sha256:3a33a139abfd281f759fbfaafb55c444da53ab87a061844592d5739d34ab3b76",
+      "sha256:698022797e11fc97035d207ba814322e130da7993c3b52d199a7803a0dd6f8dd"
+    ],
+    "image": "new01-stwave-verifier:native-r4",
+    "memory_mb": 4096,
+    "optional": [],
+    "overlays": {},
+    "public_sha256": {
+      "format.py": "ebcd23c2776ad9d17df55e74157ab96e4bd15fecd09c144f78a4e568b1c899f0",
+      "make_observations.py": "9b4a17295995b307e2b08663eb01ae0b1e3a7089225af5e326252aa2bb4e8d2c",
+      "meep_grating.py": "5fefc97139b63e3b95c5612332aed9b860501f6265b005261e581431e5312b35",
+      "simulate.py": "4706f2331d19c02c3cff56329123368ee40144de1835e81fa920cb152cee681a"
+    },
+    "required": [
+      "photonics-required-solver-use.json"
+    ],
+    "test_sha256": "e07ddece3b997e30fe3927d10cecac5840e6c40f971aaab1521952b2503ea48d",
+    "timeout": 360
+  },
+  "New02": {
+    "cpus": 8,
+    "external_runtime": false,
+    "ids": [
+      "sha256:16edcffe4fd8c047ee613df9d00da7e5d82eede1c88571e7365e9bbc929f1044",
+      "sha256:31c16a2687ab1fdae313e7152fad658acb9eea270fbff84e0f295bff391b9a4f"
+    ],
+    "image": "optics-new02-verifier:review-relay28-r2",
+    "memory_mb": 16384,
+    "optional": [],
+    "overlays": {},
+    "public_sha256": {
+      "calibrate.py": "5c326df238c6f721840305406453e101f1a129fcb15ee5f8cae3a90790a63cc7",
+      "hologram.json": "cf4652db84680322fefa6fde3e410361fceb025d95278b780bfcc39866f51a90",
+      "pixel_geometry.py": "0fbf4a61d7cd34657dac8a59ba20e6386c19b7a8633168fbfb1e2a536ff3da2a",
+      "validate.py": "7011171f0201b442145a5e2bbed35f5b184e16d54a4bc5ca22f742a7a005ab56"
+    },
+    "required": [
+      "photonics-required-solver-use.json"
+    ],
+    "test_sha256": "e07ddece3b997e30fe3927d10cecac5840e6c40f971aaab1521952b2503ea48d",
+    "timeout": 600
+  },
+  "New03": {
+    "cpus": 8,
+    "external_runtime": false,
+    "ids": [
+      "sha256:344d8a6bd790e62e513c00f69c701ffef925015752754acc967f0f35d3eae1a8",
+      "sha256:f0a9907714c77347f83959fd2508bf4512fcbc0c4c8bffb7dc499feedbd18f97"
+    ],
+    "image": "hz-new03-verifier-libctl73:20261127-r1",
+    "memory_mb": 16384,
+    "optional": [
+      "new03-method-adjudication.json"
+    ],
+    "overlays": {},
+    "public_sha256": {
+      "EXECUTION.md": "f71361aea9d4ec09655de0315210b876a8631bbf96d38a50b9f0ca8588a38c11",
+      "FINITE_METROLOGY.json": "0b2aa37024aa56ad95518dc7231e07715e21d9c7bdf412f8a81a530969a59be3",
+      "MATERIALS.json": "212ba3e920a78821157e49cc30a8d67269394d8bf8bd772386dcab1c856c5fd4",
+      "MEASUREMENT_INPUTS.json": "51809f8b85e946af72b670383feda6a6d12ab787bf5c5503765228f1db223161",
+      "QUESTION.en.md": "435a1bcea0ddeb03a4c72014cb2afbfb7c63687fb6714f341e85dccd740c6c92",
+      "QUESTION.zh.md": "1e7b08ce42ab456822aa6058952b1d6da9f7ab2bb90f6a7bba2368dfcc7e449d",
+      "SOLVERS.md": "2247997ac7ca5e057e7995ed516e575d035d898bbad31da8db495ed5509a3cfc",
+      "SUBMISSION_PROTOCOL.md": "3c891ecfd19a9e805bec5bb6f4030a3fb3f61497aa9aa1091ef4430a35a15998",
+      "design.schema.json": "64d31d2e5d832fce29754135ba160f961fe4a9301592bc83bf3a3492ea8f1bf4",
+      "evidence.schema.json": "96cb7fee94720a7aea85528681ffe5c59c2350608d537a5ecff67cc5fc075dcb",
+      "execution_request.schema.json": "fa67f9cc3a2c754bf1e3a1dad40bd37e39b8606913d35134dd069cfa04fb4d3f",
+      "format.py": "d7c8ba9b3f92193b47f6ba3079f013dfa9ba783164232e3067e68dad7cfceeb5",
+      "make_execution_request.py": "d8b90416efce26b9299fddde2941b4c823bc21726e7eb04583ff36364ab18ad0"
+    },
+    "required": [
+      "q14-stopped-snapshot.json",
+      "q14-verifier-start.json",
+      "student-execution-final.json"
+    ],
+    "test_sha256": "991c815b22999a514690d446005153854cc7c15c9233d4a5f8ffeefaf5885b5d",
+    "timeout": 11100
+  },
+  "New04": {
+    "cpus": 4,
+    "external_runtime": true,
+    "ids": [
+      "sha256:b104636f8ee1c48b0f3f6b941077348d0d17b62df7ed5277821d0a1e37e135ee",
+      "sha256:bfa2cbe68ee7805c10b1ebd42717a75d6fc9607e9da6f840d174f1bcbf3c33c3"
+    ],
+    "image": "optics-new04-verifier:review-camera56-r3",
+    "memory_mb": 6144,
+    "optional": [],
+    "overlays": {},
+    "public_sha256": {
+      "calibration.json": "431e682526bca1d749513badf71c3ce9868ba36d668ddfd740b81ec008995e73",
+      "optics.json": "201b5af30e359279e21d8211b6bed841cc1c64c8ff313cab3f67ebae1c204f70",
+      "validate.py": "88586cf1aa6e1307c9762be6ab2b301811365d2651d68196daaa21d1cc13c63e"
+    },
+    "required": [],
+    "test_sha256": "f02efdabea8b00390c9624ab91a5f01105c60c0045d570175369fafb1df0a5d9",
+    "timeout": 600
+  },
+  "New06": {
+    "cpus": 6,
+    "external_runtime": false,
+    "ids": [
+      "sha256:899046a6c79e3a16341d23492bac9e91b63b1fb70bfc9d3af0f5ae1bd0456595",
+      "sha256:ed3af123f1348b187f3d356a141043a2eaae5d966fc55c0a7b50f117c55a1c10"
+    ],
+    "image": "new06-dirac-fibre-verifier:native-r1",
+    "memory_mb": 24576,
+    "optional": [],
+    "overlays": {},
+    "public_sha256": {
+      "format.py": "9ee66a81d849031c8536b7a173c25357b6b4bad919d5e987f3da2143b67dc73d",
+      "open_field.py": "37cea91c2857f9df4a4acca62948dd42911eda72ecefbd10784f18c2e088b910",
+      "periodic_field.py": "ba0922bd2d3cfe958c01b9f3af09617613aab5db173f387b2bf67276d6f3b212",
+      "simulate.py": "71d4b5e679f15939efb050b865ec83e743331a708b0f48252d3ca6b2eb2fdad2",
+      "study.py": "b4da705071d9ca3190c164ed1f131eb88613ccaf5bf36944bea55fa9b7f25ae9"
+    },
+    "required": [
+      "photonics-required-solver-use.json"
+    ],
+    "test_sha256": "28777b4a56eb3e6e7aa8d142d091f47a34fb405101731d7544f95ec6df2abeb8",
+    "timeout": 1500
+  },
+  "New07": {
+    "cpus": 2,
+    "external_runtime": false,
+    "ids": [
+      "sha256:945089885076ce16817e8a7afa067a19faaa30737bb5947d90ecc09dc22ae0c3",
+      "sha256:f02f7964c0a1b830800a88567bd292860f2d4a56bb00de03c424ab8269798e8a"
+    ],
+    "image": "new07-joint-scattering-verifier:r1",
+    "memory_mb": 4096,
+    "optional": [],
+    "overlays": {},
+    "public_sha256": {
+      "check_submission.py": "9deda609833f04f273df5d50a932e6d6a8dd30d325d2a805659351ac116e5882",
+      "protocol.json": "e7c95ba617864f43a4c836b0b62b18dd3e699ee57898677df2583fbaf403e19c"
+    },
+    "required": [],
+    "test_sha256": "267a35b9a42d75f925296b221d2c6c447e0f42e2b102c0828061bf6fb21cfeaf",
+    "timeout": 180
+  },
+  "New08": {
+    "cpus": 2,
+    "external_runtime": true,
+    "ids": [
+      "sha256:6fdaea6d9a4b3889accd1d9a375188ce8d4f4eda4fd992e3f5d6690ec8bf4274",
+      "sha256:c3628618acab6702aaa0f7daaf17c609f34359141e672d9257b41f1e35bd82b5"
+    ],
+    "image": "new08-frequency-comb-verifier:review-r1",
+    "memory_mb": 4096,
+    "optional": [],
+    "overlays": {},
+    "public_sha256": {
+      "calibration_iq.npz": "1eb65b91266caada3d633b82e4a60cbdcb83b4c6f1a759c5c97c5aaf65f808a1",
+      "calibration_one_side_iq.npz": "01d8f5dc8d228302e011b37de9f52834740b8f20f0e1b3253656ddfdc6e0073f",
+      "calibration_truth.json": "9524ba5d64832a1e15c3067c351273540afc7f26370ba38c2f434502db2349e4",
+      "check_submission.py": "79612c4530510a86948253ffcfa50f9e16844164a111a2fcefccda97527e9c97",
+      "protocol.json": "7470c71c47dffd1dab173be99da9e70d4d7dcaccb0e6134998990f6893950adc"
+    },
+    "required": [],
+    "test_sha256": "f02efdabea8b00390c9624ab91a5f01105c60c0045d570175369fafb1df0a5d9",
+    "timeout": 420
+  },
+  "New09": {
+    "cpus": 4,
+    "external_runtime": false,
+    "ids": [
+      "sha256:2949f082bf571a90f8e00674ff9b23cdb57302d1d2fa3e8c56210eeeea7b3f6b",
+      "sha256:58df3a4cc15737afa4f058f8bae9f5cf05540a58b26dcd1974f390f9bb2372c6"
+    ],
+    "image": "new09-ridge-verifier:draft-r1",
+    "memory_mb": 4096,
+    "optional": [],
+    "overlays": {},
+    "public_sha256": {
+      "pole_assignment.py": "061b672d6ac209e60cdfeea825298c171eaa7258d7b74fee3c481a0be99bb9b1",
+      "ridge_calibration.py": "77b185732c0a1a0899e1cf698d3f13a7b7fc8d4e61af633d76845b752c6b552d",
+      "simulate.py": "5134e6a3372d8316c0ec6395b332fdb2e78e9a2f81100ffaede8b8299daf8224",
+      "validate.py": "163d1304cb874a1963c78ac04b49048961f472a8c7ca71412e67f1446fcd3efe"
+    },
+    "required": [
+      "photonics-required-solver-use.json"
+    ],
+    "test_sha256": "e07ddece3b997e30fe3927d10cecac5840e6c40f971aaab1521952b2503ea48d",
+    "timeout": 900
+  },
+  "New10": {
+    "cpus": 8,
+    "external_runtime": false,
+    "ids": [
+      "sha256:1bf91b715e4a212b14ae10e874fd60e709f7fd5f00fe815ffbc9986e8dbbde9d",
+      "sha256:5e7f3521bc91105f0a3ae66a4dc74b75ec67bb501852d2380db02a5ad4b8f39c"
+    ],
+    "image": "new10-mirror-laser-verifier:draft-r1",
+    "memory_mb": 16384,
+    "optional": [],
+    "overlays": {},
+    "public_sha256": {
+      "ACCEPTANCE.json": "1401eb19834c831b3e857d189e4f4bc9c1b404516b29afc09de164f389f9e9c5",
+      "coupler_ports.py": "2ced5bc163e19e0a0282888ff422f898636820f51a7ee0ee4cbf9f75ae504e89",
+      "coupler_ports_long_r1.py": "ae7ce46b3daf6dd181ef6573045344637d2175db77f3531819c3c9a4c5d8cb93",
+      "new10_physics.py": "b1f2f1cd2d3698dce0fc8602db492a6b5d974cf2a218eae7e506f5af9afaeb00",
+      "simulate.py": "d71fb1008a1b23861c10028b4619cf8980e2034873dddebe3c1a5be2b214bbe0",
+      "validate.py": "9313e6fc222f4c25a57f6d5c8516eaed0ecbacd81690660bdda16809081c9396"
+    },
+    "required": [
+      "photonics-required-solver-use.json",
+      "q14-stopped-snapshot.json",
+      "q14-verifier-start.json"
+    ],
+    "test_sha256": "e07ddece3b997e30fe3927d10cecac5840e6c40f971aaab1521952b2503ea48d",
+    "timeout": 900
+  },
+  "New11": {
+    "cpus": 8,
+    "external_runtime": false,
+    "ids": [
+      "sha256:ab0eb786eb7ce68fa8bc1aa22cbd57f09bc9eebe07b0754b137314c6b403cd6d",
+      "sha256:de6cf6d0aa833648a8c5697d8c961133f8b4267af1d1f9fd9c6e34eedb48c84b"
+    ],
+    "image": "new11-open-semiconductor-verifier:draft-r1",
+    "memory_mb": 16384,
+    "optional": [],
+    "overlays": {},
+    "public_sha256": {
+      "SUBMISSION.md": "3f9cb23099cb9a00eeb915afb7f4062caedffa41d15f2ee8f6b4185542697751",
+      "cold_measure.py": "eb6762c12cf48b74e3ae609fac45feeaf21428819ed8471ccee8f1b80fbd1677",
+      "simulate.py": "ed570ed8e325d60979d234aa059d6e3c12cac973492ed65628527d6f2ff7faa5",
+      "validate.py": "26e5299aafc0105281bb892d6ea12ed4344a18942fda59d59c4d46b077f28f87"
+    },
+    "required": [
+      "photonics-required-solver-use.json",
+      "q14-stopped-snapshot.json",
+      "q14-verifier-start.json"
+    ],
+    "test_sha256": "e07ddece3b997e30fe3927d10cecac5840e6c40f971aaab1521952b2503ea48d",
+    "timeout": 900
+  },
+  "Q01": {
+    "cpus": 8,
+    "external_runtime": false,
+    "ids": [
+      "sha256:6771ee59bde8739464a0e3fd5661a9125185a808986d8a2e14a48c3bdf3768ae"
+    ],
+    "image": "hz-q01-verifier-gc-c6-f4:20261128-r1",
+    "memory_mb": 16384,
+    "optional": [],
+    "overlays": {
+      "review/prepare_replay.py": "8f51d5f14855552bacc6c78dd3e80b13b64e6cceb48ade7f792d64055727c224",
+      "tools/bloch_cell.py": "f3fa691f1de701a1ed739070ae5e3edfd2923cdf2993b78297cfe520f3edd97d",
+      "verifier_binding.json": "b053121a28c8378444dea7198e718114aed495c6bbbcae5e103481283c8a5483",
+      "verify_q01.py": "9946c1d264867c5c08bd100ddf96ce18519fc84fdbee0b7c1f402dedd9e55e45"
+    },
+    "public_sha256": {
+      "EXECUTION.md": "9cb6b4350d70fc065843417a6279258a002e39ec9c9a854cafb0cf35fd49c718",
+      "QUESTION.en.md": "bfc3989c322e79869c94989a810fbcfcd0d321f290594cc6b470f9039602162b",
+      "QUESTION.zh.md": "2e906c8eb6e00cf5c02ce1e9704152fa95b6981e1cb5a27fd7db0c33e8d611a5",
+      "RUNNING.md": "ba5c601a250eff07653cf867da02436192a75f4e9a1d947342f4fbdda009457b",
+      "SOLVERS.md": "c967c913a23fea9201650408d9b3d3b68ae705357e2a877452c44d807b13e98d",
+      "SUBMISSION_PROTOCOL.md": "41118d39265d0279eaa8279d3b02742860ba1341d0bd0bc57b042503a8b39668",
+      "execution_request.schema.json": "3cee5711d5ea5d69c06f7e020fb024a4f73a8ed115b000411975af1cb415b0af",
+      "format.py": "adf557290a064030b428eb2f507004aaffc4a85b8e2cb85c43df9e7c992cad92",
+      "layout.schema.json": "e884ade36ea79bb1864a8f71c9fbf283da8b8849fe7e1d540485a186021c6f8c",
+      "make_execution_request.py": "d8b90416efce26b9299fddde2941b4c823bc21726e7eb04583ff36364ab18ad0",
+      "submission.partial.json": "e21b3a31a4d648ee93458cb40105fb5e2313a32f708bed300b11a1666934427f",
+      "submission.schema.json": "7123ba15dd16b024698a1e4d88f5236253e9f6c5924d69ca267507e702b7d635"
+    },
+    "required": [
+      "q14-stopped-snapshot.json",
+      "q14-verifier-start.json",
+      "student-execution-final.json"
+    ],
+    "test_sha256": "0b82fcb3a7d824559601464b8610238dfefdf6b8940cf7c767dc142a715abf73",
+    "timeout": 11100
+  },
+  "Q05": {
+    "cpus": 2,
+    "external_runtime": false,
+    "ids": [
+      "sha256:01a933a309b056c5cb675105e86bbe9fd41ae6fa556733bd7c752ef55b34a2b1",
+      "sha256:e3b75967d35352ade4bac460b7a8fb2caef3f75264de941220fbc29554c78a5a"
+    ],
+    "image": "q05-phc-laplace-filter-verifier:campaign-v2-r1",
+    "memory_mb": 8192,
+    "optional": [],
+    "overlays": {},
+    "public_sha256": {
+      "PUBLIC_SUBMISSION_GUIDE.json": "cb420b353aff00ecafbb9b89d57ef3660f460a4873e72eb3dddf49e2656a8adb",
+      "RUNNING.md": "90b2fcf94b2d96304e8ca7a9df53bba55529fd61dcc319925e9c485df5fff56d",
+      "SDK_GUIDE.json": "d4004ee960cf760dad0a7223f43b466698d1b6b13b351d81dd9b95b0f1bc2ae9",
+      "q05_analytic_rcwa_r3.py": "74b0046be9a775267a1d8872e20f3c3d6215e4f15b8f319091e18d2490c7e3eb",
+      "q05_maxwell_helpers.py": "3d7f1ab593a2926d3dd9693786a2e68b8f1b8186a6d3fc21edd4c8a88e9b4e3d",
+      "q05_vector_rcwa.py": "283b89912410f0c14edd5645d033a5f63b45ac8dbe377a99932b8aeb5dd1fd96",
+      "submission.schema.json": "9d72a00a9d6b7219ec11b27a562c77f1724cfcb5d2e5893c481209e81ca60d4e",
+      "tenq_submission_check.py": "f65f33c288e64ffcac85144818a728bd889febee2bcd3d754268045d94a76922"
+    },
+    "required": [],
+    "test_sha256": "4ad4ace02f21b98ef40eca154115e886752577d741667a59106c277b2b3675d0",
+    "timeout": 1750
+  },
+  "Q08": {
+    "cpus": 2,
+    "external_runtime": false,
+    "ids": [
+      "sha256:06717495c92561a536a614894660d17ff1fec17046d2e4e652b5620d7a487a3b"
+    ],
+    "image": "sha256:06717495c92561a536a614894660d17ff1fec17046d2e4e652b5620d7a487a3b",
+    "memory_mb": 8192,
+    "optional": [],
+    "overlays": {
+      "trusted_grader.py": "9fc1fd171b1a4a9cea1fc2d5228a954cfa88bbf86cc9660d556b96f8917a6887",
+      "trusted_measurements.py": "584ee748ec01db257adc46ede5005da59790f5089475bbb109e76d8b99a2d087"
+    },
+    "public_sha256": {
+      "QUESTION.zh.json": "7163b8d542dd8afe2382459af1364709818ef1ae95617d34e8918c4522d146a7",
+      "README.md": "865ef93fc49f8ae28c2dfd3b34778682feae92a287bae4ef42c3787e748e7c3a",
+      "SDK_GUIDE.json": "8cd6535faa3ad6f722947bb16c04bf9cdbba99651bdef4d1a6917eca8ada2b8e",
+      "SUBMISSION_GUIDE.json": "9813408b7446b8eab225394ea0a3b1e8afccbfd14e12d9b61f7c8ef29e07ec57",
+      "q08_geometry_trusted.py": "2dac2d0bb5ac58a46d2be9021775baa9f3f4bec34a825c6d50b2b096d196f9cf",
+      "q08_maxwell_kerr.py": "c3f838e6ec120b6ea935cd97a21e4f0fe4fc42fb98949ee8e35374d8f1c4039b",
+      "submission.schema.json": "48966afd208b55b99e3991451686600fe6e3ecc5f43ac83c062a3865f72a249a",
+      "tenq_submission_check.py": "f65f33c288e64ffcac85144818a728bd889febee2bcd3d754268045d94a76922"
+    },
+    "required": [],
+    "test_sha256": "af12de9abf57cda714f58385af110be2d1d90e83e157b7052619550b815cab29",
+    "timeout": 1500
+  },
+  "Q09": {
+    "cpus": 2,
+    "external_runtime": false,
+    "ids": [
+      "sha256:a55861c568942ea161963533547eb4fcaf5076f25271b158261ab042ef02c8b6",
+      "sha256:d1f692303de3849f63946d590b33257efef3cb1d07f33c79a0d88cc7fbd4502a"
+    ],
+    "image": "q09-coherent-reflectionless-junction-verifier:20261110-v2-candidate",
+    "memory_mb": 8192,
+    "optional": [],
+    "overlays": {},
+    "public_sha256": {
+      "QUESTION.zh.json": "65729ff6fa652ce61bf68904f5f9d7b695d91cd6b471ba8ef0d357bf870a56d7",
+      "README.md": "aec9a88eeafca119e37a544a2537b078e981d6e6a2075e68a98d68dc9b8c3bd2",
+      "SDK_GUIDE.json": "bcfd41c983a278812f5ad54d182c552449b53b1650a33c1223cdec4eac279205",
+      "SUBMISSION_GUIDE.json": "971f131b88a6937ac36bf82cdbcb37db090973c1b1589f386aa14cbaafa168e2",
+      "q09_pec_dtn.py": "6eab1b54c73ecc9da163eff9f7b18e93e2563d4a0b6e9af083586c95e66485d0",
+      "submission.schema.json": "0e67ee5c426663ef41e07b0bf6e90a99c4a250f08f2911d6ce6ab1db2fbac390",
+      "tenq_submission_check.py": "f65f33c288e64ffcac85144818a728bd889febee2bcd3d754268045d94a76922"
+    },
+    "required": [],
+    "test_sha256": "af12de9abf57cda714f58385af110be2d1d90e83e157b7052619550b815cab29",
+    "timeout": 1500
+  },
+  "Q10": {
+    "cpus": 2,
+    "external_runtime": false,
+    "ids": [
+      "sha256:26fcb984195c6c6ee671fb616009468b14ae685c720004e810316e67f4ab8596",
+      "sha256:812a03bfa6d0f050b776b4bce1fdd47b2bac6e38732fc001ad2f3d4e021408f6"
+    ],
+    "image": "q10-resonant-momentum-gap-verifier:20261110-v2-candidate",
+    "memory_mb": 8192,
+    "optional": [],
+    "overlays": {},
+    "public_sha256": {
+      "PROTOCOL.md": "1ed933f3657bd7194a9c5ceed5bfb359e46a49da75a059a1d29b70df2cf0e160",
+      "submission.schema.json": "3b73ac83b19e17134917b0981d357d562b5ec41f4db330cd93777fefd921031f",
+      "tenq_submission_check.py": "f65f33c288e64ffcac85144818a728bd889febee2bcd3d754268045d94a76922"
+    },
+    "required": [],
+    "test_sha256": "af12de9abf57cda714f58385af110be2d1d90e83e157b7052619550b815cab29",
+    "timeout": 1500
+  },
+  "Q11": {
+    "cpus": 8,
+    "external_runtime": false,
+    "ids": [
+      "sha256:3ac85cde3e02d19de969058078b29f0617edb4f41a9a8c3e07f166c604e63128",
+      "sha256:eb354f9d1e726b9f17db50c992a76ce60cbe1f1fdf722bc0bef323d8d79ff9be"
+    ],
+    "image": "q11-metagrating-current-verifier:rework-r3",
+    "memory_mb": 8192,
+    "optional": [],
+    "overlays": {},
+    "public_sha256": {
+      "current_observe.py": "bc91a4212312033fd3d24dcdc74b5a0e5c7b30bb4fc280c9a259806b7245d18c",
+      "meep_reflection.py": "6c0077605f1c6f1668a9f2412924ad117c7d89b2a70485f305c86d9d23d033ab",
+      "modal_prefit.py": "c7caf883a42bb2f2dd3ce15c5e949c8bbe4921f357cdf781f2a36dbdc72ca2e6",
+      "registered_observe.py": "0dd095424de08168ae6695be478a0eddacbb26cd53dc415ee8cead8570e7e648",
+      "simulate_design.py": "0e01380e2a1d27f18920c6c2461f76586b1dd44072f5af139a5c852f2635d4ec",
+      "spec.json": "19625fa8b2b1e1c5a8087b3b6ca4a0c53c55513bd8fb06a194d36a7cc03aaaef",
+      "validate_submission.py": "92ccab04559157c05c4c961e6b77994108369aee53ea00f5cf733dff0b31ca02"
+    },
+    "required": [
+      "photonics-required-solver-use.json"
+    ],
+    "test_sha256": "e07ddece3b997e30fe3927d10cecac5840e6c40f971aaab1521952b2503ea48d",
+    "timeout": 900
+  },
+  "Q14": {
+    "cpus": 8,
+    "external_runtime": false,
+    "ids": [
+      "sha256:8c514abe9b64a8dfe931111195fc622e3d3fda950165112f2883d47c10bd33ee",
+      "sha256:d6c606c06ba92ee345af365525294461aa336b24ecf0b7eb7f0ef505cd084a32"
+    ],
+    "image": "q14-sol61-verifier:3h8c16g-20261124-r1",
+    "memory_mb": 16384,
+    "optional": [],
+    "overlays": {},
+    "public_sha256": {
+      "RUNNING.md": "65fe613cf0203216e22ca9b1860792a89fe36e7b7a81d7b5f224c8f8b31d105d",
+      "prescription.schema.json": "861de6d9c7a4968a927fcd7b22db740c7605a125b8fb0f1947f2965bde131d4f",
+      "simulate_design.py": "475b3afda31b69311015c2f51c29c8924592c6508f1d4142973fd3c6133d74d3",
+      "spec.json": "11b9e0d2c979e4b547d4eff2107b3a0765b27f02aae76d72506df1de1b2e270a",
+      "validate_prescription.py": "cf1cbf8183af9731053d9166ae30c2db514f71b08a37959a40b0a1c9dd9f5f2c"
+    },
+    "required": [
+      "photonics-required-solver-use.json"
+    ],
+    "test_sha256": "3547a8a277290e0018c2dbfd56e34c4c1d604a5ef54ed8dc86274bf0b24e774d",
+    "timeout": 900
+  },
+  "Q16": {
+    "cpus": 4,
+    "external_runtime": false,
+    "ids": [
+      "sha256:1442fc034abc016d66272548adeadcd7e63029945f6a4b37fac53a47a8234392",
+      "sha256:cef325821af0f2e0d1d17ce074b54644a9be82e6e7b2884ed6a46989164a2a41"
+    ],
+    "image": "q16-complementary-polarimeter-verifier:rework-r1",
+    "memory_mb": 8192,
+    "optional": [],
+    "overlays": {},
+    "public_sha256": {
+      "raw_s4.py": "6a946e62b8f790bc980f56e74ce55798ddd8f9f215100afc78af431b81f6fb05",
+      "shape_check.py": "7da9136b2ac1e1791709425de743637be40665c3737cb4065d93b71d229956df",
+      "simulate_design.py": "eae07912d57f104e6ebd7a028a398836abf84f501e712fd2539973495a1164d7"
+    },
+    "required": [
+      "photonics-required-solver-use.json"
+    ],
+    "test_sha256": "28777b4a56eb3e6e7aa8d142d091f47a34fb405101731d7544f95ec6df2abeb8",
+    "timeout": 300
+  },
+  "Q24": {
+    "cpus": 2,
+    "external_runtime": false,
+    "ids": [
+      "sha256:043008915f3d6df8eb9ad6446289eeab236c85ef34237bd170b745132e8e3616",
+      "sha256:5adbabb30a1fb5382517fa1b0f843b3164bdcc25bbc10d2839fc664dc56cbf80"
+    ],
+    "image": "q24-dual-pole-rework-verifier:r1",
+    "memory_mb": 4096,
+    "optional": [],
+    "overlays": {},
+    "public_sha256": {
+      "RUNNING.md": "2a32cca137045632a0daeb59c548babb3f7bee52cdf589e755e59d8690481b77",
+      "check_submission.py": "dcd3039eefdae62051e9413da25301516b854617fed8508de47b44cbdf56b8d7",
+      "contract.py": "60ac598bb245831184c7b5774a272587f13e7865c4eb476c197a3508982c7cd6",
+      "model_contract.json": "d1bc6a95eb0e900cd8b32b0d4b24656c7d2b1e532b3f66b9c2bd52e16bb2328c",
+      "model_io.py": "8fbaeeb43a3471e05a87ff864429f651a6720d71b2ca88d52cb6834c719647ec",
+      "ngsolve_forward.py": "6258de08ef0b21bd3b6b15ebcaf23cf2b08cfe9e286e14a0023f0f4646fc341e",
+      "replay.py": "0260ac113728b1b774569457697731673db7c643660a695e2b36490f799373d1",
+      "simulate_design.py": "580f0e2978159449a64d4025087a0f7f0f78cd530d52f44f33934e1c94af09ea",
+      "spec.json": "367a933633953a91466d12b58eccf4c31447b3f1cfe842a99c5490179a53a50a",
+      "validate_submission.py": "536f3a16a779d1639a6e070fce7b24a64cd45de3f99f68d48fe985fce423b31e"
+    },
+    "required": [
+      "photonics-required-solver-use.json",
+      "q14-stopped-snapshot.json",
+      "q14-verifier-start.json"
+    ],
+    "test_sha256": "28777b4a56eb3e6e7aa8d142d091f47a34fb405101731d7544f95ec6df2abeb8",
+    "timeout": 240
+  },
+  "Q27": {
+    "cpus": 6,
+    "external_runtime": false,
+    "ids": [
+      "sha256:b03dcb9d2958e78ec6c3f5b6c6b2c027c0f041da924e702f2f5b3e3cb0a25076",
+      "sha256:d03db44861f7bbb961145421e0a585c9d392373bd20d3c756373aed6bea5013c"
+    ],
+    "image": "q27-scipy-verifier:broadband-alternate-r1",
+    "memory_mb": 12288,
+    "optional": [],
+    "overlays": {},
+    "public_sha256": {
+      "check_submission.sh": "4f929073913a92aeb41a44138c1ad4dec011dbf4d6847f97cb7075163ed4a33f",
+      "file_format.py": "5af91ef075a605dac78230651f4880d97157b469cadb67831e6e42d7e7aa94b8",
+      "simulate.py": "cb6cfce95588d1daae911c6bf05149fff5d233ebf4f5c6d1783a2b1a57d7df8d",
+      "simulate.sh": "b9c45e2ca4208208cb91b1a8549da13eff37a513f741d57455a589f0dc70b62a",
+      "waveguide.py": "1605f463db55639f38ec823059428a0a163d39b369394f4dde1d17c67f8c67ab"
+    },
+    "required": [
+      "photonics-required-solver-use.json"
+    ],
+    "test_sha256": "d1b5fd8b03f3c8bcb6b80781b03713d3f7c3c94cc79a69dd66bd0712958f8e83",
+    "timeout": 900
+  },
+  "Q30": {
+    "cpus": 6,
+    "external_runtime": false,
+    "ids": [
+      "sha256:0cc2d3cea614fb3e2b2b2ce4165a9891f8a868468b0332a4f4a779fae66aa39f",
+      "sha256:1e9288525e5269d77241f647a1f79e69b164d8adec300962d45b8fa8e9bd6714"
+    ],
+    "image": "q30-ngsolve-verifier:lantern-r1",
+    "memory_mb": 16384,
+    "optional": [],
+    "overlays": {},
+    "public_sha256": {
+      "ACCEPTANCE.json": "187c3e4219a8b3e29833731ff0114d400fc3b9c753e73d7daf94bbdf3b808ad8",
+      "check_submission.sh": "4f929073913a92aeb41a44138c1ad4dec011dbf4d6847f97cb7075163ed4a33f",
+      "cross_sections.py": "0be3aea218dd4f8317c391e88eacfa36f5b9c6609eb1dd7a52cf1e4f7cfead34",
+      "file_format.py": "8647d77f9f9cea3cf33236b17b7bd893e74c2fda99d2ebb798ac23d4bcfca6e9",
+      "lantern_geometry.py": "fff3e6e3321a50e571c96210d903830234592c27b126f0b8b292949f4470d5b4",
+      "simulate.py": "148e0d1710cd475e10bfa0fe4cfdbde04bec432cfdb1ded3360a7e142f47dc96",
+      "simulate.sh": "205bb16e17cc1523baf7665eb88981b7f22c81c21da2fc46c67de072bd13afde"
+    },
+    "required": [
+      "photonics-required-solver-use.json"
+    ],
+    "test_sha256": "296c5953ff75d212b84f081fd93f09e9a2c95081c59f16efdc134640e6eb939d",
+    "timeout": 1500
+  },
+  "Q31": {
+    "cpus": 2,
+    "external_runtime": false,
+    "ids": [
+      "sha256:9bc00af812e8c6095d59d582b70abf155355e9b803cab88b240cc2fb254382ed",
+      "sha256:f55f7a0a4bb4746a6c16f7795f29877da89aed01e49add10d09ff7b0236e250b"
+    ],
+    "image": "q31-modal-delay-theory-verifier:r1",
+    "memory_mb": 4096,
+    "optional": [],
+    "overlays": {},
+    "public_sha256": {
+      "CONVENTIONS.md": "26fb2512702591b6e868dfd153fe1f3300eab4f53c38c9ee3c23b5c9875b5370",
+      "link_spec.json": "28ca78f0a3f50d8aedd78774cebdf32cf408801dcf449994102c331862599498",
+      "random_inputs.py": "c1d0aa00cb7fbd332ac45041286d74daee12f835276bea5250af0dd79da908cf",
+      "validate.py": "858725407e8499c60482e4d6f9ef74693d346e9d5a15c4fb128a98e58c454ea4"
+    },
+    "required": [],
+    "test_sha256": "28777b4a56eb3e6e7aa8d142d091f47a34fb405101731d7544f95ec6df2abeb8",
+    "timeout": 180
+  },
+  "Q33": {
+    "cpus": 4,
+    "external_runtime": false,
+    "ids": [
+      "sha256:02f40a2f491ca9eab97d185df40252835e0af73bed6c7d30684520ca29fd799b",
+      "sha256:c3ef2085a662b7595535fc1be0bb878209a7910518d89c34f7db6089c3d99904"
+    ],
+    "image": "q33-injected-microlaser-verifier:r2",
+    "memory_mb": 4096,
+    "optional": [],
+    "overlays": {},
+    "public_sha256": {
+      "maxwell_bloch.cpp": "ee0f5cc0082b139f8b199e584757985c9bbf5a190b42af49aad084aeeb3b2114",
+      "protocol.json": "7a1e8b68713400af4dab875e2f76f185422011d76ab68042ad72c7cdb5fc8fb4",
+      "simulate_design.py": "cb49e541dac9d1b88f9a95f07a36ece7992a3234764e47cd02a7fbd0a816a6ef",
+      "validate.py": "e52906513d49c51675d35b65fd3f6129cef7f05d2ed031e5947590f82a02cbcc"
+    },
+    "required": [
+      "photonics-required-solver-use.json"
+    ],
+    "test_sha256": "28777b4a56eb3e6e7aa8d142d091f47a34fb405101731d7544f95ec6df2abeb8",
+    "timeout": 300
+  },
+  "Q34": {
+    "cpus": 6,
+    "external_runtime": false,
+    "ids": [
+      "sha256:32b163410de918edec9a543fc9b556aeb078d3c7fb2ecd15b492233b3b32d745",
+      "sha256:ff0aec01dccc144fa74b001ace234299cfd9e37e8a51ba83c09c68962434bf89"
+    ],
+    "image": "q34-multimode-linewidth-verifier:r2",
+    "memory_mb": 4096,
+    "optional": [],
+    "overlays": {},
+    "public_sha256": {
+      "maxwell_bloch.cpp": "ee0f5cc0082b139f8b199e584757985c9bbf5a190b42af49aad084aeeb3b2114",
+      "protocol.json": "61244e745f8eab8156677132426b5f6cd7340b6dda9d62d2b2cb09a198331b67",
+      "simulate_design.py": "e483d707a64f2ee6c0c9ee5e300f608b582736f04c025b4a959fbd6f75ba36a5",
+      "validate.py": "6140903cfdf3f0b60255e0d72d68609ab0f2b68eb71fe62f609697dcd2e92a80"
+    },
+    "required": [
+      "photonics-required-solver-use.json"
+    ],
+    "test_sha256": "28777b4a56eb3e6e7aa8d142d091f47a34fb405101731d7544f95ec6df2abeb8",
+    "timeout": 240
+  },
+  "Q35": {
+    "cpus": 6,
+    "external_runtime": false,
+    "ids": [
+      "sha256:5f28bd731ecb77d98881f3b38cecb3e3de875abc055aafea3efbfeb04f9081d3",
+      "sha256:fe560ce4479e99c45ed60dea97de3cf33f98f9d6f38dd7b528accdd37da1c760"
+    ],
+    "image": "q35-ngsolve-verifier:microdisk-r1",
+    "memory_mb": 16384,
+    "optional": [],
+    "overlays": {},
+    "public_sha256": {
+      "check_submission.sh": "4f929073913a92aeb41a44138c1ad4dec011dbf4d6847f97cb7075163ed4a33f",
+      "disk_geometry.py": "5581f35e1c3b31c909fb92dbeb7ac9049d30d4eaac6ecea83f5ef65cdb47e940",
+      "file_format.py": "06853a9a20697eed75bd22c33f75d38367de18c2874956b741bf134676087b49",
+      "finite_disk.py": "614afaaad252f7911a1171e77d07b25c7a7e2524b16fc9512e0ff1ee876acd48",
+      "simulate.py": "c4fae807928d851282337cf2ec7e6b1de32276b9dec6b350e6b1b01a5832a80a",
+      "simulate.sh": "b9c45e2ca4208208cb91b1a8549da13eff37a513f741d57455a589f0dc70b62a"
+    },
+    "required": [
+      "photonics-required-solver-use.json"
+    ],
+    "test_sha256": "71d34327d14a1dfdc83caba7b8706d3684f1dc564d5238d50836536db80eb1ac",
+    "timeout": 1500
+  }
+}

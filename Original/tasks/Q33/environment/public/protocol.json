@@ -1,0 +1,32 @@
+{
+  "schema": "q33-eventual-attractors-v2",
+  "units": {"length": "L", "time": "L/c", "angular_frequency": "c/L"},
+  "device": "pec-slab",
+  "pump": 0.13,
+  "w_atom": 20.5,
+  "gamma_perp": 3.0,
+  "gamma_parallel": 0.001,
+  "injected_w": 20.3,
+  "dt_fraction": 0.72,
+  "seed": 247,
+  "drive_start": 5000,
+  "drive_ramp": 1000,
+  "sample_stride": "cells//10",
+  "drive_amplitudes": {"drive_a": 0.315, "drive_b": 0.38},
+  "cases": {
+    "free_640": {"cells": 640, "amplitude": "zero", "stop": 10000},
+    "free_800": {"cells": 800, "amplitude": "zero", "stop": 10000},
+    "a_640": {"cells": 640, "amplitude": "drive_a", "stop": 24000},
+    "a_800": {"cells": 800, "amplitude": "drive_a", "stop": 24000},
+    "b_640": {"cells": 640, "amplitude": "drive_b", "stop": 24000}
+  },
+  "observe": {
+    "steady_windows": [[0.67, 0.83], [0.83, 1.0]],
+    "drive_cases_before_ramp": [[2750, 3850], [3850, 4975]],
+    "right_probe_x": 1.125,
+    "phase": "exp(-i omega t), field referenced to common solver time",
+    "continuum_outgoing_phase_plane_x": 1.0,
+    "power": "squared magnitude of complex electric field normalized in one outgoing vacuum channel",
+    "population_sample_x": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+  }
+}

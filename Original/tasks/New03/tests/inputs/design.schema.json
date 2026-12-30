@@ -1,0 +1,530 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Explicit finite LNOI access geometry and conditional resonator inputs",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "new03-self-modeling-design-v4"
+    },
+    "optical": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cell_size_y_um": {
+          "type": "number",
+          "minimum": 8.2,
+          "maximum": 16
+        },
+        "regions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 96,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "material": {
+                "enum": [
+                  "air",
+                  "oxide",
+                  "lithium_niobate"
+                ]
+              },
+              "polygon_xy_um": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 2048,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "z_interval_um": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "material",
+              "polygon_xy_um",
+              "z_interval_um"
+            ]
+          }
+        },
+        "leads": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "channel": {
+                "enum": [
+                  "bus",
+                  "resonator"
+                ]
+              },
+              "boundary_side": {
+                "enum": [
+                  "x_minus",
+                  "x_plus"
+                ]
+              },
+              "uniform_x_interval_um": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "reference_center_yz_um": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "cross_section_regions": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 64,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                    },
+                    "material": {
+                      "enum": [
+                        "air",
+                        "oxide",
+                        "lithium_niobate"
+                      ]
+                    },
+                    "polygon_yz_um": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 2048,
+                      "items": {
+                        "type": "array",
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "items": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "material",
+                    "polygon_yz_um"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "id",
+              "channel",
+              "boundary_side",
+              "uniform_x_interval_um",
+              "reference_center_yz_um",
+              "cross_section_regions"
+            ]
+          }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "incident_lead_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "center_um": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "required": [
+            "incident_lead_id",
+            "center_um"
+          ]
+        },
+        "bus_incident_cut": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "lead_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "center_um": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number"
+              }
+            },
+            "size_yz_um": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "lead_id",
+            "center_um",
+            "size_yz_um"
+          ]
+        },
+        "bus_transmitted_cut": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "lead_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "center_um": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number"
+              }
+            },
+            "size_yz_um": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "lead_id",
+            "center_um",
+            "size_yz_um"
+          ]
+        },
+        "resonator_output_cuts": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "lead_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "center_um": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "size_yz_um": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "lead_id",
+              "center_um",
+              "size_yz_um"
+            ]
+          }
+        }
+      },
+      "required": [
+        "cell_size_y_um",
+        "regions",
+        "leads",
+        "source",
+        "bus_incident_cut",
+        "bus_transmitted_cut",
+        "resonator_output_cuts"
+      ]
+    },
+    "acoustic": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "frequency_GHz": {
+          "type": "number",
+          "minimum": 2.5,
+          "maximum": 3.7
+        },
+        "signed_q_rad_per_um": {
+          "type": "number",
+          "minimum": -0.85,
+          "maximum": 0.85
+        },
+        "traction_GPa": {
+          "type": "number",
+          "minimum": 0.00015,
+          "maximum": 0.06
+        },
+        "active_length_um": {
+          "type": "number",
+          "minimum": 25,
+          "maximum": 200
+        },
+        "reference_lead_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        },
+        "cross_section_regions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "material": {
+                "enum": [
+                  "air",
+                  "oxide",
+                  "lithium_niobate"
+                ]
+              },
+              "polygon_yz_um": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 2048,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "material",
+              "polygon_yz_um"
+            ]
+          }
+        },
+        "driven_boundary_segment_yz_um": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "required": [
+        "frequency_GHz",
+        "signed_q_rad_per_um",
+        "traction_GPa",
+        "active_length_um",
+        "reference_lead_id",
+        "cross_section_regions",
+        "driven_boundary_segment_yz_um"
+      ]
+    },
+    "modes": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "enum": [
+              "A",
+              "B"
+            ]
+          },
+          "reference_wavelength_um": {
+            "const": 1.556
+          },
+          "beta_rad_per_um": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "field_evidence_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 512
+          },
+          "field_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "id",
+          "reference_wavelength_um",
+          "beta_rad_per_um",
+          "field_evidence_path",
+          "field_sha256"
+        ]
+      }
+    },
+    "closed_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "conditional_length_um": {
+          "type": "number",
+          "minimum": 120,
+          "maximum": 600
+        }
+      },
+      "required": [
+        "conditional_length_um"
+      ]
+    },
+    "operating_point": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "carrier_wavelength_um": {
+          "type": "number",
+          "minimum": 1.552,
+          "maximum": 1.56
+        },
+        "carrier_mode_id": {
+          "enum": [
+            "A",
+            "B"
+          ]
+        },
+        "auxiliary_mode_id": {
+          "enum": [
+            "A",
+            "B"
+          ]
+        },
+        "auxiliary_sideband": {
+          "enum": [
+            "lower",
+            "upper"
+          ]
+        },
+        "nominal_transmission_direction": {
+          "enum": [
+            "+x",
+            "-x"
+          ]
+        },
+        "mode_orders": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "A": {
+              "type": "integer",
+              "minimum": 20,
+              "maximum": 1000
+            },
+            "B": {
+              "type": "integer",
+              "minimum": 20,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      "required": [
+        "carrier_wavelength_um",
+        "carrier_mode_id",
+        "auxiliary_mode_id",
+        "auxiliary_sideband",
+        "nominal_transmission_direction",
+        "mode_orders"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "optical",
+    "acoustic",
+    "modes",
+    "closed_path",
+    "operating_point"
+  ]
+}

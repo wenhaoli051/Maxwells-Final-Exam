@@ -1,0 +1,23 @@
+{
+  "CLI": [
+    "python",
+    "solve.py",
+    "--input",
+    "INPUT.json",
+    "--output",
+    "OUTPUT.json"
+  ],
+  "stage": "reconstruct",
+  "input": {
+    "scout_counts": "3Poissonintegers",
+    "active_counts": "6x101Poissonintegers",
+    "detector_frequency_pixels": "101x2integers",
+    "calibration": "publicgeometry/illumination/budgets",
+    "held_requests": "3knownunobservedqueries",
+    "case_label": "publicbookkeepinglabel,nophysicalpriororseed"
+  },
+  "output": {
+    "parameters": "100finite realnumbers;decodedmaps/depthsinsidepublicbounds"
+  },
+  "no_truth_parameter_equality_scoring": true
+}

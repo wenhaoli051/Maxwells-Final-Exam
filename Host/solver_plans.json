@@ -1,0 +1,493 @@
+{
+  "New01": {
+    "solver": "Meep",
+    "version": "1.25.0",
+    "schema": "new01-meep-stwp-v1",
+    "timeout_sec": 90,
+    "invalid_candidate_exit": 42,
+    "record_invalid_candidate": true,
+    "record_deadline_limited": true,
+    "grade_gate": "required_meep",
+    "outputs": [
+      "metadata_sha256",
+      "raw_members_sha256"
+    ],
+    "proof_fields": [
+      "metadata_sha256",
+      "raw_members_sha256"
+    ],
+    "command": "/opt/em-suite/bin/em-fdtd-python -I -B /app/public/simulate.py",
+    "artifact": "design.json",
+    "package_sha256": "3c12386144a880054ab3593c6c3bcfa094f7e8ddd6e55ab50cfd3833d185a687",
+    "files": [
+      "grating/metadata.json",
+      "grating/vacuum.npz",
+      "grating/device.npz"
+    ],
+    "origin_replacements": 1,
+    "origin_binding_sha256": "2cd0984915eb71d02f12d9917186786995c3aa3fb9fac69eb23979f32074c4d3"
+  },
+  "New02": {
+    "command": "/opt/em-suite/bin/em-fdtd-python -I -B /app/public/calibrate.py",
+    "grade_gate": "authentic_meep_calibration",
+    "invalid_candidate_exit": 42,
+    "outputs": [
+      "contract_sha256",
+      "binary_sha256",
+      "raw_manifest_sha256"
+    ],
+    "proof_fields": [
+      "binary_sha256",
+      "raw_manifest_sha256"
+    ],
+    "record_deadline_limited": true,
+    "record_invalid_candidate": true,
+    "schema": "finite-optical-relief-calibration-v1",
+    "solver": "Meep",
+    "timeout_sec": 300,
+    "version": "1.25.0",
+    "artifact": "layout.npy",
+    "package_sha256": "c4e10e99120e9254a9e418f060c71dc95ef7fa6ea09a8b2c6fa7a9a2c9562762",
+    "files": [
+      "calibration_manifest.json",
+      "meep_calibration.npz"
+    ],
+    "origin_replacements": 1,
+    "origin_binding_sha256": "2593e730be936185e1c0550c237ee88ab20241d293ab8c3545d441ce81ae0cac"
+  },
+  "New06": {
+    "solver": "Meep",
+    "version": "1.25.0",
+    "schema": "new06-meep-fibre-v1",
+    "timeout_sec": 2400,
+    "invalid_candidate_exit": 42,
+    "record_invalid_candidate": true,
+    "record_deadline_limited": true,
+    "grade_gate": "required_meep",
+    "outputs": [
+      "metadata_sha256",
+      "raw_members_sha256",
+      "study_sha256",
+      "execution_mode"
+    ],
+    "proof_fields": [
+      "metadata_sha256",
+      "raw_members_sha256",
+      "study_sha256",
+      "execution_mode",
+      "archive_manifest_sha256",
+      "archive_case"
+    ],
+    "command": "/opt/em-suite/bin/em-fdtd-python -I -B /app/public/simulate.py",
+    "artifact": "design.json",
+    "package_sha256": "e70dc3c7ae46690490b09736a3cf7a4ce4d7322af25024c29f0284371aedd0b4",
+    "files": [
+      "meep/metadata.json",
+      "meep/vortex.npz",
+      "meep/unwound.npz"
+    ],
+    "origin_replacements": 2,
+    "origin_binding_sha256": "16c80913c86856acb5f02ece43c12d4429570358ed2697e84573f7841967cfd6"
+  },
+  "New09": {
+    "solver": "Meep",
+    "version": "1.25.0",
+    "schema": "new09-meep-ridge-v1",
+    "grade_gate": "protected_meep",
+    "timeout_sec": 600,
+    "command": "/opt/em-suite/bin/em-fdtd-python -I -B /app/public/simulate.py",
+    "invalid_candidate_exit": 42,
+    "record_deadline_limited": true,
+    "record_invalid_candidate": true,
+    "outputs": [
+      "metadata_sha256",
+      "raw_members_sha256"
+    ],
+    "proof_fields": [
+      "metadata_sha256",
+      "raw_members_sha256"
+    ],
+    "artifact": "design.json",
+    "package_sha256": "34dc229d27ca82ed9c1e7d70480178955f011d46bbb3993932df8847dfdaa971",
+    "files": [
+      "meep/metadata.json",
+      "meep/main_single.npz",
+      "meep/main_pair.npz",
+      "meep/join_pair.npz",
+      "meep/passive_single_0.npz",
+      "meep/passive_single_1.npz",
+      "meep/passive_single_2.npz",
+      "meep/passive_single_3.npz",
+      "meep/passive_pair_0.npz",
+      "meep/passive_pair_1.npz",
+      "meep/passive_pair_2.npz"
+    ],
+    "origin_replacements": 1,
+    "origin_binding_sha256": "e06f4307fa9a21a25edc2e9ba0276334ac676e6f94f1ff998ecbd435d2dbdbd6"
+  },
+  "New10": {
+    "command": "/opt/em-suite/bin/em-fdtd-python -I -B /app/public/simulate.py",
+    "grade_gate": "protected_meep",
+    "invalid_candidate_exit": 42,
+    "outputs": [
+      "metadata_sha256",
+      "raw_members_sha256"
+    ],
+    "proof_fields": [
+      "metadata_sha256",
+      "raw_members_sha256"
+    ],
+    "record_deadline_limited": true,
+    "record_invalid_candidate": true,
+    "schema": "new10-meep-ports-v1",
+    "solver": "Meep",
+    "timeout_sec": 600,
+    "version": "1.25.0",
+    "artifact": "design.json",
+    "package_sha256": "3758d80cdc7211e46a6b8037285b4338de5a88a1b0a2df191be69de65125b3d3",
+    "files": [
+      "meep/metadata.json",
+      "meep/complex_ports.npz"
+    ],
+    "origin_replacements": 1,
+    "origin_binding_sha256": "98ca033cc4c22b26b11b1d0ea79237fc3e79849d69d645e05aa1f84355125d2c"
+  },
+  "New11": {
+    "command": "/opt/em-suite/bin/em-fdtd-python -I -B /app/public/simulate.py",
+    "grade_gate": "protected_meep",
+    "invalid_candidate_exit": 42,
+    "outputs": [
+      "metadata_sha256",
+      "raw_members_sha256",
+      "actual_meep_runs"
+    ],
+    "proof_fields": [
+      "metadata_sha256",
+      "raw_members_sha256",
+      "actual_meep_runs"
+    ],
+    "record_deadline_limited": true,
+    "record_invalid_candidate": true,
+    "schema": "new11-meep-cold-cavity-v1",
+    "solver": "Meep",
+    "timeout_sec": 420,
+    "version": "1.25.0",
+    "artifact": "design.json",
+    "package_sha256": "bfef803f6e216a147a18334bdde96f34713a90b21adcc72557f698e2a46bc6bb",
+    "files": [
+      "cold/metadata.json",
+      "cold/uniform.npz",
+      "cold/modulated.npz"
+    ],
+    "origin_replacements": 1,
+    "origin_binding_sha256": "5fc17f6370ad7705fb45160aae15d53a2dd286e4a097e149a8ad85679b394044"
+  },
+  "Q11": {
+    "solver": "Meep",
+    "version": "1.25.0",
+    "schema": "q11_meep_current_r2",
+    "timeout_sec": 180,
+    "invalid_candidate_exit": 3,
+    "record_invalid_candidate": true,
+    "record_deadline_limited": true,
+    "grade_gate": "protected_meep_use",
+    "outputs": [
+      "nominal",
+      "near_field"
+    ],
+    "command": "/opt/em-suite/bin/em-fdtd-python -I -B /app/public/simulate_design.py",
+    "artifact": "design.json",
+    "package_sha256": "b5aba42183bfe7b4a2e3259817b51cb1a3db37a1a38a511531748ccaed86da95",
+    "files": [],
+    "origin_replacements": 0,
+    "origin_binding_sha256": null
+  },
+  "Q14": {
+    "command": "/opt/q14/bin/python -I -B /app/public/simulate_design.py",
+    "grade_gate": "required_solver_pass",
+    "outputs": [
+      "fields",
+      "sensor_z_mm",
+      "field_wavelength_combinations"
+    ],
+    "proof_fields": [
+      "field_wavelength_combinations"
+    ],
+    "schema": "q14-optiland-public-trace-v1",
+    "solver": "Optiland",
+    "timeout_sec": 100,
+    "version": "0.6.3",
+    "artifact": "prescription.json",
+    "package_sha256": "fa77d1b90de79e66dfab41ec139fc07287812c0dfe9f2a1ed0e033b3669f6eed",
+    "files": [],
+    "origin_replacements": 0,
+    "origin_binding_sha256": null
+  },
+  "Q16": {
+    "solver": "S4",
+    "version": "7fd00a231610bff51f5c7de5f723e3956eab7453",
+    "schema": "q16_complementary_s4_receipt_r1",
+    "invalid_candidate_exit": 3,
+    "record_invalid_candidate": true,
+    "record_deadline_limited": true,
+    "timeout_sec": 100,
+    "grade_gate": "protected_s4_use",
+    "outputs": [
+      "main",
+      "control"
+    ],
+    "command": "/opt/em-suite/bin/em-fem-python -I -B /app/public/simulate_design.py",
+    "artifact": "design.json",
+    "package_sha256": "844b4e7cff723e484a38d98657650ccdb1147cea9523292b7517239508cf97ea",
+    "files": [],
+    "origin_replacements": 0,
+    "origin_binding_sha256": null
+  },
+  "Q24": {
+    "command": "/opt/em-suite/bin/em-fem-python -I -B /app/public/replay.py",
+    "solver": "NGSolve",
+    "version": "6.2.2608",
+    "schema": "q24_two_pole_ngsolve_replay_v1",
+    "timeout_sec": 120,
+    "invalid_candidate_exit": 42,
+    "record_deadline_limited": true,
+    "outputs": [
+      "model_contract_sha256",
+      "sweep",
+      "dofs"
+    ],
+    "proof_fields": [
+      "model_contract_sha256",
+      "sweep",
+      "dofs"
+    ],
+    "grade_gate": "protected_ngsolve",
+    "artifact": "design.json",
+    "package_sha256": "0abeecc4795e726c6b97de4f7afbd2feaef20a1d40527afd5ac6210cc63b8b08",
+    "files": [],
+    "origin_replacements": 1,
+    "origin_binding_sha256": "3eeb675579183015bdf439c9933baaab5fb1bb3c171ff1d8a8f892184af58dc8"
+  },
+  "Q27": {
+    "command": "/opt/em-suite/bin/em-fem-python -I -B /app/public/simulate.py",
+    "solver": "SciPy-SuperLU",
+    "version": "1.12.0",
+    "schema": "q27_superlu_waveguide_v1",
+    "timeout_sec": 100,
+    "invalid_candidate_exit": 42,
+    "record_invalid_candidate": true,
+    "record_deadline_limited": true,
+    "grade_gate": "required_solver_pass",
+    "outputs": [
+      "frequency_runs",
+      "geometry_sha256"
+    ],
+    "proof_fields": [
+      "frequency_runs",
+      "geometry_sha256"
+    ],
+    "artifact": "design.json",
+    "package_sha256": "9fa2332d01819262a61a9812f522d949d68971d713d0e0185951efc40a41e0d3",
+    "files": [],
+    "origin_replacements": 0,
+    "origin_binding_sha256": null
+  },
+  "Q30": {
+    "command": "/opt/em-suite/bin/em-fem-python -I -B /app/public/simulate.py",
+    "solver": "NGSolve",
+    "version": "6.2.2608",
+    "schema": "q30_ngsolve_photonic_lantern_v1",
+    "timeout_sec": 240,
+    "invalid_candidate_exit": 42,
+    "record_invalid_candidate": true,
+    "record_deadline_limited": true,
+    "grade_gate": "required_solver_pass",
+    "outputs": [
+      "results",
+      "geometry_sha256",
+      "slice_count",
+      "maximum_ndof"
+    ],
+    "proof_fields": [
+      "results",
+      "geometry_sha256",
+      "slice_count",
+      "maximum_ndof"
+    ],
+    "artifact": "design.json",
+    "package_sha256": "d6a1c384c5d13dabda668a67145095c9295630dace3d60d0c47d6868f5c934d4",
+    "files": [],
+    "origin_replacements": 0,
+    "origin_binding_sha256": null
+  },
+  "Q33": {
+    "solver": "Maxwell-Bloch",
+    "version": "ee0f5cc0082b139f8b199e584757985c9bbf5a190b42af49aad084aeeb3b2114",
+    "schema": "q33-maxwell-bloch-attractors-v2",
+    "grade_gate": "protected_maxwell_bloch",
+    "timeout_sec": 1500,
+    "command": "/opt/em-suite/bin/em-fem-python -I -B /app/public/simulate_design.py",
+    "invalid_candidate_exit": 42,
+    "record_deadline_limited": true,
+    "record_invalid_candidate": true,
+    "outputs": [
+      "contract_sha256",
+      "binary_sha256",
+      "raw_manifest_sha256"
+    ],
+    "proof_fields": [
+      "binary_sha256",
+      "raw_manifest_sha256"
+    ],
+    "artifact": "design.json",
+    "package_sha256": "f1c137e7f0e2af869ccca4daa88d2477ba65b4b5a2246b81818711c96574fee8",
+    "files": [
+      "cases/free_640/field_trace.csv",
+      "cases/free_640/field_inversion.csv",
+      "cases/free_640/field_status.txt",
+      "cases/free_640/receipt.json",
+      "cases/free_800/field_trace.csv",
+      "cases/free_800/field_inversion.csv",
+      "cases/free_800/field_status.txt",
+      "cases/free_800/receipt.json",
+      "cases/a_640/field_trace.csv",
+      "cases/a_640/field_inversion.csv",
+      "cases/a_640/field_status.txt",
+      "cases/a_640/receipt.json",
+      "cases/a_800/field_trace.csv",
+      "cases/a_800/field_inversion.csv",
+      "cases/a_800/field_status.txt",
+      "cases/a_800/receipt.json",
+      "cases/b_640/field_trace.csv",
+      "cases/b_640/field_inversion.csv",
+      "cases/b_640/field_status.txt",
+      "cases/b_640/receipt.json"
+    ],
+    "origin_replacements": 1,
+    "origin_binding_sha256": "d235aa99859793f0ca6219529382b646f29ab89cd3780f6ec098c13ec3053d28"
+  },
+  "Q34": {
+    "solver": "Maxwell-Bloch",
+    "version": "ee0f5cc0082b139f8b199e584757985c9bbf5a190b42af49aad084aeeb3b2114",
+    "schema": "q34-open-cavity-phase-diffusion-r2",
+    "grade_gate": "protected_maxwell_bloch",
+    "timeout_sec": 1850,
+    "command": "/opt/em-suite/bin/em-fem-python -I -B /app/public/simulate_design.py",
+    "invalid_candidate_exit": 42,
+    "record_deadline_limited": true,
+    "record_invalid_candidate": true,
+    "outputs": [
+      "contract_sha256",
+      "binary_sha256",
+      "raw_manifest_sha256"
+    ],
+    "proof_fields": [
+      "binary_sha256",
+      "raw_manifest_sha256"
+    ],
+    "artifact": "design.json",
+    "package_sha256": "5f90712410804646f62853f0c89113ce99b890fefbfb9e597c629799b2ce0ea4",
+    "files": [
+      "cases/single/7013/field_trace.csv",
+      "cases/single/7013/field_inversion.csv",
+      "cases/single/7013/field_status.txt",
+      "cases/single/7013/receipt.json",
+      "cases/single/13063/field_trace.csv",
+      "cases/single/13063/field_inversion.csv",
+      "cases/single/13063/field_status.txt",
+      "cases/single/13063/receipt.json",
+      "cases/single/21599/field_trace.csv",
+      "cases/single/21599/field_inversion.csv",
+      "cases/single/21599/field_status.txt",
+      "cases/single/21599/receipt.json",
+      "cases/single/32467/field_trace.csv",
+      "cases/single/32467/field_inversion.csv",
+      "cases/single/32467/field_status.txt",
+      "cases/single/32467/receipt.json",
+      "cases/single/48541/field_trace.csv",
+      "cases/single/48541/field_inversion.csv",
+      "cases/single/48541/field_status.txt",
+      "cases/single/48541/receipt.json",
+      "cases/single/62969/field_trace.csv",
+      "cases/single/62969/field_inversion.csv",
+      "cases/single/62969/field_status.txt",
+      "cases/single/62969/receipt.json",
+      "cases/double/8423/field_trace.csv",
+      "cases/double/8423/field_inversion.csv",
+      "cases/double/8423/field_status.txt",
+      "cases/double/8423/receipt.json",
+      "cases/double/14731/field_trace.csv",
+      "cases/double/14731/field_inversion.csv",
+      "cases/double/14731/field_status.txt",
+      "cases/double/14731/receipt.json",
+      "cases/double/27893/field_trace.csv",
+      "cases/double/27893/field_inversion.csv",
+      "cases/double/27893/field_status.txt",
+      "cases/double/27893/receipt.json",
+      "cases/double/39119/field_trace.csv",
+      "cases/double/39119/field_inversion.csv",
+      "cases/double/39119/field_status.txt",
+      "cases/double/39119/receipt.json",
+      "cases/double/52361/field_trace.csv",
+      "cases/double/52361/field_inversion.csv",
+      "cases/double/52361/field_status.txt",
+      "cases/double/52361/receipt.json",
+      "cases/double/79433/field_trace.csv",
+      "cases/double/79433/field_inversion.csv",
+      "cases/double/79433/field_status.txt",
+      "cases/double/79433/receipt.json",
+      "cases/double_half_noise/9277/field_trace.csv",
+      "cases/double_half_noise/9277/field_inversion.csv",
+      "cases/double_half_noise/9277/field_status.txt",
+      "cases/double_half_noise/9277/receipt.json",
+      "cases/double_half_noise/16691/field_trace.csv",
+      "cases/double_half_noise/16691/field_inversion.csv",
+      "cases/double_half_noise/16691/field_status.txt",
+      "cases/double_half_noise/16691/receipt.json",
+      "cases/double_half_noise/28211/field_trace.csv",
+      "cases/double_half_noise/28211/field_inversion.csv",
+      "cases/double_half_noise/28211/field_status.txt",
+      "cases/double_half_noise/28211/receipt.json",
+      "cases/double_half_noise/40591/field_trace.csv",
+      "cases/double_half_noise/40591/field_inversion.csv",
+      "cases/double_half_noise/40591/field_status.txt",
+      "cases/double_half_noise/40591/receipt.json",
+      "cases/double_half_noise/56713/field_trace.csv",
+      "cases/double_half_noise/56713/field_inversion.csv",
+      "cases/double_half_noise/56713/field_status.txt",
+      "cases/double_half_noise/56713/receipt.json",
+      "cases/double_half_noise/81101/field_trace.csv",
+      "cases/double_half_noise/81101/field_inversion.csv",
+      "cases/double_half_noise/81101/field_status.txt",
+      "cases/double_half_noise/81101/receipt.json"
+    ],
+    "origin_replacements": 1,
+    "origin_binding_sha256": "9ac068b99289828d6f01f7f3aa064fec7530cfef78aa9c009b7d7e3085f2f82f"
+  },
+  "Q35": {
+    "command": "/opt/em-suite/bin/em-fem-python -I -B /app/public/simulate.py",
+    "solver": "NGSolve",
+    "version": "6.2.2608",
+    "schema": "q35_ngsolve_deformed_microdisk_v1",
+    "timeout_sec": 260,
+    "invalid_candidate_exit": 42,
+    "record_invalid_candidate": true,
+    "record_deadline_limited": true,
+    "grade_gate": "required_solver_pass",
+    "outputs": [
+      "resonances",
+      "geometry",
+      "mesh"
+    ],
+    "proof_fields": [
+      "resonances",
+      "geometry",
+      "mesh"
+    ],
+    "artifact": "design.json",
+    "package_sha256": "74ef750e5046be3edf2e037cd27045908f964da5381c72f0af5f6ae95f1198ca",
+    "files": [],
+    "origin_replacements": 0,
+    "origin_binding_sha256": null
+  }
+}

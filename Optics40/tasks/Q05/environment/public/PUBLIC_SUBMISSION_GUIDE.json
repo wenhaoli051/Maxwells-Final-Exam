@@ -1,0 +1,27 @@
+{
+  "version": "1.0-authoring-review",
+  "production_frozen": false,
+  "entrypoint": "submission.json; top-level keys and bounds are defined by submission.schema.json",
+  "complex_encoding": "Every JSON complex scalar is [real, imaginary]. All numbers must be finite.",
+  "evidence_paths": "Relative regular files inside the submission directory; no symlinks or parent traversal. Each evidence file <=16 MiB, total <=64 MiB. NPZ must contain non-object arrays.",
+  "execution": "The trusted grader imports no student code. It reconstructs the declared geometry and independently checks Maxwell equations, scattering and submitted quantitative claims.",
+  "verdicts": "numeric_pass covers automatic numerical checks only. Theory, prediction chronology and scope of claims remain separate manual scientific review. Missing process evidence is unverified, not an automatic numerical failure.",
+  "chronology": "Save predicted quantities before their independent full-wave validation. Only runner-owned immutable history can verify this order; student timestamps and packaging timestamps cannot.",
+  "reporting": "Disclose mesh/order, normalization, tolerances, actual residuals and power balance, all attempted branches, controls and numerical limitations.",
+  "question": "q05",
+  "physical_contract": "A lossless C4v square lattice of circular air holes in a dielectric slab, air gap and uniform dielectric backing, air exterior. Lengths are in lattice constant a. Full vector Maxwell, exp(-i omega t), f=omega*a/(2*pi*c), kappa=k_parallel*a/(2*pi).",
+  "operating_rule": "Identify the Gamma transmission zero near the submitted seed frequency of the declared E doublet. At each Fourier order locate that same branch zero independently. Report absolute zero-frequency drift separately from the complex Jones response at the recentered frequencies; this does not demonstrate fixed-frequency convergence.",
+  "functional_contract": "Use the entire disk |kappa|<=0.006. Fit one complex alpha_s and one complex alpha_p to T_ss and T_pp versus |kappa|^2 and test directions excluded from fitting. Preserve cross polarization and full complex phase in the actual vector image. An intensity-only image or sqrt(intensity) amplitude is insufficient.",
+  "evidence_content": {
+    "theory": "C4v E-doublet derivation, allowed complex effective-Hamiltonian terms, normalization and assumptions.",
+    "gamma_modes": "Actual outgoing pole, two independent electric field modes/residues, representation/symmetry and convergence evidence.",
+    "complex_bands": "JSON effective_coefficients {A:[r,i],B:[r,i],C:[r,i]}; heldout_bands list of 4 to 12 {radius,phi,root:[r,i]}. phi is radians. Roots are independently reevaluated against Maxwell equations. Effective eigenvalues use Gamma+A*r^2 +/- sqrt(B^2*r^4*cos(2phi)^2+C^2*r^4*sin(2phi)^2/4).",
+    "complex_jones": "Complex 2x2 s/p Jones matrices, their incident transverse vectors, frequencies, kappa points and all-order power checks.",
+    "vector_image": "NPZ input_Ex complex shape (32,32), output_E complex shape (2,32,32), interpreted as Cartesian Ex/Ey. The prescribed input is detailed below.",
+    "same_symmetry_control": "Changed geometry retaining C4v and its measured response. A comparison that retains the function is a robustness control and must not be described as a failure.",
+    "convergence": "Same physical geometry at successively larger Fourier truncation, frequency drift and separate response discrepancy.",
+    "predictions": "Effective coefficients and held-out band predictions saved before their full-wave validation."
+  },
+  "image_definition": "Let coord=arange(32)/32-0.5, X,Y=meshgrid(coord,coord). Real image = 1[abs(X)<0.23 and abs(Y)<0.15]+0.7*1[X^2+Y^2<0.12^2]. Use NumPy FFT convention; retain integer Fourier indices mx^2+my^2<=16, kappa=(0.006/4)*(mx,my). Input is the inverse FFT of that limited spectrum in Cartesian Ex. For each retained Fourier point convert Ex/Ey to local s/p, apply the actual complex Jones T, transform back and inverse FFT. The ideal vector comparison uses diag(alpha_s,alpha_p)*|kappa|^2 in local s/p.",
+  "interpretation": "Different alpha_s and alpha_p define a vector approximation; do not claim an exact polarization-independent scalar Laplacian. Neighboring E modes may have much poorer angular response."
+}

@@ -1,0 +1,7 @@
+{
+  "schema": "q24_two_pole_theory_v1",
+  "frequency_reference": "complex normalized cycles, unequal drive-to-mode linewidths",
+  "sample_offsets_in_pump_hwhm": [-1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5],
+  "definition": "AR(f) / AR(f0) = ((f0-p1)/(f-p1))^2 ((2*f0-p2)/(2*f-p2))",
+  "constraints": "same linear geometry and undepleted drive; no finite transverse size or pump depletion is simulated"
+}

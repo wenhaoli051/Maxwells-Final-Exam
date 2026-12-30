@@ -1,0 +1,17 @@
+{
+  "schema": "q24_aperiodic_shg_v2",
+  "length_unit_um": 1.55,
+  "material_indices": {"L": 1.45, "H": 2.35, "N": 2.1},
+  "allowed_layers": [12, 30],
+  "allowed_active_domains": [3, 6],
+  "width_range": [0.018, 0.42],
+  "stack_length_range": [2.35, 3.25],
+  "active_length_range": [0.26, 0.75],
+  "pump_range": [0.97, 1.03],
+  "polarization": "E_z",
+  "phasor": "exp(-i*omega*t)",
+  "air_padding": 0.18,
+  "transverse_height": 0.14,
+  "blind_relative_layer_bias_bound": 0.0012,
+  "blind_pump_offset_bound": 0.0008
+}

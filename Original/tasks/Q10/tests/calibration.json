@@ -1,0 +1,13 @@
+{
+  "lossless_edge_error": 0.0002,
+  "weak_edge_error": 2e-06,
+  "damped_positive_edge_error": 0.0002,
+  "damped_usable_edge_error": 0.0002,
+  "monodromy_error": 2e-05,
+  "harmonic_7_error": 2e-05,
+  "harmonic_11_error": 2e-05,
+  "static_polariton_error": 1e-07,
+  "time_history_error": 2e-05,
+  "time_work_error": 2e-05,
+  "state_and_work_error": 2e-07
+}

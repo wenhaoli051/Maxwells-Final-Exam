@@ -1,0 +1,266 @@
+{
+  "schema": "new03-material-inputs-v4",
+  "units": {
+    "length": "um",
+    "frequency": "GHz unless explicitly reciprocal um",
+    "stiffness": "GPa",
+    "density": "g/cm^3"
+  },
+  "coordinates": {
+    "global": [
+      "x propagation",
+      "y lateral",
+      "z height"
+    ],
+    "crystal_axes_in_global_order": [
+      "Y",
+      "Z",
+      "X"
+    ],
+    "right_handed": true
+  },
+  "air": {
+    "epsilon_r": 1,
+    "mu_r": 1
+  },
+  "lithium_niobate": {
+    "epsilon_diagonal_global_at_1_556um": [
+      4.888520999999999,
+      4.571044,
+      4.888520999999999
+    ],
+    "reference_wavelength_um": 1.556,
+    "ordinary_index_at_reference": 2.211,
+    "extraordinary_index_at_reference": 2.138,
+    "stiffness_crystal_GPa": [
+      [
+        199.5,
+        55.27,
+        67.67,
+        8.7,
+        0,
+        0
+      ],
+      [
+        55.27,
+        199.5,
+        67.67,
+        -8.7,
+        0,
+        0
+      ],
+      [
+        67.67,
+        67.67,
+        235.2,
+        0,
+        0,
+        0
+      ],
+      [
+        8.7,
+        -8.7,
+        0,
+        59.48,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        59.48,
+        8.7
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        8.7,
+        72.115
+      ]
+    ],
+    "density": 4.64,
+    "photoelastic_crystal": [
+      [
+        -0.026,
+        0.09,
+        0.133,
+        -0.075,
+        0,
+        0
+      ],
+      [
+        0.09,
+        -0.026,
+        0.133,
+        0.075,
+        0,
+        0
+      ],
+      [
+        0.179,
+        0.179,
+        0.071,
+        0,
+        0,
+        0
+      ],
+      [
+        -0.151,
+        0.151,
+        0,
+        0.146,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0.146,
+        -0.151
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        -0.075,
+        -0.057999999999999996
+      ]
+    ]
+  },
+  "oxide": {
+    "epsilon_r_at_reference": 2.085136,
+    "index_at_reference": 1.444,
+    "stiffness_GPa": [
+      [
+        78.4,
+        16,
+        16,
+        0,
+        0,
+        0
+      ],
+      [
+        16,
+        78.4,
+        16,
+        0,
+        0,
+        0
+      ],
+      [
+        16,
+        16,
+        78.4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        31.2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        31.2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        31.2
+      ]
+    ],
+    "density": 2.2
+  },
+  "dispersion": {
+    "definition": "n(lambda)=n_at_reference+S(lambda)-S(1.556), S(lambda)=sqrt(1+sum_j A_j*lambda^2/(lambda^2-B_j)); lambda in um",
+    "ordinary_AB_pairs": [
+      [
+        2.6734,
+        0.01764
+      ],
+      [
+        1.229,
+        0.05914
+      ],
+      [
+        12.614,
+        474.6
+      ]
+    ],
+    "extraordinary_AB_pairs": [
+      [
+        2.9804,
+        0.02047
+      ],
+      [
+        0.5981,
+        0.0666
+      ],
+      [
+        8.9543,
+        416.08
+      ]
+    ],
+    "oxide_AB_pairs": [
+      [
+        0.6961663,
+        0.00467914825849
+      ],
+      [
+        0.4079426,
+        0.013512063073959999
+      ],
+      [
+        0.8974794,
+        97.93400253792099
+      ]
+    ],
+    "validated_wavelength_interval_um": [
+      1.552,
+      1.56
+    ]
+  },
+  "tensor_conventions": {
+    "strain_crystal_order": [
+      "XX",
+      "YY",
+      "ZZ",
+      "2YZ",
+      "2XZ",
+      "2XY"
+    ],
+    "impermeability_output_order": [
+      "BXX",
+      "BYY",
+      "BZZ",
+      "BYZ",
+      "BXZ",
+      "BXY"
+    ],
+    "output_shear_multiplier": 1
+  },
+  "elastic_harmonic_loss": {
+    "Q": 110.0,
+    "phasor_time": "exp(-i Omega t)",
+    "complex_inertial_density_multiplier": "1+i/Q",
+    "traction_amplitude": "real peak harmonic surface traction, not an electrical voltage or accepted RF power"
+  }
+}

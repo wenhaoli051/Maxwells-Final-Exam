@@ -1,0 +1,40 @@
+{
+  "schema": "q35-scientific-policy-r1",
+  "status": "frozen",
+  "resonance_reference_sha256": "9f86d6e8964c1d43dd77c5707b53d6eb5f4abeb01a86addc76d9c77d77afde78",
+  "required_ngsolve_version": "6.2.2608",
+  "min_parity": 0.93,
+  "min_field_overlap": 0.96,
+  "max_guess_error": 0.022,
+  "datum_absolute_error": 0.03,
+  "datum_relative_error": 0.11,
+  "max_ray_sampling_distance": 0.075,
+  "min_ray_polarization_distance": 0.22,
+  "min_ray_sector": 0.68,
+  "max_rel_freq_change": 0.0003,
+  "max_q_log_change": 0.24,
+  "max_angle_change": 0.105,
+  "max_two_circle_distance": 0.04,
+  "min_q": {
+    "TE": 600,
+    "TM": 1000000
+  },
+  "max_eigen_residual": 2e-05,
+  "min_wave_sector": 0.64,
+  "max_ray_wave_distance": {
+    "TE": 0.35,
+    "TM": 0.16
+  },
+  "max_husimi_leak": 0.16,
+  "min_leak_region_support": 0.12,
+  "max_opposite_parity_overlap": 0.08,
+  "max_pair_angle_distance": 0.075,
+  "min_wave_polarization_distance": 0.11,
+  "max_orbit_closure": 0.0002,
+  "min_orbit_growth": 1.1,
+  "max_orbit_determinant_error": 0.03,
+  "max_orbit_growth_claim_error": 0.08,
+  "scientific_controls_sha256": "e5af5f8f17fdad536aeecf3138ec814767f9613f04a164806a55378f2eaae20b",
+  "reference_design_sha256": "e92e605df0ff6f95a49f530de3d3794cd01158879629d08902673aed9421081a",
+  "qualification_replay_sha256": "707610542f2487d76edac5f38296bf8430322f3b6981ba2dc8dfb99306222299"
+}

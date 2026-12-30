@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "q01-self-modeling-execution-request-r1",
+  "title": "Student-authored execution request; packaging and binding only",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_files",
+    "geometry",
+    "argv"
+  ],
+  "properties": {
+    "source_files": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 256,
+      "propertyNames": {
+        "pattern": "^(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "argv": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 128,
+      "prefixItems": [
+        {
+          "enum": [
+            "/opt/em-suite/bin/em-fdtd-python",
+            "/opt/em-suite/bin/em-fem-python"
+          ]
+        },
+        {
+          "const": "-E"
+        },
+        {
+          "const": "-s"
+        },
+        {
+          "const": "-B"
+        },
+        {
+          "type": "string",
+          "pattern": "^@source/[A-Za-z0-9_./-]+\\.py$"
+        }
+      ],
+      "items": {
+        "type": "string",
+        "maxLength": 8192,
+        "pattern": "^[^\\u0000]*$"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "const": "@geometry"
+          }
+        },
+        {
+          "contains": {
+            "const": "@output"
+          }
+        }
+      ]
+    }
+  },
+  "$comment": "No solver_pass, resource, package-version, score or geometry-role fields. Host cross-checks entry membership, canonical path components and size limits. This does not certify solver use."
+}

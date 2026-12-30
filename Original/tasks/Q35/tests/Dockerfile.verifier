@@ -1,0 +1,4 @@
+ARG AGENT_IMAGE=q35-ngsolve-agent:microdisk-r1
+FROM ${AGENT_IMAGE}
+COPY environment/public/disk_geometry.py environment/public/finite_disk.py environment/public/file_format.py tests/physical_analysis.py tests/grade.py tests/grading_policy.json tests/require_structure_solver.py /tests/
+COPY --chmod=0755 tests/test.sh /tests/test.sh

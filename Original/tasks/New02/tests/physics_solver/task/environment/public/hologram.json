@@ -1,0 +1,28 @@
+{
+  "length_unit": "vacuum wavelength",
+  "vacuum_wavelength_nm": 633,
+  "substrate_relative_index": 1.52,
+  "pixel_pitch": 1.8,
+  "phase_states": 16,
+  "macro_side": 112,
+  "illumination_waist": 82.0,
+  "coordinate_waist": 40.0,
+  "relay_numerical_aperture": 0.180,
+  "transverse_window_in_waists": [-2.6, 2.6],
+  "axial_window_in_rayleighs": [-1.08, 1.08],
+  "perturbation_waves": [{"defocus":0.0,"astigmatism":0.0},{"defocus":0.055,"astigmatism":0.046},{"defocus":-0.041,"astigmatism":-0.052}],
+  "working_order": 0,
+  "pixel_calibration": {
+    "resolution": 25,
+    "fine_resolution": 35,
+    "incident_plane_y": -2.08,
+    "output_plane_y": 2.10,
+    "total_y": 7.0,
+    "pml_thickness": 1.0,
+    "frequency": 1.0,
+    "polarization": "Ez",
+    "pulse_bandwidth": 0.24,
+    "until_after_sources": 54,
+    "maximum_measured_pair_classes": 10
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "new03-finite-retained-metrology-v1",
+  "scope": "Original finite observed/retained quantities, not full-device or full-continuum bounds. Full saved-domain comparisons are separately reported and never substituted after seeing pass/fail.",
+  "anchor": "The frozen actual uniform resonator cross-section and source/observation leads. Raised-core lateral centroid is computed from the Boolean LN material above the uniform far-lateral film baseline, relative to the same declared physical lead coordinates; no field-intensity or overlap-optimizing shift is used.",
+  "raised_core_width": "Geometrical lateral bounding width above the uniform film baseline; not mode parity.",
+  "retained_mode_energy_aperture": {
+    "y_relative_to_raised_core_centroid_um": [
+      -1.5,
+      1.5
+    ],
+    "z_relative_to_substrate_interface_um": [
+      -0.72,
+      0.98
+    ],
+    "sampling": [
+      115,
+      105
+    ]
+  },
+  "retained_elastic_volume_aperture": {
+    "halfwidth_rule_um": "min(2,raised_core_width/2+0.42)",
+    "material": "actual LN only",
+    "vertical": "actual submitted LN section above substrate interface"
+  },
+  "retained_interfaces": {
+    "lateral_halfwidth_um": 1.43,
+    "corner_regularization_um": 0.045,
+    "corners": "actual geometric interface corners; no physical interface reconstructed from an old ridge label",
+    "normal": "actual material-interface normal"
+  },
+  "small_strain_metric": "Peak of engineering-strain norm on the retained sampled LN domain. It is not a proof of a whole-LN continuum supremum.",
+  "mode_numerics": {
+    "resonator_coarse_halfwidth_um": 2.72,
+    "resonator_fine_halfwidth_um": 3.2,
+    "bus_halfwidth_um": 2.55,
+    "coarse_maxh_um": 0.15,
+    "fine_maxh_um": 0.115,
+    "domain_z_um": [
+      -2.15,
+      1.48
+    ],
+    "necessary_expansion": "Only if the actual raised core exceeds the box buffer: halfwidth=max(default,abs(core_centroid)+core_width/2+0.75); top=max(1.48,LN_top+0.7). Homogeneous oxide reaching the bottom cut continues through the lower modal numerical boundary.",
+    "fields": "full-vector HCurl/H1, all actual selected families; no parity-role assumption"
+  },
+  "expanded_comparison": "Independent expanded modal domain and complete saved elastic/interface arrays are compared separately. Differences include numerical-domain and retained-aperture sensitivity and are not silently promoted into an exact global quantity."
+}

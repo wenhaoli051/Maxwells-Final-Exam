@@ -1,0 +1,4 @@
+FROM new10-mirror-laser-agent:draft-r1
+USER root
+COPY tests/ /tests/
+RUN chmod 0755 /tests/test.sh

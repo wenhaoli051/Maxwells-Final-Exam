@@ -1,0 +1,4 @@
+FROM q31-modal-delay-theory-agent:r1
+USER root
+COPY tests/grade.py tests/evaluate.py tests/author_qualify.py tests/link_physics.py tests/qualification.json /tests/
+COPY --chmod=0755 tests/test.sh /tests/test.sh

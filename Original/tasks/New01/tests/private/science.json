@@ -1,0 +1,21 @@
+{
+  "schema": "new01-stwp-science-r1",
+  "science_release": "private-pilot-bound",
+  "grating_source_sha256": "9eea856c684170ff8ab0711a9caca4a75bbd085bbe96e12b3346c7ad57ac09f9",
+  "wave_packet_reference_sha256": "d8d32f775538810396ed5e458dce08d4a846d41d323c6fb953fd3ed58e626228",
+  "wave_packet_terminal_sha256": "40fdea895cbfa688653a5701fff088aae9002dbd74845a5802cf896ebf450286",
+  "working_order_meep_phase_calibration_requires_native_control": true,
+  "closure_max": 0.025,
+  "phase_mismatch_max": 0.065,
+  "order_min": 0.025,
+  "grating_design_relmax": 0.008,
+  "min_opposite_each": 5.0,
+  "exit_abs_max": 3.5,
+  "width_ratio_max": 1.24,
+  "energy_min": 0.052,
+  "control_delay_contrast_min": 30.0,
+  "trace_relmax": 0.025,
+  "time_tol": 0.30,
+  "fwhm_abs_tol": 0.42,
+  "energy_abs_tol": 0.0025
+}

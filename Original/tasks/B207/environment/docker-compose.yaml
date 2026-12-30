@@ -1,0 +1,4 @@
+# Explicit Docker loopback-only namespace, matching the verifier guard.
+services:
+  main:
+    network_mode: none

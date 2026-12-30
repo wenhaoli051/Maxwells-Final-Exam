@@ -1,0 +1,36 @@
+{
+  "normalization": {
+    "retarded_time_ps_per_unit": 20.0,
+    "length_km_per_unit": 40.0,
+    "power_W_per_abs_q_squared": 0.038461538461538464,
+    "beta2_ps2_per_km": -20.0,
+    "gamma_W_inv_km_inv": 1.3,
+    "envelope": "complex q, time samples at cell centres of [-24,24)",
+    "scattering_time_operator": "[[-i*lambda,q],[-conj(q),i*lambda]]",
+    "left_incident_component": "exp(-i*lambda*t)",
+    "right_second_component_for_b": "exp(+i*lambda*t)"
+  },
+  "link": {
+    "total_length_km": 24.8,
+    "spans": 4,
+    "attenuation_dB_per_km": 0.2,
+    "span_gain": "exactly compensates linear power loss",
+    "noise": "independent proper complex Gaussian samples, normalized rms modulus 0.006 at each span after gain",
+    "calibration": "q(t)=0.5/cosh(0.5*t) on the same grid"
+  },
+  "alphabet": {
+    "slots": 16,
+    "samples": 1536,
+    "labels": "row 4*c+d carries continuous symbol c and discrete symbol d",
+    "phase_radians": [0.39269908169872414, 1.9634954084936207, 3.5342917352885173, 5.105088062083414],
+    "gray_labels": [0, 1, 3, 2],
+    "real_nft_sampling": {"min": -0.7, "max": 0.7, "uniform_count": 25},
+    "discrete_search_box": {"abs_real_max": 0.20, "imag_min": 0.18, "imag_max": 0.64}
+  },
+  "budget": {
+    "normalized_energy_per_slot_max": 2.2,
+    "normalized_peak_power_max": 1.10,
+    "fraction_of_energy_at_abs_t_above_20_max": 0.001,
+    "fraction_of_fft_energy_at_abs_angular_frequency_above_3_max": 0.025
+  }
+}

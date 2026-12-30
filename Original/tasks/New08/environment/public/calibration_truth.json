@@ -1,0 +1,17 @@
+{
+  "centres_m": [
+    27.3,
+    43.8
+  ],
+  "amplitudes_ue": [
+    0.245,
+    0.148
+  ],
+  "tone_hz": [
+    160.0,
+    266.6666666666667
+  ],
+  "fade_centre_m": 74.5,
+  "one_side_matched_budget": false,
+  "local_frequency_calibration_hz_per_ue": 150000000.0
+}

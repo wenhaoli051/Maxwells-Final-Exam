@@ -1,0 +1,54 @@
+{
+  "platform": "linux/amd64",
+  "version": "2",
+  "helpers": {
+    "alpine:3.23.4": [
+      "sha256:29df493baa13de438d6d2ece3a8333032e0b7b9b9d8cce4ee82194da255f61e1"
+    ],
+    "harbor-prebuilt:harbor-docker-egress-control-sidecar--93ce70874873ba4f": [
+      "sha256:29df493baa13de438d6d2ece3a8333032e0b7b9b9d8cce4ee82194da255f61e1",
+      "sha256:d41a90293e84a1ccbfd12542d3e5171aeaa162b517f6dddc3c4e862d19963180",
+      "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "sha256:d714fa42a57a314249af106fb2207fb3a2cd6d8dc9c2f3f4b3255785adbdf19d",
+      "sha256:17cb9799e3be5ec338210121f42c8f2d16a79c4a9aedb64965bea9defbc53236",
+      "sha256:81ee7f6abc780b11f2b9ad7276efb7c518a1ab8e69abe35c397cef5b3759abd2",
+      "sha256:ca0899bf97e1d0c99eec87a9a1ce3783408d6ae81d5cdae72b81b09003311c26"
+    ],
+    "harbor-prebuilt:harbor-docker-egress-control-sidecar--9af3dc172792cee8": [
+      "sha256:29df493baa13de438d6d2ece3a8333032e0b7b9b9d8cce4ee82194da255f61e1",
+      "sha256:d41a90293e84a1ccbfd12542d3e5171aeaa162b517f6dddc3c4e862d19963180",
+      "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "sha256:d714fa42a57a314249af106fb2207fb3a2cd6d8dc9c2f3f4b3255785adbdf19d",
+      "sha256:5bb9e05876c9cf8c1a657075b4ee8d4e1be8b61b62fd801805a3210f0c153cbc",
+      "sha256:673b367c705f782e315ff1e69c9650e18fd7a21b803a5f47a3f625080ff6665c",
+      "sha256:8d315729d81c62cf7a3bee537f8acdda68a3e6089e87645c24d5e0111172a6d5"
+    ]
+  },
+  "files": {
+    "numerics.tar.zst": {
+      "size": 140269260,
+      "sha256": "281d1ed8fea7d331653d16407c2a4cea2a9bc41b0f001be5fb513e8abcf0afba"
+    },
+    "wave.tar.zst": {
+      "size": 216685266,
+      "sha256": "3b26d4359d308f321363a1ed26fee424a92bc6d0912b403a565d4df1b35ecea4"
+    },
+    "em.tar.zst": {
+      "size": 517175166,
+      "sha256": "145311be68346b8777d2e7d1177db5e9cf6c54b7a31fb4cbd9d18a0724c2100a"
+    },
+    "lens.tar.zst": {
+      "size": 718960321,
+      "sha256": "a9a456795281b7a9572189dd520e2d9b2941cb89b196ea4ea4134f109cb77950"
+    },
+    "helpers.tar.zst": {
+      "size": 45332259,
+      "sha256": "af15f0aed26addd55bccdf5e0d8db3dabb4913c697762cbde5c9ceb6dcb1d6ed"
+    }
+  },
+  "archive": {
+    "name": "Optics40_Public_Runtime_R2.tar",
+    "size": 1638430720,
+    "sha256": "782188c5ad6301da9415db6e56647563b51b8da14cb80b05e16aef532e9764fc"
+  }
+}

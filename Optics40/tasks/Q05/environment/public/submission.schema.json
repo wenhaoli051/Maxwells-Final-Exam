@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "q05 submission contract draft",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "question": {
+      "const": "q05"
+    },
+    "geometry": {
+      "type": "object",
+      "properties": {
+        "epsilon": {
+          "type": "number",
+          "minimum": 8,
+          "maximum": 14
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0.07,
+          "maximum": 0.2
+        },
+        "thickness": {
+          "type": "number",
+          "minimum": 0.35,
+          "maximum": 0.7
+        },
+        "spacer": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 2.3
+        },
+        "backing": {
+          "type": "number",
+          "minimum": 0.03,
+          "maximum": 0.15
+        }
+      },
+      "required": [
+        "epsilon",
+        "radius",
+        "thickness",
+        "spacer",
+        "backing"
+      ],
+      "additionalProperties": false
+    },
+    "frequency": {
+      "type": "number",
+      "minimum": 0.35,
+      "maximum": 0.55
+    },
+    "control_geometry": {
+      "type": "object",
+      "properties": {
+        "epsilon": {
+          "type": "number",
+          "minimum": 8,
+          "maximum": 14
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0.07,
+          "maximum": 0.2
+        },
+        "thickness": {
+          "type": "number",
+          "minimum": 0.35,
+          "maximum": 0.7
+        },
+        "spacer": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 2.3
+        },
+        "backing": {
+          "type": "number",
+          "minimum": 0.03,
+          "maximum": 0.15
+        }
+      },
+      "required": [
+        "epsilon",
+        "radius",
+        "thickness",
+        "spacer",
+        "backing"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "theory": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "gamma_modes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "complex_bands": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "complex_jones": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "vector_image": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "same_symmetry_control": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "convergence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "predictions": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "theory",
+        "gamma_modes",
+        "complex_bands",
+        "complex_jones",
+        "vector_image",
+        "same_symmetry_control",
+        "convergence",
+        "predictions"
+      ],
+      "additionalProperties": false
+    },
+    "frequency_rule": {
+      "const": "gamma_zero_of_declared_E_doublet"
+    }
+  },
+  "required": [
+    "schema_version",
+    "question",
+    "geometry",
+    "frequency",
+    "control_geometry",
+    "evidence",
+    "frequency_rule"
+  ],
+  "additionalProperties": false
+}

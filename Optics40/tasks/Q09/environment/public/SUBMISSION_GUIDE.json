@@ -1,0 +1,25 @@
+{
+  "entrypoint": "submission.json; top-level keys and bounds are defined by submission.schema.json",
+  "complex_encoding": "Every JSON complex scalar is [real, imaginary]. All numbers must be finite.",
+  "evidence_paths": "Relative regular files inside the submission directory; no symlinks or parent traversal. Each evidence file <=16 MiB, total <=64 MiB. NPZ must contain non-object arrays.",
+  "execution": "The trusted grader imports no student code. It reconstructs the declared geometry and independently checks Maxwell equations, scattering and submitted quantitative claims.",
+  "verdicts": "numeric_pass covers automatic numerical checks only. Theory, prediction chronology and scope of claims remain separate manual scientific review. Missing process evidence is unverified, not an automatic numerical failure.",
+  "chronology": "Save predicted quantities before their independent full-wave validation. Only runner-owned immutable history can verify this order; student timestamps and packaging timestamps cannot.",
+  "reporting": "Disclose mesh/order, normalization, tolerances, actual residuals and power balance, all attempted branches, controls and numerical limitations.",
+  "question": "q09",
+  "physical_contract": "Full scalar Maxwell polarization Ez for a z-invariant 2D PEC junction with four width-1 waveguides and dielectric rods. c=mu=1, exp(-i omega t). Ports are [left,bottom,right,top]. First two are the input subspace; both remaining outputs must carry finite power. Outgoing boundary DtN includes evanescent modes.",
+  "normalization": "input_vector is two complex amplitudes in left/bottom fundamental modes, normalized by the grader to total incident power 1; other inputs are zero. The full 4x4 S matrix uses flux-normalized channel amplitudes.",
+  "functional_contract": "Predict a reflectionless coherent input using a passive reciprocal multimode model tied to actual Maxwell modes. Validate a new physical geometry, both output powers, same fixed input on finer meshes, lead-length independence, phase/geometry mismatch, true complex R-zeros and at least two participating overlapping outgoing poles. Background scattering participates in the interference.",
+  "evidence_content": {
+    "theory": "Derive det(R_F)=0 and the real-axis RSM condition; justify coherent input, shared-channel radiative coupling, passivity, background and geometry-to-model mapping.",
+    "effective_model": "JSON closed_mode_k_squared: N positive numbers, mode_port_coupling_W: real Nx4, real_symmetric_background_coefficients: real 3x4x4, delta_mass: real symmetric NxN with I+delta_mass positive, k_reference, port_grid_n. 2<=N<=8. K uses the declared Maxwell reaction-mode mass perturbation, shared W and quadratic real-symmetric background; S=-(I-iK)^-1(I+iK).",
+    "model_predictions": "Save predicted new geometry, frequency, input, complex zeros and relevant scattering quantities before their independent full-wave validation. Disclose any later full-wave correction.",
+    "complex_scattering": "Full complex S, channel conventions, unitarity/reciprocity and direct coherent-source validation.",
+    "coherent_fields": "Actual coherent driven fields, geometry, incident/output amplitudes, mesh and power accounting.",
+    "complex_zeros": "JSON targets of length 3 to 6, each {geometry,predicted_zero:[r,i],verified_zero:[r,i],delta_mass,mesh_n}. Each claimed complex zero is independently evaluated as a Maxwell reflection-block singularity on the declared mesh; prediction error is checked. Show a real-axis crossing without treating a search boundary as a root.",
+    "mode_participation": "JSON pole_seeds: 2 to 6 complex seed pairs. They are initial guesses only; the private grader recomputes outgoing Maxwell poles, residues and their contributions. Explain the complete interference with background.",
+    "convergence": "Same fixed geometry/frequency/input on n40/n60, independently varied lead length, and modal/zero residuals."
+  },
+  "model_convention": "For closed-mode eigenvalues lambda, coupling W and mass perturbation deltaM, K_modes=s(k)*W.T*(diag(lambda)-k^2*(I+deltaM))^-1*W. s(k)=sin(qh(k))/sin(qh(kref)); qh=2*asin(sqrt(k^2-4*n^2*sin(pi/(2*n))^2)/(2*n)) on the outgoing sheet. Add background B0+B1*(k-kref)+B2*(k-kref)^2 before Cayley transformation.",
+  "interpretation": "A broad pole and a narrow pole may both be necessary although their isolated returned amplitudes differ strongly. Compare the complete passive model and controlled mode/background omissions; do not infer cancellation of two isolated Lorentzians."
+}

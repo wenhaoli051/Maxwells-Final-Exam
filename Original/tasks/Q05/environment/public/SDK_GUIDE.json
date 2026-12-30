@@ -1,0 +1,4 @@
+{
+  "entry": "from q05_analytic_rcwa_r3 import AnalyticRCWA; from q05_vector_rcwa import Budget",
+  "use": "AnalyticRCWA(geometry, Fourier_order). Supply all five geometry fields. Inspect methods for complex vector scattering; Budget(max_calls,seconds) limits evaluation. No resonance seeds or optimal geometry supplied."
+}

@@ -1,0 +1,15 @@
+services:
+  main:
+    image: "q14-sol61-verifier:3h8c16g-20261124-r1"
+    pids_limit: 512
+    memswap_limit: 16g
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, KILL, SETUID, SETGID]
+    security_opt: [no-new-privileges:true]
+    environment:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+      VECLIB_MAXIMUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"

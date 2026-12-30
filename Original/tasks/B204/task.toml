@@ -1,0 +1,37 @@
+schema_version = "1.4"
+artifacts = ["/app/output/solve.py"]
+
+[task]
+name = "terminal-bench-science/b204-chi3-material-intervention-dev-20261121"
+description = "Choose a weak probe and a safe nonlinear material-selective pump"
+authors = []
+keywords = ["optics", "coupled modes", "measurement design", "safe pumping"]
+
+[metadata]
+status = "development-source-fixture-and-native-pending-reference-incomplete"
+scientific_version = "B204-chi3-selective-material-intervention-v2-20261121"
+reference_complete = false
+expert_time_status = "pending-human-estimate"
+
+[agent]
+timeout_sec = 10800.0
+user = "agent"
+
+[environment]
+network_mode = "no-network"
+cpus = 8
+memory_mb = 16384
+storage_mb = 4096
+gpus = 0
+
+[verifier]
+timeout_sec = 1200.0
+environment_mode = "separate"
+user = "root"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 4096
+storage_mb = 4096
+gpus = 0

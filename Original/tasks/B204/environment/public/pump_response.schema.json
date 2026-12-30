@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "B204 explicit choose/pump JSON protocol DRAFT pump_response",
+  "$defs": {
+    "public": {
+      "type": "object",
+      "required": [
+        "physics",
+        "control",
+        "instrument",
+        "initial_measurements"
+      ],
+      "properties": {
+        "physics": {
+          "type": "object"
+        },
+        "control": {
+          "type": "object"
+        },
+        "instrument": {
+          "type": "object"
+        },
+        "initial_measurements": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    },
+    "probe": {
+      "type": "object",
+      "required": [
+        "delta_over_kappa0",
+        "frequency_offset_over_kappa0"
+      ],
+      "properties": {
+        "delta_over_kappa0": {
+          "type": "number",
+          "minimum": -0.6,
+          "maximum": 0.6
+        },
+        "frequency_offset_over_kappa0": {
+          "type": "number",
+          "minimum": -1.5,
+          "maximum": 1.5
+        }
+      },
+      "additionalProperties": true
+    },
+    "coefficients": {
+      "type": "object",
+      "required": [
+        "real",
+        "imag"
+      ],
+      "properties": {
+        "real": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "number"
+          }
+        },
+        "imag": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "complex": {
+      "type": "object",
+      "required": [
+        "real",
+        "imag"
+      ],
+      "properties": {
+        "real": {
+          "type": "number"
+        },
+        "imag": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "type": "object",
+  "required": [
+    "coefficients"
+  ],
+  "properties": {
+    "coefficients": {
+      "$ref": "#/$defs/coefficients"
+    }
+  },
+  "additionalProperties": true
+}

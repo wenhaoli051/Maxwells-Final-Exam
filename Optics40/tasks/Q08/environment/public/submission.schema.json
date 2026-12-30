@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "q08 submission contract draft",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "question": {
+      "const": "q08"
+    },
+    "geometry": {
+      "type": "object",
+      "properties": {
+        "bar_height": {
+          "const": 1
+        },
+        "bar_width": {
+          "type": "number",
+          "minimum": 0.4,
+          "maximum": 0.6
+        },
+        "period": {
+          "type": "number",
+          "minimum": 1.15,
+          "maximum": 1.35
+        },
+        "glass_thickness": {
+          "type": "number",
+          "minimum": 0.4,
+          "maximum": 0.6
+        },
+        "bar_index": {
+          "const": 3.575
+        },
+        "glass_index": {
+          "const": 1.5
+        },
+        "exterior_index_top": {
+          "const": 1
+        },
+        "exterior_index_bottom": {
+          "const": 1
+        }
+      },
+      "required": [
+        "bar_height",
+        "bar_width",
+        "period",
+        "glass_thickness",
+        "bar_index",
+        "glass_index",
+        "exterior_index_top",
+        "exterior_index_bottom"
+      ],
+      "additionalProperties": false
+    },
+    "bloch_q": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 0.45
+    },
+    "frequency": {
+      "type": "number",
+      "minimum": 2,
+      "maximum": 4.9
+    },
+    "main_bic_seed": {
+      "type": "number",
+      "minimum": 2,
+      "maximum": 4.9
+    },
+    "control_bic_seed": {
+      "type": "number",
+      "minimum": 2,
+      "maximum": 4.9
+    },
+    "incident_amplitude_squared": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 1E-12,
+        "maximum": 2
+      },
+      "minItems": 3,
+      "maxItems": 10
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "theory": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "linear_modes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "linear_spectra": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "linear_prediction": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "spatial_branches": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "effective_stability": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "convergence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "control_mode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "theory",
+        "linear_modes",
+        "linear_spectra",
+        "linear_prediction",
+        "spatial_branches",
+        "effective_stability",
+        "convergence",
+        "control_mode"
+      ],
+      "additionalProperties": false
+    },
+    "detuning_in_gamma": {
+      "type": "number",
+      "maximum": -2,
+      "minimum": -8
+    }
+  },
+  "required": [
+    "schema_version",
+    "question",
+    "geometry",
+    "bloch_q",
+    "frequency",
+    "main_bic_seed",
+    "control_bic_seed",
+    "incident_amplitude_squared",
+    "evidence",
+    "detuning_in_gamma"
+  ],
+  "additionalProperties": false
+}

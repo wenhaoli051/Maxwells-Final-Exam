@@ -1,0 +1,31 @@
+{
+  "scope": "existing evaluator limits disclosed 2026-11-27; no scientific limit changed",
+  "base_bpm": {
+    "box_um": 23.5,
+    "grid": 144,
+    "dz_um": 0.35
+  },
+  "fine_bpm": {
+    "box_um": 23.5,
+    "grid": 168,
+    "dz_um": 0.35
+  },
+  "max_resolution_power_error": 0.06,
+  "max_resolution_worst_error": 0.035,
+  "min_nonadiabatic_crosstalk_contrast": 0.09,
+  "min_short_worst": 0.96,
+  "min_assigned_power": 0.885,
+  "min_mapping_fraction": 0.9,
+  "min_long_worst": 0.95,
+  "max_long_mdl_db": 0.2,
+  "min_input_mode_anchor_overlap": 0.76,
+  "power_matrix_tolerance": 0.06,
+  "worst_power_tolerance": 0.025,
+  "worst_state_tolerance": 0.002,
+  "mdl_tolerance": 0.09,
+  "required_measurement_wavelengths": [
+    1.31,
+    1.37,
+    1.43
+  ]
+}

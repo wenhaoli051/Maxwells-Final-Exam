@@ -1,0 +1,13 @@
+{
+  "solver": "Meep",
+  "version": "1.25.0",
+  "schema": "new10-meep-ports-v1",
+  "grade_gate": "protected_meep",
+  "timeout_sec": 600,
+  "command": "/opt/em-suite/bin/em-fdtd-python -I -B /app/public/simulate.py",
+  "invalid_candidate_exit": 42,
+  "record_deadline_limited": true,
+  "record_invalid_candidate": true,
+  "outputs": ["metadata_sha256", "raw_members_sha256"],
+  "proof_fields": ["metadata_sha256", "raw_members_sha256"]
+}

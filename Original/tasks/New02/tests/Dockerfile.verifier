@@ -1,0 +1,4 @@
+FROM optics-new02-agent:review-relay28-r2
+USER root
+COPY tests/ /tests/
+RUN chmod 0755 /tests/test.sh

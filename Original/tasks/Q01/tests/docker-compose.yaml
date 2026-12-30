@@ -1,0 +1,7 @@
+services:
+  main:
+    pids_limit: 4096
+    memswap_limit: 16g
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, KILL, SETUID, SETGID]
+    security_opt: [no-new-privileges:true]

@@ -1,0 +1,27 @@
+{
+  "schema": "q11_reflective_metagrating_v1",
+  "vacuum_frequency_ghz": 10.0,
+  "length_unit_mm": 29.9792458,
+  "period": 1.6,
+  "substrate": {"epsilon": 2.2, "thickness": 0.13},
+  "ridges": {
+    "epsilon": 10.2,
+    "height": 0.20,
+    "center_nominals": [-0.6, -0.2, 0.2, 0.6],
+    "center_max_delta": 0.10,
+    "width_bounds": [0.065, 0.25],
+    "minimum_air_gap": 0.025
+  },
+  "reference_y": 0.48,
+  "nominal": {"frequency": 1.0, "angle_deg": 7.0},
+  "design_region": {
+    "frequency": [0.988, 1.012],
+    "angle_deg": [5.5, 8.5],
+    "linewidth_bias": [-0.003, 0.003]
+  },
+  "targets": {
+    "orders": [-1, 1],
+    "powers": [0.58, 0.37],
+    "phase_deg": -70.0
+  }
+}

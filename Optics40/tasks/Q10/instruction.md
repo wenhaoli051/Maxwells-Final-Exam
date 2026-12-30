@@ -1,0 +1,12 @@
+# Widen a momentum bandgap in a resonant photonic time crystal
+
+The medium is spatially homogeneous and its Lorentz response is modulated in time. Choose which material parameter to modulate and at which frequency to obtain the widest fundamental momentum gap in the supplied menu. Establish your answer from causal Maxwell–Lorentz dynamics and independent Floquet calculations.
+
+Use normalized units with ε₀=μ₀=c₀=ωᵣ₀=1 and ωₚ₀=1.5. Let the polarization be P=f(t)Q, with D=E+P and Q̈+γQ̇+r(t)Q=ωₚ₀²E. For oscillator-strength modulation set f=1+m cos Ωt and r=1. For squared-resonance-frequency modulation set f=1 and r=1+m cos Ωt. The spatial convention is exp(+ikx). Compare both mechanisms at Ω=1.6, 1.8 and 1.9 and depths m=0.025, 0.05 and 0.1. Use the finite momentum range 0.25 ≤ k ≤ 12.
+
+1. Derive the first-order Maxwell–Lorentz evolution and the energy balance, identifying work supplied by the prescribed modulation and damping loss. Derive a two-harmonic weak-modulation approximation for the two gap edges near the lower-polariton degeneracy at Ω/2.
+2. Find the two true lossless edges of the connected fundamental gap for each case. Track it from the unmodulated lower polariton and verify the multiplier collision at its boundaries. Compare the exact and approximate widths and explain how proximity to resonance changes the result. At m=0.1 choose the widest lossless gap among the six candidates.
+3. At m=0.1 and γ=0.01, locate any positive-growth interval on that branch. Separately locate the usable interval where the growth exponent exceeds 10⁻⁵. Report the absence of gain where appropriate. Discuss why an increasingly broad lossless gap does not imply an equally broad gain interval and why the finite local model does not establish a physical response at arbitrarily large k.
+4. Compare monodromy against a separately constructed Fourier–Hill calculation, retain all four physical Floquet multipliers at the prescribed points and check the unmodulated limit. Integrate the prescribed initial state directly at points inside and outside the selected interval and account for the energy supplied by modulation and removed by loss.
+
+Use the exact data layouts and prescribed samples in `/app/public/PROTOCOL.md`. Submit `submission.json`, `report.md` and the four declared evidence JSON files under `/app/submission`. Save your implementation, numerical convergence checks and any supporting arrays. You have three hours. Save real results early and state any incomplete checks.

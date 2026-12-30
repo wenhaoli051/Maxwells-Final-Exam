@@ -1,0 +1,23 @@
+{
+  "title": "从线性 BIC 模态预测 Kerr 定态多解与折点",
+  "source": "https://arxiv.org/html/2005.13984v1",
+  "task": [
+    "研究公开的硅条/有限玻璃板二维周期 TE 结构：玻璃板下方与上方均为空气，硅条方向严格平移不变。瞬时基频 Kerr 本构和场幅单位公开。主要选择一个孤立准 BIC，并用一个不同的真实 Γ BIC 模态作线性对照。",
+    "从线性归一化模态及线性复散射独立建立保守非线性模态能量和带驱动、辐射损耗的有效动力学，提取场重叠、线宽、背景和外部耦合。自行选择角度、失谐与强度；不得从非线性曲线反拟合非线性系数。",
+    "先保存双稳区间、三个模态根和两个折点的理论预测，再求同一结构的完整空间非线性 Helmholtz 方程，在共同驱动下找到三个不同定态场并延拓两个折点。检查残差、所有传播衍射级次的功率、网格和外区长度。",
+    "网格比较保持相同的归一化失谐 delta/gamma，各网格分别使用其自身线性极点；绝对频漂必须同时报告，这不等于固定频率收敛。对声明的含非线性时间导数的单模动力学作稳定性分析，解释更高 Q 为何不保证更低阈值。空间 Newton 收敛、S 形曲线或 TCMT 稳定性不能证明完整空间系统的动态稳定。"
+  ],
+  "geometry_statement": "h=c=1；bar_height=1，n_Si=3.575，n_glass=1.5，空气折射率1；周期、条宽、玻璃板厚的范围及完整场验证网格见 schema/guide。epsilon=epsilon_linear+chi_Si*|u|^2，物理强度换算见 guide。",
+  "question": "q08",
+  "time_budget_seconds": 3600,
+  "submission_contract": "submission.schema.json",
+  "submission_guide": "PUBLIC_SUBMISSION_GUIDE.json",
+  "deliverables": [
+    "理论推导与假设",
+    "事前预测及可复核过程记录",
+    "可重建几何、模型与原始复场",
+    "独立验证、对照、误差与资源记录",
+    "声明式 submission.json 与 evidence"
+  ],
+  "grading_statement": "自动数值功能与独立理论审阅分别报告；缺可信过程证据记录 unverified，不因无通用轨迹解析器把数值正确答案判0；验证框架异常独立标 VerificationFault。"
+}

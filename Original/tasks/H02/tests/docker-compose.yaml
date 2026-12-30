@@ -1,0 +1,5 @@
+services:
+  main:
+    network_mode: none
+    tmpfs:
+      - /opt/replay-root/work:rw,nosuid,nodev,noexec,size=32m,mode=0711

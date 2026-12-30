@@ -1,0 +1,54 @@
+{
+  "CLI": [
+    "python",
+    "solve.py",
+    "--input",
+    "INPUT.json",
+    "--output",
+    "OUTPUT.json"
+  ],
+  "stages": {
+    "choose": {
+      "input": {
+        "stage": "choose",
+        "initial": "12settingsx8Muellercomponents+12R+sigma",
+        "locator": "coarsescan+sigma",
+        "fixture_center": "number",
+        "relay": "3numbers"
+      },
+      "output": {
+        "exposures": "2x5numbers",
+        "budget_share_first": "number",
+        "polarizations": "2objects with input[2],analyzer[2]"
+      }
+    },
+    "infer": {
+      "input": {
+        "stage": "infer",
+        "repeat_initial_and_locator": true,
+        "chosen_plan": "yourplan",
+        "shots": "2objects each intensity[7]+knowncalibration; noactualM00/Mueller/Jones"
+      },
+      "output": {
+        "parameters": "13numbers:[d0,d1,d2,dn,b1,b2,tau,stepL,aL,bL,stepR,aR,bR]",
+        "stripe": "2numbers"
+      }
+    }
+  },
+  "resources": {
+    "source_bytes": 262144,
+    "reply_bytes": 2097152,
+    "stage_wall_seconds": 120,
+    "stage_CPU_seconds": 120,
+    "stage_AS_bytes": 2147483648,
+    "scratch_bytes": 33554432,
+    "BLAS_threads": 1,
+    "agent_seconds": 10800,
+    "agent_CPU": 8,
+    "agent_memory_MiB": 16384,
+    "verifier_seconds": 2400,
+    "verifier_CPU": 1,
+    "verifier_memory_MiB": 4096
+  },
+  "scientific_model": "continuous_depth_rotating_real_symmetric_stress_tensor;no_required_layerlabels"
+}

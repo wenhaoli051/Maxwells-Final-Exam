@@ -1,0 +1,23 @@
+{
+  "schema": "q34-open-cavity-phase-diffusion-r2",
+  "device": "coupled-slabs",
+  "cells": 480,
+  "w_atom": 15.0,
+  "gamma_perp": 0.4,
+  "gamma_parallel": 0.01,
+  "stop": 10000,
+  "noise_start": 1900,
+  "dt_fraction": 0.72,
+  "initial_drive": 0.0,
+  "inversion_noise": 0.0,
+  "phase_convention": "Analytic fields exp(-i omega t), frequencies angular in c/L and times in L/c.",
+  "cases": {
+    "single": {"pump": 0.43, "noise": 0.00003, "mode_count": 1, "lags": [60,90,130,180,250,360], "seeds": [7013,13063,21599,32467,48541,62969]},
+    "double": {"pump": 0.70, "noise": 0.00003, "mode_count": 2, "lags": [120,180,240,320,400,520], "seeds": [8423,14731,27893,39119,52361,79433]},
+    "double_half_noise": {"pump": 0.70, "noise": 0.000015, "mode_count": 2, "lags": [120,180,240,320,400,520], "seeds": [9277,16691,28211,40591,56713,81101]}
+  },
+  "trace_column_order": ["time", "right_real", "right_imag", "drive_real", "drive_imag", "left_real", "left_imag"],
+  "mode_order": "Ascending optical angular frequency. Use the right-facet phase for the main fit and independently check the left facet. Modal powers are squared analytic fields.",
+  "covariance": "Circumvent filter overlap and reject filter-edge transients. Report the per-unit-time slope of covariance of the unwrapped phase increments. Diagonal elements equal angular FWHMs in the diffusive limit. The diffusion tensor is half this slope. Report 95% intervals from resampling complete trajectories.",
+  "suggested_angular_filter_cutoff": 0.043
+}

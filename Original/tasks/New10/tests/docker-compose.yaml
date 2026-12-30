@@ -1,0 +1,8 @@
+services:
+  main:
+    image: new10-mirror-laser-verifier:draft-r1
+    pids_limit: 512
+    memswap_limit: 16g
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, KILL, SETUID, SETGID]
+    security_opt: [no-new-privileges:true]

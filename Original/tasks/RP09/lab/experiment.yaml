@@ -1,0 +1,6 @@
+task: rp09-interventional-gain-switch-v3-candidate
+solve_seconds: 3600
+verifier_seconds: 1800
+cpus: 8
+memory_mib: 16384
+gpus: 0

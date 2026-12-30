@@ -1,0 +1,13 @@
+{
+  "solver": "Maxwell-Bloch",
+  "version": "ee0f5cc0082b139f8b199e584757985c9bbf5a190b42af49aad084aeeb3b2114",
+  "schema": "q33-maxwell-bloch-attractors-v2",
+  "grade_gate": "protected_maxwell_bloch",
+  "timeout_sec": 1500,
+  "command": "/opt/em-suite/bin/em-fem-python -I -B /app/public/simulate_design.py",
+  "invalid_candidate_exit": 42,
+  "record_deadline_limited": true,
+  "record_invalid_candidate": true,
+  "outputs": ["contract_sha256", "binary_sha256", "raw_manifest_sha256"],
+  "proof_fields": ["binary_sha256", "raw_manifest_sha256"]
+}

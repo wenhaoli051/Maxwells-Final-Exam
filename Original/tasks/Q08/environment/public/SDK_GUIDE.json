@@ -1,0 +1,4 @@
+{
+  "entry": "from q08_geometry_trusted import GeometryGrating; from q08_maxwell_kerr import Budget",
+  "use": "GeometryGrating(geometry,n,q,pad) reconstructs the finite slab; operator, linear, pole, power, norm, newton operate on the declared geometry. Base Grating has no default geometry and should not be instantiated. Derive your own reduced Hamiltonian/dynamics, coefficients, predictions and stability analysis."
+}

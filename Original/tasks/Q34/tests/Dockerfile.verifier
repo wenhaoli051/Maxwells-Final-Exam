@@ -1,0 +1,4 @@
+FROM q34-multimode-linewidth-agent:r2
+USER root
+COPY tests/ /tests/
+RUN chmod 0755 /tests/test.sh

@@ -1,0 +1,20 @@
+{
+  "solver": "Meep",
+  "version": "1.25.0",
+  "schema": "finite-optical-relief-calibration-v1",
+  "grade_gate": "authentic_meep_calibration",
+  "timeout_sec": 300,
+  "command": "/opt/em-suite/bin/em-fdtd-python -I -B /app/public/calibrate.py",
+  "invalid_candidate_exit": 42,
+  "record_deadline_limited": true,
+  "record_invalid_candidate": true,
+  "outputs": [
+    "contract_sha256",
+    "binary_sha256",
+    "raw_manifest_sha256"
+  ],
+  "proof_fields": [
+    "binary_sha256",
+    "raw_manifest_sha256"
+  ]
+}

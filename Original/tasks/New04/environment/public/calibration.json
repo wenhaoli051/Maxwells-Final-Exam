@@ -1,0 +1,9 @@
+{
+  "description": "Coordinates in micrometers, last column incident photons. Reproduce frames for your own submitted mask with the seed shown.",
+  "scenes": [
+    {"name":"central_single","seed":40857,"emitters":[[0,0,0,1500]]},
+    {"name":"central_depth_pair","seed":40871,"emitters":[[0,0,-8,1350],[0,0,8,1050]]},
+    {"name":"edge_single","seed":41201,"emitters":[[-4,3,16,1500]]},
+    {"name":"lateral_pair","seed":41233,"emitters":[[-1,0,-8,1450],[1,0,-8,1100]]}
+  ]
+}

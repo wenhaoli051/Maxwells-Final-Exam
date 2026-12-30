@@ -1,0 +1,125 @@
+{
+  "stage": "pump",
+  "public": {
+    "physics": {
+      "carrier_wavelength_nm": 1550.0,
+      "kappa0_rad_per_second": 6283185307.179586,
+      "H0_over_kappa0": [
+        [
+          -1.2,
+          0.55,
+          0.0
+        ],
+        [
+          0.55,
+          0.0,
+          0.55
+        ],
+        [
+          0.0,
+          0.55,
+          1.2
+        ]
+      ],
+      "B_over_sqrt_kappa0": [
+        [
+          0.9,
+          0.0
+        ],
+        [
+          0.25,
+          0.25
+        ],
+        [
+          0.0,
+          0.9
+        ]
+      ],
+      "gamma_over_kappa0": 0.08,
+      "material_eigenvalues": [
+        0.0,
+        0.08,
+        0.92
+      ],
+      "energy_metric": "identity3",
+      "initial_state": "zero",
+      "nonlinear_material_response": {
+        "model": "calibrated_memoryless_passive_cubic_envelope",
+        "eta_dimensionless": 0.2,
+        "chi_dimensionless": 1.0,
+        "participation": "G=I-F",
+        "coefficient_physical_units": "J^-1 s^-1",
+        "normalization": "eta=eta_phys*Ein/kappa0;chi=chi_phys*Ein/kappa0",
+        "weak_probe": "epsilon_to_zero_linearized_complex_response_after_dividing_by_probe_amplitude",
+        "initial_state": "a=0 for each probe and pump;fully reset between them"
+      }
+    },
+    "control": {
+      "duration_kappa0_t": 6.0,
+      "incident_energy_joule": 1e-12,
+      "input_port": 0,
+      "basis_count": 6,
+      "energy_norm_tolerance": 1e-07,
+      "peak_power_max_over_kappa0_Ein": 1.3333333333333333,
+      "useful_energy_fraction_min": 0.055,
+      "metal_total_dose_fraction_max": 0.12
+    },
+    "instrument": {
+      "delta_over_kappa0_range": [
+        -0.6,
+        0.6
+      ],
+      "frequency_offset_over_kappa0_range": [
+        -1.5,
+        1.5
+      ],
+      "complex_quadrature_error_bound": 0.001,
+      "baseline_power_error_bound": 0.003,
+      "probe_input_port": 0,
+      "settings_implemented_exactly": true
+    },
+    "initial_measurements": {
+      "delta_over_kappa0": 0.0,
+      "frequency_offsets_over_kappa0": [
+        -1.5,
+        -0.5,
+        0.5,
+        1.5
+      ],
+      "r_t": [
+        [
+          0.34028416200623274,
+          0.0012239601467967536
+        ],
+        [
+          0.7462738282921728,
+          0.001291912620946501
+        ],
+        [
+          0.7721498430884389,
+          0.05971149240004353
+        ],
+        [
+          0.8758442693195573,
+          0.07775750711974369
+        ]
+      ]
+    }
+  },
+  "locked_probe": {
+    "delta_over_kappa0": 0.0,
+    "frequency_offset_over_kappa0": 0.0
+  },
+  "measurement": {
+    "reflection": {
+      "real": -0.4,
+      "imag": 0.2
+    },
+    "transmission": {
+      "real": 0.5,
+      "imag": -0.1
+    },
+    "quadrature_error_bound": 0.001
+  },
+  "example_scope": "FORMAT_ONLY_placeholder_coherent_readout_NOT_actual_device_data"
+}

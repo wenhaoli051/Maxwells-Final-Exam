@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Q14 triplet prescription",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "surfaces", "gaps_mm", "glass", "stop"],
+  "properties": {
+    "schema": {"const": "q14_prescription_v1"},
+    "surfaces": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/surface"},
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "gaps_mm": {
+      "description": "Five successive axial vertex distances. Glass thickness, air gap, glass thickness, air gap, glass thickness. Their sum must be at most 45 mm. The format checker enforces the sum.",
+      "type": "array",
+      "prefixItems": [
+        {"$ref": "#/$defs/glassGap"},
+        {"$ref": "#/$defs/airGap"},
+        {"$ref": "#/$defs/glassGap"},
+        {"$ref": "#/$defs/airGap"},
+        {"$ref": "#/$defs/glassGap"}
+      ],
+      "items": false,
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "glass": {
+      "description": "SCHOTT glass designations in object-to-image order.",
+      "type": "array",
+      "items": {"enum": ["N-BK7", "N-F2", "N-BAK4", "N-SF5", "N-SK16"]},
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "stop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["after_surface", "z_mm", "semi_diameter_mm"],
+      "properties": {
+        "after_surface": {"enum": [2, 4]},
+        "z_mm": {"type": "number"},
+        "semi_diameter_mm": {"type": "number", "minimum": 1, "maximum": 12}
+      }
+    }
+  },
+  "$defs": {
+    "glassGap": {"type": "number", "minimum": 1, "maximum": 15},
+    "airGap": {"type": "number", "minimum": 0.5, "maximum": 18},
+    "semiDiameter": {"type": "number", "minimum": 1, "maximum": 18},
+    "surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["radius_mm", "semi_diameter_mm"],
+      "properties": {
+        "radius_mm": {
+          "description": "Base radius. Positive if the center of curvature is imagewards. Null sets zero base curvature.",
+          "oneOf": [
+            {"type": "null"},
+            {"type": "number", "maximum": -8},
+            {"type": "number", "minimum": 8}
+          ]
+        },
+        "semi_diameter_mm": {"$ref": "#/$defs/semiDiameter"},
+        "conic": {"type": "number", "minimum": -2, "maximum": 1, "default": 0},
+        "a4_per_mm3": {"type": "number", "minimum": -0.00005, "maximum": 0.00005, "default": 0},
+        "a6_per_mm5": {"type": "number", "minimum": -0.0000005, "maximum": 0.0000005, "default": 0}
+      }
+    }
+  }
+}

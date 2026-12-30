@@ -1,0 +1,23 @@
+{
+  "schema": "q14_binary_thresholds_v1",
+  "pupil_grid": 31,
+  "angular_grid": 121,
+  "solver_timeout_s": 180,
+  "perturbations": true,
+  "tolerance_pupil_grid": 23,
+  "tolerance_fields_deg": [0.0, 18.0],
+  "gates": {
+    "nominal_surface_clearance_mm": {"metric": "geometry.min_axial_clearance_mm", "min": 0.15},
+    "effective_focal_length_mm": {"metric": "geometry.efl_mm", "min": 49.0, "max": 51.0},
+    "f_number": {"metric": "geometry.f_number", "min": 5.35, "max": 5.85},
+    "geometric_throughput": {"metric": "aggregate.min_geometric_throughput", "min": 0.90},
+    "polychromatic_mtf_20_lp_mm": {"metric": "aggregate.min_polychromatic_mtf_by_frequency.20", "min": 0.72},
+    "polychromatic_mtf_40_lp_mm": {"metric": "aggregate.min_polychromatic_mtf_by_frequency.40", "min": 0.42},
+    "max_abs_distortion_percent": {"metric": "aggregate.max_abs_distortion_percent", "max": 1.0},
+    "max_transverse_color_mm": {"metric": "aggregate.max_transverse_color_mm", "max": 0.010}
+  },
+  "tolerance_gates": {
+    "geometric_throughput": {"metric": "aggregate.min_geometric_throughput", "min": 0.88},
+    "polychromatic_mtf_20_lp_mm": {"metric": "aggregate.min_polychromatic_mtf_by_frequency.20", "min": 0.30}
+  }
+}

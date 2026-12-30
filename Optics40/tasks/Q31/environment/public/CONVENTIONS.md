@@ -1,0 +1,21 @@
+# Link conventions
+
+The normalized frequency offset x is the angular frequency offset divided by Omega0. Every reported delay is in ps. A column is a Jones state at the input of the first fiber. Propagation multiplies it from the left. Fiber delay coefficients a, b and c mean the group delay per unit length fraction is a + b x + c x². Subtract the degeneracy-weighted mean over groups from each coefficient and each Gaussian delay error. In the convention exp(+i phase) for the transfer matrix, phase is the integral of this delay with respect to angular frequency from x=0, multiplied by the appropriate fiber length fraction.
+
+Each period contains four successive diagonal propagation steps. The first two use half of the first fiber and the third and fourth use half of the second fiber. In the A/B design the whole length fractions are f and 1−f, and in the single-fiber design both are 0.5. Each of the four steps is followed by a mixing edge. In order, the deterministic cores of those edges are the weak intra-segment coupler, the mid-period permuter, another weak coupler, and the end-of-period scrambler. The mid-period core is the identity in A/B. The output may be taken before the final scrambler because that frequency-independent scrambler leaves the input-referenced delay eigenvalues unchanged.
+
+Construct each weak coupler and scrambler by starting with the identity, then left-multiplying successive real Givens rotations in the listed pair order. On the row pair (i,j) the rotation is [[sqrt(1−p), −sqrt(p)], [sqrt(p), sqrt(1−p)]], with the scenario's p. Each edge is L × core × R. L and R are independently drawn, block-diagonal Haar unitaries on the physical mode groups. The same emitted matrices L and R apply throughout the band for a realization. These rotations model inter-group transfer. The random intra-group basis changes are separate.
+
+The self-compensation permutation array specifies the output index for each input index, starting at zero. Its matrix P has one at (mapping[j],j). For the coherent chromatic calculation the mid-period core is P exp(i Omega0 x H), where H is the real symmetric calibrated matrix in ps, with its trace removed. Build H from the listed diagonal and symmetric off-diagonal triples. The analytical exercise uses the achromatic core P and the same remaining channel physics.
+
+One z_shared is shared by all segments in the link. A new z_local is used for each entire segment, with its value repeated on the two halves of that segment. Both vectors are three independent standard real Gaussian components. At a segment of type t, the group-delay error before centering is the scenario's error_scale times H_shared[t] z_shared + H_local[t] z_local. The clean calculation omits both errors. The local calculation retains z_local only. The full calculation includes both.
+
+## Numeric answer
+
+**answer.json** holds the following fields.
+
+- **ab_fraction** is one member of fraction_choices. **self_permutation** is a bijection of 0 through 11.
+- **analytical_ps2** has keys **ab** and **self**. Each contains a 2×3×3×3 array in [scenario, x, period count, noise case] order. The scenario order is weak then moderate. The other axes use the listed order from link_spec.json. Compute the ensemble expectation of the mean squared centered delay, not the squared mean peak-to-peak width.
+- **challenges** has keys **ab** and **self**. Each contains a two-element list of JSON objects with **variance_ps2**, **q95_width_ps**, **first_delays_ps** (12 sorted centered values from the first realization), and **relative_derivative_error** (joint Frobenius norm error over all 48 matrices, using an angular-frequency difference corresponding to a step of 2e−7 in x). Use 7 periods and 48 realizations. The first challenge is x=−0.63, moderate, seed 8219. The second is x=0.47, weak, seed 3079. Use full error and the chromatic calculation. Use the default linear interpolation empirical quantile. Build the deterministic draws with random_inputs.make_inputs.
+
+The private replay uses the same physical equations, fresh realizations and independently chosen test frequencies across the declared interval. Additional text and figures can be included in the report, with units, model limitations and the negative control clearly indicated.

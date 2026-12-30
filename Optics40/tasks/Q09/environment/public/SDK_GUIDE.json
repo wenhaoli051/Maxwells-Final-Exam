@@ -1,0 +1,4 @@
+{
+  "entry": "from q09_pec_dtn import Junction, Budget",
+  "use": "Junction(geometry,n), solve(k,budget) returns complex S and equation residual; solve(k,budget,incident=vector) solves the independently assembled coherent source. operator(k,incoming_ports) exposes the boundary-value problem. Develop your own effective model, pole/zero algorithm and geometry prediction. No success geometry, seeds, or search driver supplied."
+}

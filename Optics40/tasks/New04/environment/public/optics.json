@@ -1,0 +1,50 @@
+{
+  "wavelength_um": 0.52,
+  "object_na": 0.3,
+  "pupil_radius_um": 350.0,
+  "mask_index": 1.5,
+  "field_um": [
+    -4.0,
+    4.0
+  ],
+  "axial_um": [
+    -24.0,
+    -16.0,
+    -8.0,
+    0.0,
+    8.0,
+    16.0,
+    24.0
+  ],
+  "lateral_spacing_um": 1.0,
+  "detector_pixels": 56,
+  "object_space_detector_pitch_um": 0.43333333333333335,
+  "detector_subpixels_per_axis": 2,
+  "pupil_sampling": [
+    64,
+    96
+  ],
+  "poisson_background": 0.9,
+  "photons_per_emitter": [
+    550,
+    2400
+  ],
+  "emitters_per_scene": [
+    1,
+    4
+  ],
+  "off_axis_coma_waves_per_um": 0.14,
+  "off_axis_astigmatism_waves_per_um2": 0.012,
+  "vignetting_inverse_um2": 0.022,
+  "fabrication": {
+    "lenslets": [
+      5,
+      9
+    ],
+    "min_normalized_center_spacing": 0.28,
+    "minimum_pupil_area_fraction": 0.035,
+    "height_span_um": 9.0,
+    "height_step_at_seam_um": 5.5,
+    "max_local_slope": 0.061
+  }
+}

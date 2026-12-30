@@ -1,0 +1,27 @@
+{
+  "schema": "q01-verifier-binding-v1",
+  "snapshot_hook_sha256": "4beae59a8ade418e43326486cb2765526f85a70bf52a58469da260a0e9c62980",
+  "trusted_files": {
+    "test.sh": "0b82fcb3a7d824559601464b8610238dfefdf6b8940cf7c767dc142a715abf73",
+    "verify_q01.py": "9946c1d264867c5c08bd100ddf96ce18519fc84fdbee0b7c1f402dedd9e55e45",
+    "score_q01.py": "82ef0ce0468d9aaa4f9097b6720250edb911a77f481311ca74f2f7270d67c6fc",
+    "review/prepare_replay.py": "8f51d5f14855552bacc6c78dd3e80b13b64e6cceb48ade7f792d64055727c224",
+    "review/assess_replay.py": "2d193c4740303fdfd429228fa65b6e54f3369f21c52f9859f3eef4bf95ca75a8",
+    "tools/cell_geometry.py": "8c6abc6d785f7bb1a3e0cd949025a040521e5c832343a4c67014ace2022dc4fa",
+    "tools/bloch_cell.py": "f3fa691f1de701a1ed739070ae5e3edfd2923cdf2993b78297cfe520f3edd97d",
+    "tools/berry_links.py": "0cbccd6458f6536e96f04a7c9da999ca5874b17a0801033a16706f1d1066d53f",
+    "tools/zone_screen.py": "120b97ebf2a193bf424498dcfd0b9c18ab1dc2ce5dca05934d06afc5bbe18bf1",
+    "tools/submission_check.py": "084a006f977b095b5f890635387a1cd311a5e0ef708c3b8fbefdc103bbfc4710",
+    "public/layout.schema.json": "e884ade36ea79bb1864a8f71c9fbf283da8b8849fe7e1d540485a186021c6f8c",
+    "public/submission.schema.json": "7123ba15dd16b024698a1e4d88f5236253e9f6c5924d69ca267507e702b7d635",
+    "execution_evidence.py": "306cfa356aca2bb4e06156f77a3bd03701a4374eaef70df23a77df1938066aed"
+  },
+  "revision": "q01-self-modeling-r6-3h-implemented-candidate",
+  "snapshot_schema_namespace_note": "Common runtime retains legacy q14 schema/path names; exact hook/trial/artifact chains bind this Q01 run; no Q14 scientific evidence is used.",
+  "required_verifier_resource_limits": {
+    "NanoCpus": 8000000000,
+    "Memory": 17179869184,
+    "MemorySwap": 17179869184,
+    "PidsLimit": 4096
+  }
+}

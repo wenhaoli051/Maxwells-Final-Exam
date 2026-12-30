@@ -1,0 +1,40 @@
+{
+  "schema": "new03-format-wheels-pin-v1",
+  "source_receipt": "E:\\codex\\Q01_New03_self_modeling_20261119\\root_validation\\NEW03_FORMAT_DEPENDENCY_DOWNLOAD_R1.json",
+  "source_receipt_sha256": "2db76b6ef2251f1f343bc9ae411731ec2c58acbefdba6a4fd80b6768cef7d9e5",
+  "target_python": "3.12.2",
+  "target_platform": "Linux x86_64; cp312 wheel for rpds-py",
+  "requirements_sha256": "8220b33dc33c74998919507ad3302d929562ccdc7cd40f73649cc57105217ad3",
+  "requirements": "jsonschema==4.23.0\nattrs==24.2.0\njsonschema-specifications==2023.12.1\nreferencing==0.35.1\nrpds-py==0.20.0\n",
+  "server_wheels": [
+    {
+      "name": "attrs-24.2.0-py3-none-any.whl",
+      "bytes": 63001,
+      "sha256": "81921eb96de3191c8258c199618104dd27ac608d9366f5e35d011eae1867ede2"
+    },
+    {
+      "name": "jsonschema-4.23.0-py3-none-any.whl",
+      "bytes": 88462,
+      "sha256": "fbadb6f8b144a8f8cf9f0b89ba94501d143e50411a1278633f56a7acf7fd5566"
+    },
+    {
+      "name": "jsonschema_specifications-2023.12.1-py3-none-any.whl",
+      "bytes": 18482,
+      "sha256": "87e4fdf3a94858b8a2ba2778d9ba57d8a9cafca7c7489c46ba0d30a8bc6a9c3c"
+    },
+    {
+      "name": "referencing-0.35.1-py3-none-any.whl",
+      "bytes": 26684,
+      "sha256": "eda6d3234d62814d1c64e305c1331c9a3a6132da475ab6382eaa997b21ee75de"
+    },
+    {
+      "name": "rpds_py-0.20.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "bytes": 357967,
+      "sha256": "ea438162a9fcbee3ecf36c23e6c68237479f89f962f82dae83dc15feeceb37e4"
+    }
+  ],
+  "local_wheel_files_present": false,
+  "copied_into_agent_public": false,
+  "installation_verified": false,
+  "note": "Root measured filenames/bytes/SHA256 during Node4 download. Actual wheel files stay on the server, are used only in image build context, then removed from image after offline install."
+}

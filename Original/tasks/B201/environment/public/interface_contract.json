@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "scientific_version": "B201-fixed-rank1-memory-transfer-draft-20261121",
+  "status": "author_calibrated_error_limit_local_validation_native_pending",
+  "program": "/app/output/solve.py",
+  "invocation": [
+    "python",
+    "solve.py",
+    "REQUEST.json",
+    "RESPONSE.json"
+  ],
+  "stage": "design",
+  "request_keys_exactly": [
+    "stage",
+    "spectroscopy",
+    "calorimetry",
+    "preparation_protocol",
+    "readout",
+    "known_actuator",
+    "case_label"
+  ],
+  "request_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "stage",
+      "spectroscopy",
+      "calorimetry",
+      "preparation_protocol",
+      "readout",
+      "known_actuator",
+      "case_label"
+    ],
+    "properties": {
+      "stage": {
+        "const": "design"
+      },
+      "spectroscopy": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "time",
+          "E_calibration",
+          "P_observed",
+          "noise_sigma",
+          "actuator"
+        ],
+        "properties": {
+          "time": {
+            "type": "array",
+            "minItems": 1201,
+            "maxItems": 1201,
+            "items": {
+              "type": "number"
+            }
+          },
+          "E_calibration": {
+            "type": "array",
+            "minItems": 1201,
+            "maxItems": 1201,
+            "items": {
+              "type": "number"
+            }
+          },
+          "P_observed": {
+            "type": "array",
+            "minItems": 1201,
+            "maxItems": 1201,
+            "items": {
+              "type": "number"
+            }
+          },
+          "noise_sigma": {
+            "const": 0.001
+          },
+          "actuator": {
+            "type": "string"
+          }
+        }
+      },
+      "calorimetry": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "Q_A",
+          "Q_C",
+          "Q_AC"
+        ],
+        "properties": {
+          "Q_A": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "Q_C": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "Q_AC": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      },
+      "preparation_protocol": {
+        "type": "object"
+      },
+      "readout": {
+        "type": "object"
+      },
+      "known_actuator": {
+        "const": {
+          "tau": 0.0925,
+          "initial_q": 0
+        }
+      },
+      "case_label": {
+        "type": "string"
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "knots",
+      "command"
+    ],
+    "properties": {
+      "knots": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 13
+      },
+      "command": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "minItems": 2,
+        "maxItems": 13
+      }
+    }
+  },
+  "runtime": {
+    "design_wall_CPU_seconds": 240,
+    "memory_bytes": 2147483648,
+    "development_seconds": 3600,
+    "development_CPUs": 8,
+    "development_memory_GiB": 16,
+    "GPU": 0,
+    "grade_seconds": 1200
+  },
+  "candidate_target": {
+    "gain": 0.5,
+    "operator_error_limit": 0.1911,
+    "maximum_work_eigenvalue": 0.0001,
+    "feasibility_proven": false
+  },
+  "scoring_version": "B201-author-witness-error-calibration-v1-20261123",
+  "calibration_scope": "four fixed author-calibration instances; no independent-instance generalization claim",
+  "public_cold_reference_complete": false
+}

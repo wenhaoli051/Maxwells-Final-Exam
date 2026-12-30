@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "new03-evidence-index-v4"
+    },
+    "design_path": {
+      "const": "design.json"
+    },
+    "design_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "files": {
+      "type": "array",
+      "maxItems": 2048,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "kind": {
+            "enum": [
+              "program",
+              "geometry",
+              "optical_field",
+              "elastic_field",
+              "mode",
+              "dispersion",
+              "spectrum",
+              "control",
+              "convergence",
+              "report",
+              "execution_receipt",
+              "other"
+            ]
+          }
+        },
+        "required": [
+          "path",
+          "sha256",
+          "kind"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "design_path",
+    "design_sha256",
+    "files"
+  ]
+}

@@ -1,0 +1,4 @@
+ARG AGENT_IMAGE=q27-scipy-agent:broadband-alternate-r1
+FROM ${AGENT_IMAGE}
+COPY environment/public/file_format.py environment/public/waveguide.py tests/benchmark.py tests/deposition_stats.py tests/grade.py tests/recursive_scattering.py tests/grading_policy.json tests/require_structure_solver.py /tests/
+COPY --chmod=0755 tests/test.sh /tests/test.sh

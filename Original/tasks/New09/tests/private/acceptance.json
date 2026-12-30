@@ -1,0 +1,18 @@
+{
+  "heldout_seeds": [8917, 27195],
+  "split_error_max": 0.025,
+  "min_radicand_fraction": 0.6,
+  "first_overlap_min": 0.92,
+  "threshold_ratio_min": 1.7,
+  "ground_p05_min": 0.9,
+  "retained_ratio_min": 0.35,
+  "power_cv_max": 0.015,
+  "central_lobe_min": 0.83,
+  "minimum_selectivity_delta": 0.1,
+  "max_threshold_abs_error": 0.017,
+  "max_ground_readout_error": 0.08,
+  "max_main_power_abs_error": 0.4,
+  "max_hamiltonian_relative_error": 0.08,
+  "max_farfield_relative_error": 0.12,
+  "max_carrier_balance_error": 0.05
+}

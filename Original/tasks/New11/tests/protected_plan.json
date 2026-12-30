@@ -1,0 +1,13 @@
+{
+  "solver": "Meep",
+  "version": "1.25.0",
+  "schema": "new11-meep-cold-cavity-v1",
+  "grade_gate": "protected_meep",
+  "timeout_sec": 420,
+  "command": "/opt/em-suite/bin/em-fdtd-python -I -B /app/public/simulate.py",
+  "invalid_candidate_exit": 42,
+  "record_deadline_limited": true,
+  "record_invalid_candidate": true,
+  "outputs": ["metadata_sha256", "raw_members_sha256", "actual_meep_runs"],
+  "proof_fields": ["metadata_sha256", "raw_members_sha256", "actual_meep_runs"]
+}

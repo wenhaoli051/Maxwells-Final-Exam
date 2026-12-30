@@ -1,0 +1,454 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="530" viewBox="0 0 1120 530" role="img" aria-labelledby="title desc">
+<title id="title">Optics40 results by model and task</title><desc id="desc">Each cell shows the selected result for one model and one task. Green shows a pass. Gray shows a failed trial.</desc>
+<rect width="1120" height="530" rx="16" fill="#f7f9fb"/>
+<g font-family="system-ui,Arial,sans-serif" fill="#162f44">
+<text x="30" y="40" font-size="24" font-weight="700" fill="#162f44" text-anchor="start">Optics40   /   Results by task</text>
+<text x="30" y="68" font-size="15" font-weight="500" fill="#162f44" text-anchor="start">87 of 400 passed   ·   21.75%   ·   One result per model and task</text>
+<text x="254" y="101" font-size="14" font-weight="600" fill="#162f44" text-anchor="start">Retained tasks   01 – 30</text>
+<text x="782" y="101" font-size="14" font-weight="600" fill="#162f44" text-anchor="start">Added   31 – 40</text>
+<text x="1020" y="101" font-size="14" font-weight="600" fill="#162f44" text-anchor="middle">Passed</text>
+<text x="261" y="123" font-size="11" font-weight="500" fill="#536978" text-anchor="middle">01</text>
+<text x="329" y="123" font-size="11" font-weight="500" fill="#536978" text-anchor="middle">05</text>
+<text x="414" y="123" font-size="11" font-weight="500" fill="#536978" text-anchor="middle">10</text>
+<text x="499" y="123" font-size="11" font-weight="500" fill="#536978" text-anchor="middle">15</text>
+<text x="584" y="123" font-size="11" font-weight="500" fill="#536978" text-anchor="middle">20</text>
+<text x="669" y="123" font-size="11" font-weight="500" fill="#536978" text-anchor="middle">25</text>
+<text x="754" y="123" font-size="11" font-weight="500" fill="#536978" text-anchor="middle">30</text>
+<text x="788" y="123" font-size="11" font-weight="500" fill="#536978" text-anchor="middle">31</text>
+<text x="856" y="123" font-size="11" font-weight="500" fill="#536978" text-anchor="middle">35</text>
+<text x="941" y="123" font-size="11" font-weight="500" fill="#536978" text-anchor="middle">40</text>
+<text x="30" y="152" font-size="14" font-weight="500" fill="#162f44" text-anchor="start">GPT-6.2 Astra</text>
+<rect x="254" y="136" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-astra / New01 / score 0</title></rect>
+<rect x="271" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / New02 / score 1</title></rect>
+<rect x="288" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / Q11 / score 1</title></rect>
+<rect x="305" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / Q27 / score 1</title></rect>
+<rect x="322" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / B204 / score 1</title></rect>
+<rect x="339" y="136" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-astra / Q01 / score 0</title></rect>
+<rect x="356" y="136" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-astra / Q35 / score 0</title></rect>
+<rect x="373" y="136" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-astra / New03 / score 0</title></rect>
+<rect x="390" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / Q09 / score 1</title></rect>
+<rect x="407" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / New04 / score 1</title></rect>
+<rect x="424" y="136" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-astra / Q05 / score 0</title></rect>
+<rect x="441" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / Q14 / score 1</title></rect>
+<rect x="458" y="136" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-astra / RP06 / score 0</title></rect>
+<rect x="475" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / B207 / score 1</title></rect>
+<rect x="492" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / Q16 / score 1</title></rect>
+<rect x="509" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / New06 / score 1</title></rect>
+<rect x="526" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / New07 / score 1</title></rect>
+<rect x="543" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / New08 / score 1</title></rect>
+<rect x="560" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / Q30 / score 1</title></rect>
+<rect x="577" y="136" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-astra / Q31 / score 0</title></rect>
+<rect x="594" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / New09 / score 1</title></rect>
+<rect x="611" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / New10 / score 1</title></rect>
+<rect x="628" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / New11 / score 1</title></rect>
+<rect x="645" y="136" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-astra / Q33 / score 0</title></rect>
+<rect x="662" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / Q34 / score 1</title></rect>
+<rect x="679" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / RP09 / score 1</title></rect>
+<rect x="696" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / B201 / score 1</title></rect>
+<rect x="713" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / Q08 / score 1</title></rect>
+<rect x="730" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / Q10 / score 1</title></rect>
+<rect x="747" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / Q24 / score 1</title></rect>
+<rect x="781" y="136" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-astra / H02 / score 0</title></rect>
+<rect x="798" y="136" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-astra / H08 / score 0</title></rect>
+<rect x="815" y="136" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-astra / H11 / score 0</title></rect>
+<rect x="832" y="136" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-astra / G08 / score 0</title></rect>
+<rect x="849" y="136" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-astra / G14 / score 0</title></rect>
+<rect x="866" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / G18B / score 1</title></rect>
+<rect x="883" y="136" width="14" height="22" rx="2" fill="#087969"><title>gpt-astra / G19C / score 1</title></rect>
+<rect x="900" y="136" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-astra / G20D / score 0</title></rect>
+<rect x="917" y="136" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-astra / G23H / score 0</title></rect>
+<rect x="934" y="136" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-astra / G24G / score 0</title></rect>
+<text x="1005" y="152" font-size="14" font-weight="600" fill="#162f44" text-anchor="end">24/40</text>
+<text x="1088" y="152" font-size="15" font-weight="700" fill="#087969" text-anchor="end">60%</text>
+<text x="30" y="184" font-size="14" font-weight="500" fill="#162f44" text-anchor="start">Claude Fable 5.2</text>
+<rect x="254" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / New01 / score 0</title></rect>
+<rect x="271" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / New02 / score 0</title></rect>
+<rect x="288" y="168" width="14" height="22" rx="2" fill="#087969"><title>claude-fable / Q11 / score 1</title></rect>
+<rect x="305" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / Q27 / score 0</title></rect>
+<rect x="322" y="168" width="14" height="22" rx="2" fill="#087969"><title>claude-fable / B204 / score 1</title></rect>
+<rect x="339" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / Q01 / score 0</title></rect>
+<rect x="356" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / Q35 / score 0</title></rect>
+<rect x="373" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / New03 / score 0</title></rect>
+<rect x="390" y="168" width="14" height="22" rx="2" fill="#087969"><title>claude-fable / Q09 / score 1</title></rect>
+<rect x="407" y="168" width="14" height="22" rx="2" fill="#087969"><title>claude-fable / New04 / score 1</title></rect>
+<rect x="424" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / Q05 / score 0</title></rect>
+<rect x="441" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / Q14 / score 0</title></rect>
+<rect x="458" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / RP06 / score 0</title></rect>
+<rect x="475" y="168" width="14" height="22" rx="2" fill="#087969"><title>claude-fable / B207 / score 1</title></rect>
+<rect x="492" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / Q16 / score 0</title></rect>
+<rect x="509" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / New06 / score 0</title></rect>
+<rect x="526" y="168" width="14" height="22" rx="2" fill="#087969"><title>claude-fable / New07 / score 1</title></rect>
+<rect x="543" y="168" width="14" height="22" rx="2" fill="#087969"><title>claude-fable / New08 / score 1</title></rect>
+<rect x="560" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / Q30 / score 0</title></rect>
+<rect x="577" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / Q31 / score 0</title></rect>
+<rect x="594" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / New09 / score 0</title></rect>
+<rect x="611" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / New10 / score 0</title></rect>
+<rect x="628" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / New11 / score 0</title></rect>
+<rect x="645" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / Q33 / score 0</title></rect>
+<rect x="662" y="168" width="14" height="22" rx="2" fill="#087969"><title>claude-fable / Q34 / score 1</title></rect>
+<rect x="679" y="168" width="14" height="22" rx="2" fill="#087969"><title>claude-fable / RP09 / score 1</title></rect>
+<rect x="696" y="168" width="14" height="22" rx="2" fill="#087969"><title>claude-fable / B201 / score 1</title></rect>
+<rect x="713" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / Q08 / score 0</title></rect>
+<rect x="730" y="168" width="14" height="22" rx="2" fill="#087969"><title>claude-fable / Q10 / score 1</title></rect>
+<rect x="747" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / Q24 / score 0</title></rect>
+<rect x="781" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / H02 / score 0</title></rect>
+<rect x="798" y="168" width="14" height="22" rx="2" fill="#087969"><title>claude-fable / H08 / score 1</title></rect>
+<rect x="815" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / H11 / score 0</title></rect>
+<rect x="832" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / G08 / score 0</title></rect>
+<rect x="849" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / G14 / score 0</title></rect>
+<rect x="866" y="168" width="14" height="22" rx="2" fill="#087969"><title>claude-fable / G18B / score 1</title></rect>
+<rect x="883" y="168" width="14" height="22" rx="2" fill="#087969"><title>claude-fable / G19C / score 1</title></rect>
+<rect x="900" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / G20D / score 0</title></rect>
+<rect x="917" y="168" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-fable / G23H / score 0</title></rect>
+<rect x="934" y="168" width="14" height="22" rx="2" fill="#087969"><title>claude-fable / G24G / score 1</title></rect>
+<text x="1005" y="184" font-size="14" font-weight="600" fill="#162f44" text-anchor="end">15/40</text>
+<text x="1088" y="184" font-size="15" font-weight="700" fill="#087969" text-anchor="end">37.5%</text>
+<text x="30" y="216" font-size="14" font-weight="500" fill="#162f44" text-anchor="start">Claude Opus 5.5</text>
+<rect x="254" y="200" width="14" height="22" rx="2" fill="#087969"><title>claude-opus / New01 / score 1</title></rect>
+<rect x="271" y="200" width="14" height="22" rx="2" fill="#087969"><title>claude-opus / New02 / score 1</title></rect>
+<rect x="288" y="200" width="14" height="22" rx="2" fill="#087969"><title>claude-opus / Q11 / score 1</title></rect>
+<rect x="305" y="200" width="14" height="22" rx="2" fill="#087969"><title>claude-opus / Q27 / score 1</title></rect>
+<rect x="322" y="200" width="14" height="22" rx="2" fill="#087969"><title>claude-opus / B204 / score 1</title></rect>
+<rect x="339" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / Q01 / score 0</title></rect>
+<rect x="356" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / Q35 / score 0</title></rect>
+<rect x="373" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / New03 / score 0</title></rect>
+<rect x="390" y="200" width="14" height="22" rx="2" fill="#087969"><title>claude-opus / Q09 / score 1</title></rect>
+<rect x="407" y="200" width="14" height="22" rx="2" fill="#087969"><title>claude-opus / New04 / score 1</title></rect>
+<rect x="424" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / Q05 / score 0</title></rect>
+<rect x="441" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / Q14 / score 0</title></rect>
+<rect x="458" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / RP06 / score 0</title></rect>
+<rect x="475" y="200" width="14" height="22" rx="2" fill="#087969"><title>claude-opus / B207 / score 1</title></rect>
+<rect x="492" y="200" width="14" height="22" rx="2" fill="#087969"><title>claude-opus / Q16 / score 1</title></rect>
+<rect x="509" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / New06 / score 0</title></rect>
+<rect x="526" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / New07 / score 0</title></rect>
+<rect x="543" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / New08 / score 0</title></rect>
+<rect x="560" y="200" width="14" height="22" rx="2" fill="#087969"><title>claude-opus / Q30 / score 1</title></rect>
+<rect x="577" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / Q31 / score 0</title></rect>
+<rect x="594" y="200" width="14" height="22" rx="2" fill="#087969"><title>claude-opus / New09 / score 1</title></rect>
+<rect x="611" y="200" width="14" height="22" rx="2" fill="#087969"><title>claude-opus / New10 / score 1</title></rect>
+<rect x="628" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / New11 / score 0</title></rect>
+<rect x="645" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / Q33 / score 0</title></rect>
+<rect x="662" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / Q34 / score 0</title></rect>
+<rect x="679" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / RP09 / score 0</title></rect>
+<rect x="696" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / B201 / score 0</title></rect>
+<rect x="713" y="200" width="14" height="22" rx="2" fill="#087969"><title>claude-opus / Q08 / score 1</title></rect>
+<rect x="730" y="200" width="14" height="22" rx="2" fill="#087969"><title>claude-opus / Q10 / score 1</title></rect>
+<rect x="747" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / Q24 / score 0</title></rect>
+<rect x="781" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / H02 / score 0</title></rect>
+<rect x="798" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / H08 / score 0</title></rect>
+<rect x="815" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / H11 / score 0</title></rect>
+<rect x="832" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / G08 / score 0</title></rect>
+<rect x="849" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / G14 / score 0</title></rect>
+<rect x="866" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / G18B / score 0</title></rect>
+<rect x="883" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / G19C / score 0</title></rect>
+<rect x="900" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / G20D / score 0</title></rect>
+<rect x="917" y="200" width="14" height="22" rx="2" fill="#dee6ed"><title>claude-opus / G23H / score 0</title></rect>
+<rect x="934" y="200" width="14" height="22" rx="2" fill="#087969"><title>claude-opus / G24G / score 1</title></rect>
+<text x="1005" y="216" font-size="14" font-weight="600" fill="#162f44" text-anchor="end">15/40</text>
+<text x="1088" y="216" font-size="15" font-weight="700" fill="#087969" text-anchor="end">37.5%</text>
+<text x="30" y="248" font-size="14" font-weight="500" fill="#162f44" text-anchor="start">Gemini 4 Carbon</text>
+<rect x="254" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / New01 / score 0</title></rect>
+<rect x="271" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / New02 / score 0</title></rect>
+<rect x="288" y="232" width="14" height="22" rx="2" fill="#087969"><title>carbon / Q11 / score 1</title></rect>
+<rect x="305" y="232" width="14" height="22" rx="2" fill="#087969"><title>carbon / Q27 / score 1</title></rect>
+<rect x="322" y="232" width="14" height="22" rx="2" fill="#087969"><title>carbon / B204 / score 1</title></rect>
+<rect x="339" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / Q01 / score 0</title></rect>
+<rect x="356" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / Q35 / score 0</title></rect>
+<rect x="373" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / New03 / score 0</title></rect>
+<rect x="390" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / Q09 / score 0</title></rect>
+<rect x="407" y="232" width="14" height="22" rx="2" fill="#087969"><title>carbon / New04 / score 1</title></rect>
+<rect x="424" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / Q05 / score 0</title></rect>
+<rect x="441" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / Q14 / score 0</title></rect>
+<rect x="458" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / RP06 / score 0</title></rect>
+<rect x="475" y="232" width="14" height="22" rx="2" fill="#087969"><title>carbon / B207 / score 1</title></rect>
+<rect x="492" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / Q16 / score 0</title></rect>
+<rect x="509" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / New06 / score 0</title></rect>
+<rect x="526" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / New07 / score 0</title></rect>
+<rect x="543" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / New08 / score 0</title></rect>
+<rect x="560" y="232" width="14" height="22" rx="2" fill="#087969"><title>carbon / Q30 / score 1</title></rect>
+<rect x="577" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / Q31 / score 0</title></rect>
+<rect x="594" y="232" width="14" height="22" rx="2" fill="#087969"><title>carbon / New09 / score 1</title></rect>
+<rect x="611" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / New10 / score 0</title></rect>
+<rect x="628" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / New11 / score 0</title></rect>
+<rect x="645" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / Q33 / score 0</title></rect>
+<rect x="662" y="232" width="14" height="22" rx="2" fill="#087969"><title>carbon / Q34 / score 1</title></rect>
+<rect x="679" y="232" width="14" height="22" rx="2" fill="#087969"><title>carbon / RP09 / score 1</title></rect>
+<rect x="696" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / B201 / score 0</title></rect>
+<rect x="713" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / Q08 / score 0</title></rect>
+<rect x="730" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / Q10 / score 0</title></rect>
+<rect x="747" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / Q24 / score 0</title></rect>
+<rect x="781" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / H02 / score 0</title></rect>
+<rect x="798" y="232" width="14" height="22" rx="2" fill="#087969"><title>carbon / H08 / score 1</title></rect>
+<rect x="815" y="232" width="14" height="22" rx="2" fill="#087969"><title>carbon / H11 / score 1</title></rect>
+<rect x="832" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / G08 / score 0</title></rect>
+<rect x="849" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / G14 / score 0</title></rect>
+<rect x="866" y="232" width="14" height="22" rx="2" fill="#087969"><title>carbon / G18B / score 1</title></rect>
+<rect x="883" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / G19C / score 0</title></rect>
+<rect x="900" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / G20D / score 0</title></rect>
+<rect x="917" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / G23H / score 0</title></rect>
+<rect x="934" y="232" width="14" height="22" rx="2" fill="#dee6ed"><title>carbon / G24G / score 0</title></rect>
+<text x="1005" y="248" font-size="14" font-weight="600" fill="#162f44" text-anchor="end">12/40</text>
+<text x="1088" y="248" font-size="15" font-weight="700" fill="#087969" text-anchor="end">30%</text>
+<text x="30" y="280" font-size="14" font-weight="500" fill="#162f44" text-anchor="start">GPT-6.2 Sol</text>
+<rect x="254" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / New01 / score 0</title></rect>
+<rect x="271" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / New02 / score 0</title></rect>
+<rect x="288" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / Q11 / score 0</title></rect>
+<rect x="305" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / Q27 / score 0</title></rect>
+<rect x="322" y="264" width="14" height="22" rx="2" fill="#087969"><title>gpt-sol / B204 / score 1</title></rect>
+<rect x="339" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / Q01 / score 0</title></rect>
+<rect x="356" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / Q35 / score 0</title></rect>
+<rect x="373" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / New03 / score 0</title></rect>
+<rect x="390" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / Q09 / score 0</title></rect>
+<rect x="407" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / New04 / score 0</title></rect>
+<rect x="424" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / Q05 / score 0</title></rect>
+<rect x="441" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / Q14 / score 0</title></rect>
+<rect x="458" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / RP06 / score 0</title></rect>
+<rect x="475" y="264" width="14" height="22" rx="2" fill="#087969"><title>gpt-sol / B207 / score 1</title></rect>
+<rect x="492" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / Q16 / score 0</title></rect>
+<rect x="509" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / New06 / score 0</title></rect>
+<rect x="526" y="264" width="14" height="22" rx="2" fill="#087969"><title>gpt-sol / New07 / score 1</title></rect>
+<rect x="543" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / New08 / score 0</title></rect>
+<rect x="560" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / Q30 / score 0</title></rect>
+<rect x="577" y="264" width="14" height="22" rx="2" fill="#087969"><title>gpt-sol / Q31 / score 1</title></rect>
+<rect x="594" y="264" width="14" height="22" rx="2" fill="#087969"><title>gpt-sol / New09 / score 1</title></rect>
+<rect x="611" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / New10 / score 0</title></rect>
+<rect x="628" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / New11 / score 0</title></rect>
+<rect x="645" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / Q33 / score 0</title></rect>
+<rect x="662" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / Q34 / score 0</title></rect>
+<rect x="679" y="264" width="14" height="22" rx="2" fill="#087969"><title>gpt-sol / RP09 / score 1</title></rect>
+<rect x="696" y="264" width="14" height="22" rx="2" fill="#087969"><title>gpt-sol / B201 / score 1</title></rect>
+<rect x="713" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / Q08 / score 0</title></rect>
+<rect x="730" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / Q10 / score 0</title></rect>
+<rect x="747" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / Q24 / score 0</title></rect>
+<rect x="781" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / H02 / score 0</title></rect>
+<rect x="798" y="264" width="14" height="22" rx="2" fill="#087969"><title>gpt-sol / H08 / score 1</title></rect>
+<rect x="815" y="264" width="14" height="22" rx="2" fill="#087969"><title>gpt-sol / H11 / score 1</title></rect>
+<rect x="832" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / G08 / score 0</title></rect>
+<rect x="849" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / G14 / score 0</title></rect>
+<rect x="866" y="264" width="14" height="22" rx="2" fill="#087969"><title>gpt-sol / G18B / score 1</title></rect>
+<rect x="883" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / G19C / score 0</title></rect>
+<rect x="900" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / G20D / score 0</title></rect>
+<rect x="917" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / G23H / score 0</title></rect>
+<rect x="934" y="264" width="14" height="22" rx="2" fill="#dee6ed"><title>gpt-sol / G24G / score 0</title></rect>
+<text x="1005" y="280" font-size="14" font-weight="600" fill="#162f44" text-anchor="end">10/40</text>
+<text x="1088" y="280" font-size="15" font-weight="700" fill="#087969" text-anchor="end">25%</text>
+<text x="30" y="312" font-size="14" font-weight="500" fill="#162f44" text-anchor="start">DeepSeek V4.1 Flash</text>
+<rect x="254" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / New01 / score 0</title></rect>
+<rect x="271" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / New02 / score 0</title></rect>
+<rect x="288" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / Q11 / score 0</title></rect>
+<rect x="305" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / Q27 / score 0</title></rect>
+<rect x="322" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / B204 / score 0</title></rect>
+<rect x="339" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / Q01 / score 0</title></rect>
+<rect x="356" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / Q35 / score 0</title></rect>
+<rect x="373" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / New03 / score 0</title></rect>
+<rect x="390" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / Q09 / score 0</title></rect>
+<rect x="407" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / New04 / score 0</title></rect>
+<rect x="424" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / Q05 / score 0</title></rect>
+<rect x="441" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / Q14 / score 0</title></rect>
+<rect x="458" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / RP06 / score 0</title></rect>
+<rect x="475" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / B207 / score 0</title></rect>
+<rect x="492" y="296" width="14" height="22" rx="2" fill="#087969"><title>deepseek / Q16 / score 1</title></rect>
+<rect x="509" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / New06 / score 0</title></rect>
+<rect x="526" y="296" width="14" height="22" rx="2" fill="#087969"><title>deepseek / New07 / score 1</title></rect>
+<rect x="543" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / New08 / score 0</title></rect>
+<rect x="560" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / Q30 / score 0</title></rect>
+<rect x="577" y="296" width="14" height="22" rx="2" fill="#087969"><title>deepseek / Q31 / score 1</title></rect>
+<rect x="594" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / New09 / score 0</title></rect>
+<rect x="611" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / New10 / score 0</title></rect>
+<rect x="628" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / New11 / score 0</title></rect>
+<rect x="645" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / Q33 / score 0</title></rect>
+<rect x="662" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / Q34 / score 0</title></rect>
+<rect x="679" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / RP09 / score 0</title></rect>
+<rect x="696" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / B201 / score 0</title></rect>
+<rect x="713" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / Q08 / score 0</title></rect>
+<rect x="730" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / Q10 / score 0</title></rect>
+<rect x="747" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / Q24 / score 0</title></rect>
+<rect x="781" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / H02 / score 0</title></rect>
+<rect x="798" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / H08 / score 0</title></rect>
+<rect x="815" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / H11 / score 0</title></rect>
+<rect x="832" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / G08 / score 0</title></rect>
+<rect x="849" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / G14 / score 0</title></rect>
+<rect x="866" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / G18B / score 0</title></rect>
+<rect x="883" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / G19C / score 0</title></rect>
+<rect x="900" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / G20D / score 0</title></rect>
+<rect x="917" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / G23H / score 0</title></rect>
+<rect x="934" y="296" width="14" height="22" rx="2" fill="#dee6ed"><title>deepseek / G24G / score 0</title></rect>
+<text x="1005" y="312" font-size="14" font-weight="600" fill="#162f44" text-anchor="end">3/40</text>
+<text x="1088" y="312" font-size="15" font-weight="700" fill="#087969" text-anchor="end">7.5%</text>
+<text x="30" y="344" font-size="14" font-weight="500" fill="#162f44" text-anchor="start">Kimi K3.1 Pro</text>
+<rect x="254" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / New01 / score 0</title></rect>
+<rect x="271" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / New02 / score 0</title></rect>
+<rect x="288" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / Q11 / score 0</title></rect>
+<rect x="305" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / Q27 / score 0</title></rect>
+<rect x="322" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / B204 / score 0</title></rect>
+<rect x="339" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / Q01 / score 0</title></rect>
+<rect x="356" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / Q35 / score 0</title></rect>
+<rect x="373" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / New03 / score 0</title></rect>
+<rect x="390" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / Q09 / score 0</title></rect>
+<rect x="407" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / New04 / score 0</title></rect>
+<rect x="424" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / Q05 / score 0</title></rect>
+<rect x="441" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / Q14 / score 0</title></rect>
+<rect x="458" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / RP06 / score 0</title></rect>
+<rect x="475" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / B207 / score 0</title></rect>
+<rect x="492" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / Q16 / score 0</title></rect>
+<rect x="509" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / New06 / score 0</title></rect>
+<rect x="526" y="328" width="14" height="22" rx="2" fill="#087969"><title>kimi / New07 / score 1</title></rect>
+<rect x="543" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / New08 / score 0</title></rect>
+<rect x="560" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / Q30 / score 0</title></rect>
+<rect x="577" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / Q31 / score 0</title></rect>
+<rect x="594" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / New09 / score 0</title></rect>
+<rect x="611" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / New10 / score 0</title></rect>
+<rect x="628" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / New11 / score 0</title></rect>
+<rect x="645" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / Q33 / score 0</title></rect>
+<rect x="662" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / Q34 / score 0</title></rect>
+<rect x="679" y="328" width="14" height="22" rx="2" fill="#087969"><title>kimi / RP09 / score 1</title></rect>
+<rect x="696" y="328" width="14" height="22" rx="2" fill="#087969"><title>kimi / B201 / score 1</title></rect>
+<rect x="713" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / Q08 / score 0</title></rect>
+<rect x="730" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / Q10 / score 0</title></rect>
+<rect x="747" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / Q24 / score 0</title></rect>
+<rect x="781" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / H02 / score 0</title></rect>
+<rect x="798" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / H08 / score 0</title></rect>
+<rect x="815" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / H11 / score 0</title></rect>
+<rect x="832" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / G08 / score 0</title></rect>
+<rect x="849" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / G14 / score 0</title></rect>
+<rect x="866" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / G18B / score 0</title></rect>
+<rect x="883" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / G19C / score 0</title></rect>
+<rect x="900" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / G20D / score 0</title></rect>
+<rect x="917" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / G23H / score 0</title></rect>
+<rect x="934" y="328" width="14" height="22" rx="2" fill="#dee6ed"><title>kimi / G24G / score 0</title></rect>
+<text x="1005" y="344" font-size="14" font-weight="600" fill="#162f44" text-anchor="end">3/40</text>
+<text x="1088" y="344" font-size="15" font-weight="700" fill="#087969" text-anchor="end">7.5%</text>
+<text x="30" y="376" font-size="14" font-weight="500" fill="#162f44" text-anchor="start">Hunyuan Hy4</text>
+<rect x="254" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / New01 / score 0</title></rect>
+<rect x="271" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / New02 / score 0</title></rect>
+<rect x="288" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / Q11 / score 0</title></rect>
+<rect x="305" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / Q27 / score 0</title></rect>
+<rect x="322" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / B204 / score 0</title></rect>
+<rect x="339" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / Q01 / score 0</title></rect>
+<rect x="356" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / Q35 / score 0</title></rect>
+<rect x="373" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / New03 / score 0</title></rect>
+<rect x="390" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / Q09 / score 0</title></rect>
+<rect x="407" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / New04 / score 0</title></rect>
+<rect x="424" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / Q05 / score 0</title></rect>
+<rect x="441" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / Q14 / score 0</title></rect>
+<rect x="458" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / RP06 / score 0</title></rect>
+<rect x="475" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / B207 / score 0</title></rect>
+<rect x="492" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / Q16 / score 0</title></rect>
+<rect x="509" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / New06 / score 0</title></rect>
+<rect x="526" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / New07 / score 0</title></rect>
+<rect x="543" y="360" width="14" height="22" rx="2" fill="#087969"><title>hy4 / New08 / score 1</title></rect>
+<rect x="560" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / Q30 / score 0</title></rect>
+<rect x="577" y="360" width="14" height="22" rx="2" fill="#087969"><title>hy4 / Q31 / score 1</title></rect>
+<rect x="594" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / New09 / score 0</title></rect>
+<rect x="611" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / New10 / score 0</title></rect>
+<rect x="628" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / New11 / score 0</title></rect>
+<rect x="645" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / Q33 / score 0</title></rect>
+<rect x="662" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / Q34 / score 0</title></rect>
+<rect x="679" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / RP09 / score 0</title></rect>
+<rect x="696" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / B201 / score 0</title></rect>
+<rect x="713" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / Q08 / score 0</title></rect>
+<rect x="730" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / Q10 / score 0</title></rect>
+<rect x="747" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / Q24 / score 0</title></rect>
+<rect x="781" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / H02 / score 0</title></rect>
+<rect x="798" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / H08 / score 0</title></rect>
+<rect x="815" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / H11 / score 0</title></rect>
+<rect x="832" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / G08 / score 0</title></rect>
+<rect x="849" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / G14 / score 0</title></rect>
+<rect x="866" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / G18B / score 0</title></rect>
+<rect x="883" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / G19C / score 0</title></rect>
+<rect x="900" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / G20D / score 0</title></rect>
+<rect x="917" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / G23H / score 0</title></rect>
+<rect x="934" y="360" width="14" height="22" rx="2" fill="#dee6ed"><title>hy4 / G24G / score 0</title></rect>
+<text x="1005" y="376" font-size="14" font-weight="600" fill="#162f44" text-anchor="end">2/40</text>
+<text x="1088" y="376" font-size="15" font-weight="700" fill="#087969" text-anchor="end">5%</text>
+<text x="30" y="408" font-size="14" font-weight="500" fill="#162f44" text-anchor="start">Qwen4 Max</text>
+<rect x="254" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / New01 / score 0</title></rect>
+<rect x="271" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / New02 / score 0</title></rect>
+<rect x="288" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / Q11 / score 0</title></rect>
+<rect x="305" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / Q27 / score 0</title></rect>
+<rect x="322" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / B204 / score 0</title></rect>
+<rect x="339" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / Q01 / score 0</title></rect>
+<rect x="356" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / Q35 / score 0</title></rect>
+<rect x="373" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / New03 / score 0</title></rect>
+<rect x="390" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / Q09 / score 0</title></rect>
+<rect x="407" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / New04 / score 0</title></rect>
+<rect x="424" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / Q05 / score 0</title></rect>
+<rect x="441" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / Q14 / score 0</title></rect>
+<rect x="458" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / RP06 / score 0</title></rect>
+<rect x="475" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / B207 / score 0</title></rect>
+<rect x="492" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / Q16 / score 0</title></rect>
+<rect x="509" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / New06 / score 0</title></rect>
+<rect x="526" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / New07 / score 0</title></rect>
+<rect x="543" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / New08 / score 0</title></rect>
+<rect x="560" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / Q30 / score 0</title></rect>
+<rect x="577" y="392" width="14" height="22" rx="2" fill="#087969"><title>qwen / Q31 / score 1</title></rect>
+<rect x="594" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / New09 / score 0</title></rect>
+<rect x="611" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / New10 / score 0</title></rect>
+<rect x="628" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / New11 / score 0</title></rect>
+<rect x="645" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / Q33 / score 0</title></rect>
+<rect x="662" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / Q34 / score 0</title></rect>
+<rect x="679" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / RP09 / score 0</title></rect>
+<rect x="696" y="392" width="14" height="22" rx="2" fill="#087969"><title>qwen / B201 / score 1</title></rect>
+<rect x="713" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / Q08 / score 0</title></rect>
+<rect x="730" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / Q10 / score 0</title></rect>
+<rect x="747" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / Q24 / score 0</title></rect>
+<rect x="781" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / H02 / score 0</title></rect>
+<rect x="798" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / H08 / score 0</title></rect>
+<rect x="815" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / H11 / score 0</title></rect>
+<rect x="832" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / G08 / score 0</title></rect>
+<rect x="849" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / G14 / score 0</title></rect>
+<rect x="866" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / G18B / score 0</title></rect>
+<rect x="883" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / G19C / score 0</title></rect>
+<rect x="900" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / G20D / score 0</title></rect>
+<rect x="917" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / G23H / score 0</title></rect>
+<rect x="934" y="392" width="14" height="22" rx="2" fill="#dee6ed"><title>qwen / G24G / score 0</title></rect>
+<text x="1005" y="408" font-size="14" font-weight="600" fill="#162f44" text-anchor="end">2/40</text>
+<text x="1088" y="408" font-size="15" font-weight="700" fill="#087969" text-anchor="end">5%</text>
+<text x="30" y="440" font-size="14" font-weight="500" fill="#162f44" text-anchor="start">MiniMax M3.1 Flash</text>
+<rect x="254" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / New01 / score 0</title></rect>
+<rect x="271" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / New02 / score 0</title></rect>
+<rect x="288" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / Q11 / score 0</title></rect>
+<rect x="305" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / Q27 / score 0</title></rect>
+<rect x="322" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / B204 / score 0</title></rect>
+<rect x="339" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / Q01 / score 0</title></rect>
+<rect x="356" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / Q35 / score 0</title></rect>
+<rect x="373" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / New03 / score 0</title></rect>
+<rect x="390" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / Q09 / score 0</title></rect>
+<rect x="407" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / New04 / score 0</title></rect>
+<rect x="424" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / Q05 / score 0</title></rect>
+<rect x="441" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / Q14 / score 0</title></rect>
+<rect x="458" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / RP06 / score 0</title></rect>
+<rect x="475" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / B207 / score 0</title></rect>
+<rect x="492" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / Q16 / score 0</title></rect>
+<rect x="509" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / New06 / score 0</title></rect>
+<rect x="526" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / New07 / score 0</title></rect>
+<rect x="543" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / New08 / score 0</title></rect>
+<rect x="560" y="424" width="14" height="22" rx="2" fill="#087969"><title>minimax / Q30 / score 1</title></rect>
+<rect x="577" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / Q31 / score 0</title></rect>
+<rect x="594" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / New09 / score 0</title></rect>
+<rect x="611" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / New10 / score 0</title></rect>
+<rect x="628" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / New11 / score 0</title></rect>
+<rect x="645" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / Q33 / score 0</title></rect>
+<rect x="662" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / Q34 / score 0</title></rect>
+<rect x="679" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / RP09 / score 0</title></rect>
+<rect x="696" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / B201 / score 0</title></rect>
+<rect x="713" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / Q08 / score 0</title></rect>
+<rect x="730" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / Q10 / score 0</title></rect>
+<rect x="747" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / Q24 / score 0</title></rect>
+<rect x="781" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / H02 / score 0</title></rect>
+<rect x="798" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / H08 / score 0</title></rect>
+<rect x="815" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / H11 / score 0</title></rect>
+<rect x="832" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / G08 / score 0</title></rect>
+<rect x="849" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / G14 / score 0</title></rect>
+<rect x="866" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / G18B / score 0</title></rect>
+<rect x="883" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / G19C / score 0</title></rect>
+<rect x="900" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / G20D / score 0</title></rect>
+<rect x="917" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / G23H / score 0</title></rect>
+<rect x="934" y="424" width="14" height="22" rx="2" fill="#dee6ed"><title>minimax / G24G / score 0</title></rect>
+<text x="1005" y="440" font-size="14" font-weight="600" fill="#162f44" text-anchor="end">1/40</text>
+<text x="1088" y="440" font-size="15" font-weight="700" fill="#087969" text-anchor="end">2.5%</text>
+<rect x="32" y="480" width="14" height="14" rx="2" fill="#087969"/>
+<text x="55" y="492" font-size="13" font-weight="500" fill="#162f44" text-anchor="start">Passed</text>
+<rect x="165" y="480" width="14" height="14" rx="2" fill="#dee6ed"/>
+<text x="188" y="492" font-size="13" font-weight="500" fill="#162f44" text-anchor="start">Did not pass</text>
+</g></svg>

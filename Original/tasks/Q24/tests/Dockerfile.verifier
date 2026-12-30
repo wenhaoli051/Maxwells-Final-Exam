@@ -1,0 +1,3 @@
+FROM q24-dual-pole-rework-agent:r1
+COPY environment/public/spec.json environment/public/contract.py environment/public/ngsolve_forward.py environment/public/model_io.py environment/public/model_contract.json environment/public/replay.py tests/grade.py /tests/
+COPY --chmod=0755 tests/test.sh /tests/test.sh

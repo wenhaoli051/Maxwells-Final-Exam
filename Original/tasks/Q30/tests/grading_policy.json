@@ -1,0 +1,38 @@
+{
+  "schema": "q30-physical-policy-r1",
+  "status": "frozen",
+  "central_two_length_reference_sha256": "6c6a42ca4108688a1159dd6adb308d75e3ff117f9767a69394f2992dc539528f",
+  "stationary_axial_step_control_sha256": "ee346aeda79cdeb4ae2646b261119b66ddac039c95fbab70e1d6e03e2fe25d1e",
+  "base_bpm": {
+    "box_um": 23.5,
+    "grid": 144,
+    "dz_um": 0.35
+  },
+  "fine_bpm": {
+    "box_um": 23.5,
+    "grid": 168,
+    "dz_um": 0.35
+  },
+  "max_resolution_power_error": 0.06,
+  "max_resolution_worst_error": 0.035,
+  "min_nonadiabatic_crosstalk_contrast": 0.09,
+  "min_short_worst": 0.96,
+  "reference_design_sha256": "2d7fdaf4ff06bdd90d9a8cb38d0ccc04921428f35d934eda6e270eed3755d7d4",
+  "independent_control_sha256": "5cf8867ff6bc9555f286348278f0d971cac652c54150165dad97636b67f6b9bb",
+  "min_assigned_power": 0.885,
+  "min_mapping_fraction": 0.9,
+  "min_long_worst": 0.95,
+  "max_long_mdl_db": 0.2,
+  "min_input_mode_anchor_overlap": 0.76,
+  "power_matrix_tolerance": 0.06,
+  "worst_power_tolerance": 0.025,
+  "worst_state_tolerance": 0.002,
+  "mdl_tolerance": 0.09,
+  "required_measurement_wavelengths": [
+    1.31,
+    1.37,
+    1.43
+  ],
+  "mandatory_solver_control_sha256": "c405c8ac1c6d19ad9523257bf4a05b9d9e3a90352f8d346a64a8b99202bcdb20",
+  "qualification_replay_sha256": "6bf0b998598f15bcc8b45e6035ac4b493f857c04e3e1e855afa307d908291605"
+}

@@ -1,0 +1,104 @@
+{
+  "New04/camera_export.py": {
+    "identical": true,
+    "sha256": "56bce9af809e973ff12ada71a82f5fa611a445e2c038826a0ead6989490da9f9",
+    "size": 1383,
+    "source_sha256": "56bce9af809e973ff12ada71a82f5fa611a445e2c038826a0ead6989490da9f9"
+  },
+  "New04/camera_replay_host.py": {
+    "identical": false,
+    "sha256": "0a4ad5faad8f23ff69f102952945a82d036f27a0f55e62dce0cb05951b41c248",
+    "size": 9002,
+    "source_sha256": "ed1ad383ed5a90cb8854bcf07ee4cc7696c2e1a3d36d3cc957e7c002b5ca7a74"
+  },
+  "New04/private/camera_runtime/camera_grade_worker.py": {
+    "identical": true,
+    "sha256": "ea6b78d76da920b5a08be406cae867aa9dca968f4c2322bfd38a2c3e90626087",
+    "size": 2354,
+    "source_sha256": "ea6b78d76da920b5a08be406cae867aa9dca968f4c2322bfd38a2c3e90626087"
+  },
+  "New04/private/camera_runtime/physics.py": {
+    "identical": false,
+    "sha256": "cdeeb5bdf2fc7fe2754e9516758fd512433d41eef80278adc635908adbea1300",
+    "size": 4665,
+    "source_sha256": "4f39ef5b7dcdef0816eb6c40603ce8e1110fc07a6029dd3235716b035a5ef1c9"
+  },
+  "New04/private/camera_runtime/scene_criteria.py": {
+    "identical": false,
+    "sha256": "54939d458f1fc136faee1e59dc59b0b9fcd12ab9c8a78b05438ec25e9789bca8",
+    "size": 1534,
+    "source_sha256": "822c63a1e2edcd87a597fe436313282fcb5c46f0d8d49ffe3fa64805866b6bcc"
+  },
+  "New04/private/camera_runtime/task/environment/public/optics.json": {
+    "identical": true,
+    "sha256": "ee422b6bcf6945c0f3e32916162d01b36d092e7fcdb6192dcd4f747e37a926e9",
+    "size": 805,
+    "source_sha256": "ee422b6bcf6945c0f3e32916162d01b36d092e7fcdb6192dcd4f747e37a926e9"
+  },
+  "New04/private/camera_runtime/task_camera56_r3/environment/public/optics.json": {
+    "identical": true,
+    "sha256": "201b5af30e359279e21d8211b6bed841cc1c64c8ff313cab3f67ebae1c204f70",
+    "size": 900,
+    "source_sha256": "201b5af30e359279e21d8211b6bed841cc1c64c8ff313cab3f67ebae1c204f70"
+  },
+  "New04/private/camera_runtime/verifier.py": {
+    "identical": false,
+    "sha256": "e3af031989a053571dcad2551d651765e19d2378b6008aeae736acb850c39a33",
+    "size": 5106,
+    "source_sha256": "79c7d502769cfb7a7a86244c586100451f36ee8f044d3d54814e73dbbec39fd0"
+  },
+  "New04/private/camera_runtime/verifier_camera56.py": {
+    "identical": true,
+    "sha256": "98aa57aea7895b608d2c8ce9585db4d1f7840e6c196227ea49e30ebdd14ec871",
+    "size": 3032,
+    "source_sha256": "98aa57aea7895b608d2c8ce9585db4d1f7840e6c196227ea49e30ebdd14ec871"
+  },
+  "New08/export_result.py": {
+    "identical": true,
+    "sha256": "d94e9f567a193f0c01a7c6c3ad581de153e723eabb1d4a86c1aadde90abd74b7",
+    "size": 1259,
+    "source_sha256": "d94e9f567a193f0c01a7c6c3ad581de153e723eabb1d4a86c1aadde90abd74b7"
+  },
+  "New08/private/new08_observations/acquisition_00.npz": {
+    "identical": true,
+    "sha256": "6a661c330a77003ae16e4447823c1b1502009d405508aa048ae9bf51c466ca47",
+    "size": 3311357,
+    "source_sha256": "6a661c330a77003ae16e4447823c1b1502009d405508aa048ae9bf51c466ca47"
+  },
+  "New08/private/new08_observations/acquisition_01.npz": {
+    "identical": true,
+    "sha256": "e4000eb282cace4e46d6bcf90c642d0b28a3d3f1a9ec0a3a500416d82cd8f913",
+    "size": 3309464,
+    "source_sha256": "e4000eb282cace4e46d6bcf90c642d0b28a3d3f1a9ec0a3a500416d82cd8f913"
+  },
+  "New08/private/new08_observations/acquisition_02.npz": {
+    "identical": true,
+    "sha256": "03ee8097d31101695966f109442d72192a721302f4dc4b4f79f3cd4d23e8851b",
+    "size": 3312051,
+    "source_sha256": "03ee8097d31101695966f109442d72192a721302f4dc4b4f79f3cd4d23e8851b"
+  },
+  "New08/private/new08_observations/acquisition_03.npz": {
+    "identical": true,
+    "sha256": "54bf3b6b9ab87e56aef34fe0b3f5fbc83f75653f96bb5222d376e8f4eef181df",
+    "size": 3313632,
+    "source_sha256": "54bf3b6b9ab87e56aef34fe0b3f5fbc83f75653f96bb5222d376e8f4eef181df"
+  },
+  "New08/replay_host.py": {
+    "identical": false,
+    "sha256": "c50b1e100e88d184a75df38001bc761ca4a07b73ddf498bbefa62005644c9313",
+    "size": 8973,
+    "source_sha256": "1894f113113d6853487d6aedd91de2eb24f2e2f7b6f85dc5ccc08ec7d80fe86f"
+  },
+  "README.md": {
+    "sha256": "f67968dcd3d37097d34580610ff49d3200dc16e2ea0a852a4d2a2819974508da",
+    "size": 2255
+  },
+  "replay.py": {
+    "sha256": "1f4c13ad283e196ccd69350ce51b133b75baa004cc60285870d4fb4d23d9a8d3",
+    "size": 10525
+  },
+  "tasks.json": {
+    "sha256": "dbd39046ca201c39896b18ce19d9341f63891fb7ff3fa1bf242f5dfbfa43c715",
+    "size": 28061
+  }
+}

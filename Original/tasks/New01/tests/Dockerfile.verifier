@@ -1,0 +1,9 @@
+FROM em-model-solvers:20261110-portable-r4
+USER root
+ENV OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+COPY environment/public/ /app/public/
+COPY tests/grade.py tests/physics.py /tests/
+COPY tests/private/ /tests/private/
+COPY --chmod=0755 tests/test.sh /tests/test.sh
+RUN chmod -R a+rX,a-w /app/public     && /opt/em-suite/bin/em-fdtd-python -I -B -c 'import meep, numpy, scipy'
+WORKDIR /app

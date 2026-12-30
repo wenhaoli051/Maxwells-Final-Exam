@@ -1,0 +1,11 @@
+﻿model_key,model_label,model_id,harness,harness_version,configured_effort
+minimax,MiniMax M3.1 Flash,MiniMax/MiniMax-M3.1-Flash,codex,0.163.0,max
+deepseek,DeepSeek V4.1 Flash,deepseek-v4.1-flash-1017,codex,0.163.0,max
+kimi,Kimi K3.1 Pro,kimi-k3.1-pro,codex,0.163.0,max
+qwen,Qwen4 Max,qwen4-max,codex,0.163.0,xhigh
+hy4,混元 Hy4,hy4,codex,0.163.0,high
+carbon,Gemini 4 Carbon,gemini-4-carbon,codex,0.163.0,high
+claude-opus,Claude Opus 5.5,claude-opus-5-5,claude-code,2.1.326,max
+claude-fable,Claude Fable 5.2,claude-fable-5-2,claude-code,2.1.326,max
+gpt-sol,GPT-6.2 Sol,gpt-6.2-sol,codex,0.163.0,max
+gpt-astra,GPT-6.2 Astra,gpt-6.2-astra,codex,0.163.0,max

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Q10 momentum gap declaration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "question", "design", "evidence"],
+  "properties": {
+    "schema_version": {"const": "q10-v2"},
+    "question": {"const": "q10"},
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "omega"],
+      "properties": {
+        "kind": {"enum": ["strength", "resonance"]},
+        "omega": {"enum": [1.6, 1.8, 1.9]}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["band_edges", "floquet", "time_history", "derivation_checks"],
+      "properties": {
+        "band_edges": {"$ref": "#/$defs/json_path"},
+        "floquet": {"$ref": "#/$defs/json_path"},
+        "time_history": {"$ref": "#/$defs/json_path"},
+        "derivation_checks": {"$ref": "#/$defs/json_path"}
+      }
+    }
+  },
+  "$defs": {"json_path": {"type": "string", "minLength": 6, "maxLength": 256, "pattern": "\\.json$"}}
+}

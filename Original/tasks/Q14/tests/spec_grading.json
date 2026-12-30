@@ -1,0 +1,144 @@
+{
+  "schema": "q14_optical_spec_v1",
+  "sensor_z_mm": 60.0,
+  "efl_mm": 50.0,
+  "f_number": 5.6,
+  "max_field_deg": 18.0,
+  "reference_wavelength_nm": 587.5618,
+  "design_wavelengths_nm": [
+    486.1327,
+    525.0,
+    587.5618,
+    620.0,
+    656.2725
+  ],
+  "spectral_weights": [
+    0.12,
+    0.18,
+    0.4,
+    0.18,
+    0.12
+  ],
+  "fields_deg": [
+    0.0,
+    5.5,
+    9.0,
+    13.5,
+    18.0
+  ],
+  "mtf_frequencies_lp_mm": [
+    20.0,
+    40.0
+  ],
+  "operating_band_nm": [
+    486.1327,
+    656.2725
+  ],
+  "sampling": "The listed fields, wavelengths and spectral weights are a design grid. The verifier uses a fixed weighted sample over the same band and includes additional in-band fields and wavelengths.",
+  "image_mapping": "Rectilinear reference y = EFL at 587.5618 nm times tan(field). Report maximum separation of monochromatic chief-ray intercepts as transverse color.",
+  "throughput": "Geometric fraction transmitted through the declared clear apertures for a uniformly illuminated entrance pupil. Model ideal anti-reflection coatings and zero bulk absorption.",
+  "tolerances": {
+    "radius_max_relative_change": 0.001,
+    "vertex_gap_max_absolute_change_mm": 0.02,
+    "element_decenter_max_per_axis_mm": 0.025,
+    "element_tilt_max_per_axis_deg": 0.035,
+    "sensor_compensation": "none; the sensor and aperture stop remain fixed"
+  },
+  "binary_gate_families": [
+    "Prescription and mechanical geometry",
+    "Effective focal length and f-number",
+    "Pupil throughput and fixed-plane polychromatic MTF",
+    "Distortion and transverse color",
+    "Image quality and throughput under the declared tolerance envelope"
+  ],
+  "geometry": {
+    "min_abs_radius_mm": 8.0,
+    "clear_semidiameter_mm": [
+      1.0,
+      18.0
+    ],
+    "stop_semidiameter_mm": [
+      1.0,
+      12.0
+    ],
+    "glass_vertex_thickness_mm": [
+      1.0,
+      15.0
+    ],
+    "air_vertex_gap_mm": [
+      0.5,
+      18.0
+    ],
+    "max_lens_vertex_track_mm": 45.0,
+    "min_surface_clearance_mm": 0.15,
+    "conic": [
+      -2.0,
+      1.0
+    ],
+    "max_abs_a4_per_mm3": 5e-05,
+    "max_abs_a6_per_mm5": 5e-07
+  },
+  "glass_catalog_source": "SCHOTT Optical Glass Datasheets, Sellmeier coefficients for relative index in air, https://www.schott.com/en-gb/products/optical-glass-p1000267/downloads",
+  "glass_catalog": {
+    "N-BK7": {
+      "B": [
+        1.03961212,
+        0.231792344,
+        1.01046945
+      ],
+      "C_um2": [
+        0.00600069867,
+        0.0200179144,
+        103.560653
+      ]
+    },
+    "N-F2": {
+      "B": [
+        1.39757037,
+        0.159201403,
+        1.2686543
+      ],
+      "C_um2": [
+        0.00995906143,
+        0.0546931752,
+        119.248346
+      ]
+    },
+    "N-BAK4": {
+      "B": [
+        1.28834642,
+        0.132817724,
+        0.945395373
+      ],
+      "C_um2": [
+        0.00779980626,
+        0.0315631177,
+        105.965875
+      ]
+    },
+    "N-SF5": {
+      "B": [
+        1.52481889,
+        0.187085527,
+        1.42729015
+      ],
+      "C_um2": [
+        0.011254756,
+        0.0588995392,
+        129.141675
+      ]
+    },
+    "N-SK16": {
+      "B": [
+        1.34317774,
+        0.241144399,
+        0.994317969
+      ],
+      "C_um2": [
+        0.00704687339,
+        0.0229005,
+        92.7508526
+      ]
+    }
+  }
+}

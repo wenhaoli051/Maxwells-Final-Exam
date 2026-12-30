@@ -1,0 +1,131 @@
+{
+  "question": "q08",
+  "released": true,
+  "release_scope": "authoring_control_test_only",
+  "production_frozen": false,
+  "required_numeric_gates": [
+    "same_geometry_linear_modes",
+    "true_gamma_bic_and_control",
+    "same_design_grid_pad_convergence",
+    "linear_only_overlap_and_drive",
+    "same_drive_distinct_spatial_roots",
+    "spatial_fold_continuation",
+    "all_order_power",
+    "derivative_form_tcmt_stability"
+  ],
+  "manual_scientific_review": [
+    "theory_derivation_quality",
+    "prediction_precedes_nonlinear",
+    "scope_of_stability_claims"
+  ],
+  "thresholds": [
+    {
+      "metric": "minimum_converged_roots",
+      "operator": "min",
+      "value": 3,
+      "rationale": "Three distinct stationary roots at common drive are the bistability core."
+    },
+    {
+      "metric": "minimum_root_separation",
+      "operator": "min",
+      "value": 0.025,
+      "rationale": "Exclude duplicate Newton convergence within solver noise."
+    },
+    {
+      "metric": "minimum_declared_intensities_in_band",
+      "operator": "min",
+      "value": 3,
+      "rationale": "Submitted operating intensities must cover the actual predicted multistable interval."
+    },
+    {
+      "metric": "claimed_three_root_groups",
+      "operator": "min",
+      "value": 1,
+      "rationale": "At least one supplied common-drive three-field group must be checked."
+    },
+    {
+      "metric": "minimum_resolved_fold_extrema",
+      "operator": "min",
+      "value": 2,
+      "rationale": "Both spatial turning points must be resolved by constrained continuation."
+    },
+    {
+      "metric": "maximum_claimed_field_residual",
+      "operator": "max",
+      "value": 0.000001,
+      "rationale": "Constitutive full spatial residual, independent of student's solver report."
+    },
+    {
+      "metric": "maximum_claimed_power_error",
+      "operator": "max",
+      "value": 0.00001,
+      "rationale": "Lossless power conservation over all open diffraction orders."
+    },
+    {
+      "metric": "maximum_spatial_residual",
+      "operator": "max",
+      "value": 0.000001,
+      "rationale": "Trusted stationary solve accuracy."
+    },
+    {
+      "metric": "maximum_power_error",
+      "operator": "max",
+      "value": 0.00001,
+      "rationale": "Trusted nonlinear flux closure."
+    },
+    {
+      "metric": "linear_fit_error",
+      "operator": "max",
+      "value": 0.05,
+      "rationale": "Isolated single-mode prediction must be quantitatively useful."
+    },
+    {
+      "metric": "padding_overlap_relative_change",
+      "operator": "max",
+      "value": 0.02,
+      "rationale": "Normalization tails must not control the Kerr coefficient."
+    },
+    {
+      "metric": "mesh_predicted_fold_change",
+      "operator": "max",
+      "value": 0.08,
+      "rationale": "Mode-relative thresholds checked at both grids; reference difference about 1.6%."
+    },
+    {
+      "metric": "submitted_linear_parameter_error",
+      "operator": "max",
+      "value": 0.1,
+      "rationale": "Independent linear-mode normalization and coupling agreement."
+    },
+    {
+      "metric": "submitted_fold_prediction_error",
+      "operator": "max",
+      "value": 0.1,
+      "rationale": "Prediction cannot be replaced by arbitrary nonlinear curve fitting."
+    },
+    {
+      "metric": "stability_error",
+      "operator": "max",
+      "value": 0.1,
+      "rationale": "Derivative-form Jacobian including its nonlinear mass matrix."
+    },
+    {
+      "metric": "stability_steady_residual",
+      "operator": "max",
+      "value": 0.001,
+      "rationale": "Stability examples must solve the same declared driven steady equation."
+    },
+    {
+      "metric": "stability_stable_count",
+      "operator": "min",
+      "value": 2,
+      "rationale": "Two stable single-mode TCMT branches."
+    },
+    {
+      "metric": "stability_unstable_count",
+      "operator": "min",
+      "value": 1,
+      "rationale": "An unstable middle branch must be identified."
+    }
+  ]
+}

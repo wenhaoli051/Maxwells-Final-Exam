@@ -1,0 +1,8 @@
+FROM em-model-solvers:20261110-portable-r4
+USER root
+ENV OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+COPY environment/public/ /app/public/
+COPY tests/grade.py tests/winding.py tests/finite_vector.py tests/bulk_vector.py tests/polygon_fourier_exact.py /tests/
+COPY --chmod=0755 tests/test.sh /tests/test.sh
+RUN chmod -R a+rX,a-w /app/public     && /opt/em-suite/bin/em-fem-python -I -B -c 'import ngsolve, numpy, scipy'
+WORKDIR /app

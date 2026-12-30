@@ -1,0 +1,148 @@
+{
+  "question": "q05",
+  "released": true,
+  "release_scope": "authoring_control_test_only",
+  "production_frozen": false,
+  "public_kappa_max": 0.006,
+  "frequency_rule": "gamma_zero_of_declared_E_doublet",
+  "required_numeric_gates": [
+    "full_vector_maxwell",
+    "same_design_fourier_convergence",
+    "gamma_E_doublet_fields",
+    "complex_bands_heldout_directions",
+    "both_polarizations_complex_quadratic_response",
+    "nonzero_response_scale",
+    "low_cross_polarization",
+    "all_order_power",
+    "actual_jones_vector_image",
+    "same_symmetry_comparison"
+  ],
+  "manual_scientific_review": [
+    "theory_derivation_quality",
+    "prediction_precedes_validation",
+    "finite_NA_and_frequency_recentring_interpretation",
+    "robustness_control_interpretation"
+  ],
+  "thresholds": [
+    {
+      "metric": "absolute_zero_frequency_drift",
+      "operator": "max",
+      "value": 0.0001,
+      "rationale": "Report discretization of the operating frequency separately; no fixed-frequency convergence claim."
+    },
+    {
+      "metric": "maximum_zero_residual",
+      "operator": "max",
+      "value": 0.000001,
+      "rationale": "Actual complex transmission root residual."
+    },
+    {
+      "metric": "zero_bound_active_count",
+      "operator": "max",
+      "value": 0,
+      "rationale": "A bound hit is not an identified Gamma zero."
+    },
+    {
+      "metric": "worst_dc_power",
+      "operator": "max",
+      "value": 1e-8,
+      "rationale": "Uniform-field suppression at the independently identified zero."
+    },
+    {
+      "metric": "worst_heldout_complex_error",
+      "operator": "max",
+      "value": 0.25,
+      "rationale": "Both fixed complex s/p coefficients must describe held-out directions at full kappa_max .006."
+    },
+    {
+      "metric": "minimum_edge_amplitude",
+      "operator": "min",
+      "value": 0.025,
+      "rationale": "Both polarizations retain finite useful response; an infinitesimal-response fit is insufficient."
+    },
+    {
+      "metric": "maximum_cross_amplitude",
+      "operator": "max",
+      "value": 0.025,
+      "rationale": "Bound cross-polarization absolute field and preserve it in vector image synthesis."
+    },
+    {
+      "metric": "maximum_power_error",
+      "operator": "max",
+      "value": 0.000001,
+      "rationale": "All propagating-order lossless flux closure."
+    },
+    {
+      "metric": "maximum_open_orders",
+      "operator": "max",
+      "value": 1,
+      "rationale": "Only the zeroth exterior diffraction order may propagate."
+    },
+    {
+      "metric": "same_design_recentered_jones_change",
+      "operator": "max",
+      "value": 0.25,
+      "rationale": "Branch-recentered full complex response convergence, separate from absolute frequency drift."
+    },
+    {
+      "metric": "gamma_pole_residual",
+      "operator": "max",
+      "value": 0.000001,
+      "rationale": "True outgoing complex-frequency pole."
+    },
+    {
+      "metric": "gamma_pole_active_bound_count",
+      "operator": "max",
+      "value": 0,
+      "rationale": "Optimizer success alone is insufficient."
+    },
+    {
+      "metric": "E_doublet_rank_ratio",
+      "operator": "min",
+      "value": 0.5,
+      "rationale": "Two independent radiative Gamma fields."
+    },
+    {
+      "metric": "E_doublet_C4_representation_error",
+      "operator": "max",
+      "value": 0.01,
+      "rationale": "Actual electric fields must transform as the C4v E doublet."
+    },
+    {
+      "metric": "mode_residue_field_change",
+      "operator": "max",
+      "value": 0.01,
+      "rationale": "Driven-residue fields must converge toward the outgoing mode subspace."
+    },
+    {
+      "metric": "maximum_band_root_residual",
+      "operator": "max",
+      "value": 0.000001,
+      "rationale": "Held-out complex bands must be real Maxwell roots."
+    },
+    {
+      "metric": "maximum_band_prediction_error_in_linewidths",
+      "operator": "max",
+      "value": 0.1,
+      "rationale": "Effective Hamiltonian predictions are tested independently."
+    },
+    {
+      "metric": "actual_vector_laplacian_error",
+      "operator": "max",
+      "value": 0.3,
+      "rationale": "Finite-NA complex vector approximation; reference observed about .20, without dropping phase."
+    },
+    {
+      "metric": "submitted_vector_output_error",
+      "operator": "max",
+      "value": 0.1,
+      "rationale": "Submitted image field must match private actual-Jones propagation."
+    },
+    {
+      "metric": "submitted_vector_input_error",
+      "operator": "max",
+      "value": 1e-10,
+      "rationale": "The prescribed bandlimited input field is fixed."
+    }
+  ]
+}

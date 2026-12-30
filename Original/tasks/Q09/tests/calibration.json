@@ -1,0 +1,127 @@
+{
+  "question": "q09",
+  "released": true,
+  "release_scope": "authoring_control_test_only",
+  "production_frozen": false,
+  "required_numeric_gates": [
+    "same_design_mesh_lead_convergence",
+    "full_complex_S_reciprocal_unitary",
+    "fixed_input_independent_source",
+    "both_output_powers",
+    "phase_and_geometry_mismatch",
+    "complex_zero_residual",
+    "two_overlapping_maxwell_poles",
+    "two_modes_participate",
+    "predictive_passive_multimode_model",
+    "unfitted_geometry_validation"
+  ],
+  "manual_scientific_review": [
+    "theory_derivation_quality",
+    "prediction_precedes_validation",
+    "broad_narrow_modes_and_background_interpretation"
+  ],
+  "thresholds": [
+    {
+      "metric": "worst_return",
+      "operator": "max",
+      "value": 0.001,
+      "rationale": "At least 30 dB total return suppression, independently recomputed."
+    },
+    {
+      "metric": "minimum_output_power",
+      "operator": "min",
+      "value": 0.001,
+      "rationale": "Both complementary output channels must carry measurable power."
+    },
+    {
+      "metric": "input_minimum_power",
+      "operator": "min",
+      "value": 0.01,
+      "rationale": "A genuine two-port coherent input, excluding a single-port degeneration."
+    },
+    {
+      "metric": "mesh_return_change",
+      "operator": "max",
+      "value": 0.0003,
+      "rationale": "Same physical geometry, frequency and input under refinement."
+    },
+    {
+      "metric": "lead_return_change",
+      "operator": "max",
+      "value": 0.000001,
+      "rationale": "Exact-lead/reference-plane invariance."
+    },
+    {
+      "metric": "maximum_power_error",
+      "operator": "max",
+      "value": 0.000001,
+      "rationale": "Complete lossless power balance."
+    },
+    {
+      "metric": "maximum_unitarity_error",
+      "operator": "max",
+      "value": 0.000001,
+      "rationale": "All four propagating channels retained."
+    },
+    {
+      "metric": "maximum_reciprocity_error",
+      "operator": "max",
+      "value": 0.000001,
+      "rationale": "Reciprocal passive structure."
+    },
+    {
+      "metric": "maximum_source_error",
+      "operator": "max",
+      "value": 0.000001,
+      "rationale": "Independent coherent source agrees with linear superposition."
+    },
+    {
+      "metric": "pole_count",
+      "operator": "min",
+      "value": 2,
+      "rationale": "At least two true Maxwell outgoing poles."
+    },
+    {
+      "metric": "minimum_overlap_ratio",
+      "operator": "max",
+      "value": 1,
+      "rationale": "Resonance separation no greater than the sum of amplitude halfwidths."
+    },
+    {
+      "metric": "second_mode_return_amplitude",
+      "operator": "min",
+      "value": 0.02,
+      "rationale": "A second deembedded resonant contribution must be resolved, not just named."
+    },
+    {
+      "metric": "second_mode_ablation_return_increase",
+      "operator": "min",
+      "value": 0.01,
+      "rationale": "At least two retained physical model modes affect return cancellation."
+    },
+    {
+      "metric": "maximum_model_S_error",
+      "operator": "max",
+      "value": 0.1,
+      "rationale": "Full complex held-out scattering prediction, not merely a fitted scalar minimum."
+    },
+    {
+      "metric": "maximum_model_unitarity_error",
+      "operator": "max",
+      "value": 0.000001,
+      "rationale": "Declared multimode model must satisfy passivity and channel consistency."
+    },
+    {
+      "metric": "maximum_complex_zero_sigma",
+      "operator": "max",
+      "value": 0.000001,
+      "rationale": "Submitted complex zeros are recomputed on their explicitly declared mesh."
+    },
+    {
+      "metric": "maximum_zero_prediction_error",
+      "operator": "max",
+      "value": 0.025,
+      "rationale": "Quantitative local geometry-to-zero prediction; residual zero proof is separate."
+    }
+  ]
+}

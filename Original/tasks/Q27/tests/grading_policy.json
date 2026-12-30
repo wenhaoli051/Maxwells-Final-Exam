@@ -1,0 +1,28 @@
+{
+  "schema": "q27-broadband-scipy-alternate-policy-r1",
+  "status": "frozen",
+  "structure_sha256": "34c54e7e4124d379b7346d5bd224898df6bd2c7816f255992259d67a52d0d2d9",
+  "min_training_fraction": 0.96,
+  "min_held_against_reference": 0.9,
+  "quantitative_diagnostic_relative_tolerance": 0.035,
+  "quantitative_diagnostic_abs_tolerance": 0.003,
+  "max_flux_error": 1e-08,
+  "min_gain_hold": {
+    "area-0.30": {
+      "mid": 1.4,
+      "wide": 1.35
+    },
+    "area-0.60": {
+      "mid": 1.2,
+      "wide": 1.5
+    },
+    "area-0.82": {
+      "mid": 1.7,
+      "wide": 1.44
+    }
+  },
+  "independent_calibration_sha256": "d5f9c76f9c701f53117bf599ea6f7335fa9200b09e68a2c98ab682fda5b0982f",
+  "dense_spectral_calibration_sha256": "e2a1ec963907340f2a9f8359ff5dc9a59ce001a3153db90129ceff810987608e",
+  "direct_recursive_agreement_sha256": "e666f52ed397b6288e261385c042982a44fb3ac8c078bddc11258af3e2fb468a",
+  "reference_design_sha256": "f5c285b6b0f5b8b42033702b572977694f621ac08c197288683af8947ea4408b"
+}

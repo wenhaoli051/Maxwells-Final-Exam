@@ -1,0 +1,21 @@
+{
+  "schema": "new10-intermittent-capture-grading-v1",
+  "minimum_sustained_fraction": 0.4,
+  "minimum_matched_advantage": 3.0,
+  "minimum_distinct_modes": 3,
+  "maximum_refinement_fraction_change": 0.06,
+  "maximum_reconstruction_fraction_disagreement": 0.08,
+  "maximum_port_complex_disagreement": 0.015,
+  "maximum_port_power_balance_residual": 0.025,
+  "maximum_closed_passivity_norm": 1.001,
+  "maximum_causal_complex_error": 0.015,
+  "maximum_cold_peak_error_ghz": 0.004,
+  "maximum_cold_width_error_ghz": 0.004,
+  "maximum_local_transit_error_ns": 0.000025,
+  "maximum_frequency_response_complex_error": 0.015,
+  "maximum_noise_curve_log_decade_error": 0.25,
+  "maximum_whole_ramp_waveform_error_ghz": 0.002,
+  "maximum_time_sample_interval_ns": 0.00505,
+  "minimum_time_sample_interval_ns": 0.00495,
+  "maximum_noise_probe_relative_frequency_error": 0.000001
+}

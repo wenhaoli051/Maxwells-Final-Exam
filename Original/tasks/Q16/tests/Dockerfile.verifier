@@ -1,0 +1,7 @@
+FROM q16-stokes-erasure-advanced-agent:r1
+USER root
+ENV OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+RUN rm -rf /app/public && install -d -m 0755 /app/public
+COPY environment/public/ /app/public/
+COPY tests/ /tests/
+RUN chmod -R a+rX,a-w /app/public && chmod 0755 /tests/test.sh

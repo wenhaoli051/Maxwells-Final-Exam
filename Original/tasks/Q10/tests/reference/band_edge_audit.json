@@ -1,0 +1,1542 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "omega": 1.6,
+      "kind": "strength",
+      "m": 0.025,
+      "static_lower_polariton_crossing": 2.154065922853802,
+      "weak_edges": [
+        2.1424285285628555,
+        2.165640782770772
+      ],
+      "scan_range": [
+        2.1285011760381054,
+        2.179568135295522
+      ],
+      "all_negative_determinant_components": [
+        [
+          2.1421725769317326,
+          2.165402915298632
+        ]
+      ],
+      "selection": "connected det(U+I)<0 interval containing the static lower-polariton omega=Omega/2 crossing",
+      "scan_max_determinant_imaginary": 0.0,
+      "scan_max_detU_error": 2.9976021664879227e-15,
+      "left": 2.1421725769317326,
+      "right": 2.165402915298632,
+      "width": 0.02323033836689925,
+      "relative_width": 0.01078580672993434,
+      "weak_relative_width_error": 0.0007784716131605373,
+      "midpoint_negative_multiplier_count": 2,
+      "midpoint_multipliers": [
+        [
+          -0.41033454947505754,
+          -0.9119350621108404
+        ],
+        [
+          -0.41033454947505765,
+          0.9119350621108404
+        ],
+        [
+          -1.0067085912850369,
+          -8.473086760023345e-18
+        ],
+        [
+          -0.9933361140024892,
+          -3.257206032549865e-18
+        ]
+      ],
+      "midpoint_max_growth": 0.0017026240026907034,
+      "boundary": [
+        {
+          "k": 2.1421725769317326,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -0.9999986366230105,
+              -1.4033777474317068e-13
+            ],
+            [
+              -1.0000013633788465,
+              1.4047630863329166e-13
+            ]
+          ],
+          "max_distance_from_minus_one": 1.3633788464861923e-06,
+          "det_U_plus_I_abs": 2.0762642248480257e-12
+        },
+        {
+          "k": 2.165402915298632,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -0.9999996171930068,
+              -2.065868380752096e-14
+            ],
+            [
+              -1.0000003828071393,
+              2.0660841017485835e-14
+            ]
+          ],
+          "max_distance_from_minus_one": 3.828071393208182e-07,
+          "det_U_plus_I_abs": 1.8212693759653552e-13
+        }
+      ],
+      "status": "resolved_finite_fundamental_gap",
+      "pass": true
+    },
+    {
+      "omega": 1.6,
+      "kind": "strength",
+      "m": 0.05,
+      "static_lower_polariton_crossing": 2.154065922853802,
+      "weak_edges": [
+        2.1307275752662522,
+        2.1771541057077246
+      ],
+      "scan_range": [
+        2.102871657001369,
+        2.205010023972608
+      ],
+      "all_negative_determinant_components": [
+        [
+          2.129661460951595,
+          2.1762339093052105
+        ]
+      ],
+      "selection": "connected det(U+I)<0 interval containing the static lower-polariton omega=Omega/2 crossing",
+      "scan_max_determinant_imaginary": 0.0,
+      "scan_max_detU_error": 2.4424906541753444e-15,
+      "left": 2.129661460951595,
+      "right": 2.1762339093052105,
+      "width": 0.0465724483536154,
+      "relative_width": 0.021631946133813185,
+      "weak_relative_width_error": 0.0031331380956203395,
+      "midpoint_negative_multiplier_count": 2,
+      "midpoint_multipliers": [
+        [
+          -0.41306526403290067,
+          -0.9107014261817257
+        ],
+        [
+          -0.41306526403290084,
+          0.9107014261817257
+        ],
+        [
+          -1.0134779817553639,
+          7.66494774837302e-17
+        ],
+        [
+          -0.9867012584407431,
+          4.093348523292272e-17
+        ]
+      ],
+      "midpoint_max_growth": 0.003409216456098415,
+      "boundary": [
+        {
+          "k": 2.129661460951595,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -1.000000000034956,
+              -1.0381726647581952e-08
+            ],
+            [
+              -0.9999999999650435,
+              1.0381726767633983e-08
+            ]
+          ],
+          "max_distance_from_minus_one": 1.0381785618738835e-08,
+          "det_U_plus_I_abs": 1.1054190961891388e-16
+        },
+        {
+          "k": 2.1762339093052105,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -1.000000000025916,
+              1.3478516303067067e-08
+            ],
+            [
+              -0.9999999999740847,
+              -1.3478516354618818e-08
+            ]
+          ],
+          "max_distance_from_minus_one": 1.3478541268362187e-08,
+          "det_U_plus_I_abs": 2.463880207367107e-16
+        }
+      ],
+      "status": "resolved_finite_fundamental_gap",
+      "pass": true
+    },
+    {
+      "omega": 1.6,
+      "kind": "strength",
+      "m": 0.1,
+      "static_lower_polariton_crossing": 2.154065922853802,
+      "weak_edges": [
+        2.107130750570548,
+        2.2000000000000006
+      ],
+      "scan_range": [
+        2.0514092009128766,
+        2.255721549657672
+      ],
+      "all_negative_determinant_components": [
+        [
+          2.1024601933384472,
+          2.196539048275594
+        ]
+      ],
+      "selection": "connected det(U+I)<0 interval containing the static lower-polariton omega=Omega/2 crossing",
+      "scan_max_determinant_imaginary": 0.0,
+      "scan_max_detU_error": 3.1086244689504383e-15,
+      "left": 2.1024601933384472,
+      "right": 2.196539048275594,
+      "width": 0.09407885493714696,
+      "relative_width": 0.043767793223348166,
+      "weak_relative_width_error": 0.012857357888789873,
+      "midpoint_negative_multiplier_count": 2,
+      "midpoint_multipliers": [
+        [
+          -0.42420230605275944,
+          0.9055674483656759
+        ],
+        [
+          -0.4242023060527595,
+          -0.9055674483656755
+        ],
+        [
+          -1.0272688010219106,
+          -4.989991719185798e-17
+        ],
+        [
+          -0.9734550479925168,
+          -1.2637370089028227e-17
+        ]
+      ],
+      "midpoint_max_growth": 0.006850953351398823,
+      "boundary": [
+        {
+          "k": 2.1024601933384472,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -0.9999999999977718,
+              2.600254677724298e-07
+            ],
+            [
+              -1.0000000000021614,
+              -2.6002546780685696e-07
+            ]
+          ],
+          "max_distance_from_minus_one": 2.6002546781583985e-07,
+          "det_U_plus_I_abs": 6.144192336428655e-14
+        },
+        {
+          "k": 2.196539048275594,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -0.9999999999974163,
+              -1.553641423069439e-06
+            ],
+            [
+              -1.00000000000017,
+              1.553641423297291e-06
+            ]
+          ],
+          "max_distance_from_minus_one": 1.5536414232973004e-06,
+          "det_U_plus_I_abs": 3.4129145728219144e-12
+        }
+      ],
+      "gamma_0p01_positive_growth_intervals": [
+        {
+          "status": "zero_growth_roots",
+          "left": 2.106954025881804,
+          "right": 2.191332801033731,
+          "width": 0.08437877515192715,
+          "edge_growth_residuals": [
+            1.3829334470937506e-12,
+            -1.7245108840939425e-12
+          ]
+        }
+      ],
+      "status": "resolved_finite_fundamental_gap",
+      "pass": true
+    },
+    {
+      "omega": 1.6,
+      "kind": "resonance",
+      "m": 0.025,
+      "static_lower_polariton_crossing": 2.154065922853802,
+      "weak_edges": [
+        2.1226803367630604,
+        2.1872093846009193
+      ],
+      "scan_range": [
+        2.0839629080603452,
+        2.2259268133036345
+      ],
+      "all_negative_determinant_components": [
+        [
+          2.1227488477927277,
+          2.1872593794465107
+        ]
+      ],
+      "selection": "connected det(U+I)<0 interval containing the static lower-polariton omega=Omega/2 crossing",
+      "scan_max_determinant_imaginary": 0.0,
+      "scan_max_detU_error": 2.3314683517128287e-15,
+      "left": 2.1227488477927277,
+      "right": 2.1872593794465107,
+      "width": 0.06451053165378307,
+      "relative_width": 0.029935224367358144,
+      "weak_relative_width_error": -0.00028702575534723186,
+      "midpoint_negative_multiplier_count": 2,
+      "midpoint_multipliers": [
+        [
+          -0.4068393899293292,
+          -0.913499704872383
+        ],
+        [
+          -0.4068393899293291,
+          0.9134997048723827
+        ],
+        [
+          -0.981607095588996,
+          -2.857018583836518e-17
+        ],
+        [
+          -1.0187375422342153,
+          -2.299703028217779e-17
+        ]
+      ],
+      "midpoint_max_growth": 0.004727323765594481,
+      "boundary": [
+        {
+          "k": 2.1227488477927277,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -0.9999999999558387,
+              2.0959110003104797e-08
+            ],
+            [
+              -1.0000000000441611,
+              -2.0959110236175346e-08
+            ]
+          ],
+          "max_distance_from_minus_one": 2.095915676015139e-08,
+          "det_U_plus_I_abs": 4.415619246735239e-16
+        },
+        {
+          "k": 2.1872593794465107,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -0.9999999999876293,
+              3.669686243148097e-08
+            ],
+            [
+              -1.0000000000123697,
+              -3.669686295778129e-08
+            ]
+          ],
+          "max_distance_from_minus_one": 3.669686504254404e-08,
+          "det_U_plus_I_abs": 1.8290144417499594e-15
+        }
+      ],
+      "status": "resolved_finite_fundamental_gap",
+      "pass": true
+    },
+    {
+      "omega": 1.6,
+      "kind": "resonance",
+      "m": 0.05,
+      "static_lower_polariton_crossing": 2.154065922853802,
+      "weak_edges": [
+        2.0929070070740705,
+        2.222275289581957
+      ],
+      "scan_range": [
+        2.015286037569339,
+        2.2998962590866885
+      ],
+      "all_negative_determinant_components": [
+        [
+          2.0932195801833364,
+          2.2224388956449728
+        ]
+      ],
+      "selection": "connected det(U+I)<0 interval containing the static lower-polariton omega=Omega/2 crossing",
+      "scan_max_determinant_imaginary": 0.0,
+      "scan_max_detU_error": 3.219646771412954e-15,
+      "left": 2.0932195801833364,
+      "right": 2.2224388956449728,
+      "width": 0.12921931546163634,
+      "relative_width": 0.05988393946619473,
+      "weak_relative_width_error": -0.001152823366366077,
+      "midpoint_negative_multiplier_count": 2,
+      "midpoint_multipliers": [
+        [
+          -0.39902080706110943,
+          -0.9169418714031434
+        ],
+        [
+          -0.39902080706110943,
+          0.9169418714031438
+        ],
+        [
+          -0.963560803869501,
+          -3.9621615836953517e-17
+        ],
+        [
+          -1.0378172254248672,
+          2.713693426846008e-17
+        ]
+      ],
+      "midpoint_max_growth": 0.009452450378266043,
+      "boundary": [
+        {
+          "k": 2.0932195801833364,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -0.9999999999287746,
+              -1.8992618588953292e-08
+            ],
+            [
+              -1.000000000071223,
+              1.8992618793730746e-08
+            ]
+          ],
+          "max_distance_from_minus_one": 1.89927523377634e-08,
+          "det_U_plus_I_abs": 3.2178565791594027e-16
+        },
+        {
+          "k": 2.2224388956449728,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -1.0000000000045088,
+              -8.220833329979923e-08
+            ],
+            [
+              -0.9999999999954841,
+              8.220833356229509e-08
+            ]
+          ],
+          "max_distance_from_minus_one": 8.220833368633204e-08,
+          "det_U_plus_I_abs": 1.0639801930639574e-14
+        }
+      ],
+      "status": "resolved_finite_fundamental_gap",
+      "pass": true
+    },
+    {
+      "omega": 1.6,
+      "kind": "resonance",
+      "m": 0.1,
+      "static_lower_polariton_crossing": 2.154065922853802,
+      "weak_edges": [
+        2.037693579013101,
+        2.2989478659427194
+      ],
+      "scan_range": [
+        1.88094100685533,
+        2.4557004381004903
+      ],
+      "all_negative_determinant_components": [
+        [
+          2.0392723532606363,
+          2.299308005915692
+        ]
+      ],
+      "selection": "connected det(U+I)<0 interval containing the static lower-polariton omega=Omega/2 crossing",
+      "scan_max_determinant_imaginary": 0.0,
+      "scan_max_detU_error": 2.7755575615628914e-15,
+      "left": 2.0392723532606363,
+      "right": 2.299308005915692,
+      "width": 0.26003565265505557,
+      "relative_width": 0.11987130864365177,
+      "weak_relative_width_error": -0.00468641227508662,
+      "midpoint_negative_multiplier_count": 2,
+      "midpoint_multipliers": [
+        [
+          -0.36698527257962166,
+          -0.9302267517705882
+        ],
+        [
+          -0.36698527257962177,
+          0.930226751770588
+        ],
+        [
+          -0.9285166800067782,
+          3.274454057432093e-17
+        ],
+        [
+          -1.0769865760437394,
+          1.543650468978105e-17
+        ]
+      ],
+      "midpoint_max_growth": 0.018886454626734207,
+      "boundary": [
+        {
+          "k": 2.0392723532606363,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -0.9999999198105609,
+              -4.232438367877347e-11
+            ],
+            [
+              -1.0000000801894453,
+              4.2324339853509034e-11
+            ]
+          ],
+          "max_distance_from_minus_one": 8.018945647567415e-08,
+          "det_U_plus_I_abs": 4.030462602457386e-15
+        },
+        {
+          "k": 2.299308005915692,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -0.99999999994132,
+              2.1105009605083027e-07
+            ],
+            [
+              -1.0000000000586369,
+              -2.1105009622832946e-07
+            ]
+          ],
+          "max_distance_from_minus_one": 2.1105010437398514e-07,
+          "det_U_plus_I_abs": 9.065525826446928e-14
+        }
+      ],
+      "gamma_0p01_positive_growth_intervals": [
+        {
+          "status": "zero_growth_roots",
+          "left": 2.040620522598559,
+          "right": 2.297219765858666,
+          "width": 0.25659924326010675,
+          "edge_growth_residuals": [
+            -4.788956943590352e-11,
+            3.916238182953791e-12
+          ]
+        }
+      ],
+      "status": "resolved_finite_fundamental_gap",
+      "pass": true
+    },
+    {
+      "omega": 1.8,
+      "kind": "strength",
+      "m": 0.025,
+      "static_lower_polariton_crossing": 3.2252294899987963,
+      "weak_edges": [
+        3.206587586105894,
+        3.243764260692717
+      ],
+      "scan_range": [
+        3.1842815813538,
+        3.2660702654448106
+      ],
+      "all_negative_determinant_components": [
+        [
+          3.206478745607198,
+          3.243661086944572
+        ]
+      ],
+      "selection": "connected det(U+I)<0 interval containing the static lower-polariton omega=Omega/2 crossing",
+      "scan_max_determinant_imaginary": 0.0,
+      "scan_max_detU_error": 4.218847493575595e-15,
+      "left": 3.206478745607198,
+      "right": 3.243661086944572,
+      "width": 0.03718234133737397,
+      "relative_width": 0.01152915822064096,
+      "weak_relative_width_error": 0.0001524043496779356,
+      "midpoint_negative_multiplier_count": 2,
+      "midpoint_multipliers": [
+        [
+          0.9983293598801497,
+          -0.057779660792448895
+        ],
+        [
+          0.9983293598801498,
+          0.05777966079244892
+        ],
+        [
+          -1.0036788565308028,
+          -3.620576990542649e-17
+        ],
+        [
+          -0.9963346278474784,
+          5.2373471947248804e-17
+        ]
+      ],
+      "midpoint_max_growth": 0.0010519809041165211,
+      "boundary": [
+        {
+          "k": 3.206478745607198,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -1.000000000142976,
+              -2.825084466105905e-09
+            ],
+            [
+              -0.9999999998570221,
+              2.8250848064842153e-09
+            ]
+          ],
+          "max_distance_from_minus_one": 2.8287005550124367e-09,
+          "det_U_plus_I_abs": 1.9555073292867715e-17
+        },
+        {
+          "k": 3.243661086944572,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -1.0000000001002018,
+              -9.9858248336543e-09
+            ],
+            [
+              -0.9999999998997986,
+              9.98582490878886e-09
+            ]
+          ],
+          "max_distance_from_minus_one": 9.986327624812698e-09,
+          "det_U_plus_I_abs": 3.879064610521708e-16
+        }
+      ],
+      "status": "resolved_finite_fundamental_gap",
+      "pass": true
+    },
+    {
+      "omega": 1.8,
+      "kind": "strength",
+      "m": 0.05,
+      "static_lower_polariton_crossing": 3.2252294899987963,
+      "weak_edges": [
+        3.187836669526679,
+        3.262193724280771
+      ],
+      "scan_range": [
+        3.1432224366742236,
+        3.306807957133226
+      ],
+      "all_negative_determinant_components": [
+        [
+          3.1873889945472356,
+          3.261791494362562
+        ]
+      ],
+      "selection": "connected det(U+I)<0 interval containing the static lower-polariton omega=Omega/2 crossing",
+      "scan_max_determinant_imaginary": 0.0,
+      "scan_max_detU_error": 4.218847493575595e-15,
+      "left": 3.1873889945472356,
+      "right": 3.261791494362562,
+      "width": 0.07440249981532654,
+      "relative_width": 0.023073474201341173,
+      "weak_relative_width_error": 0.0006108001928349769,
+      "midpoint_negative_multiplier_count": 2,
+      "midpoint_multipliers": [
+        [
+          0.9982370675134049,
+          0.05935281831753658
+        ],
+        [
+          0.9982370675134051,
+          -0.05935281831753669
+        ],
+        [
+          -1.0073735220116176,
+          -1.1905012878670877e-18
+        ],
+        [
+          -0.9926804488598292,
+          4.4239751382254805e-17
+        ]
+      ],
+      "midpoint_max_growth": 0.002104608767958589,
+      "boundary": [
+        {
+          "k": 3.1873889945472356,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -0.9999999998692362,
+              -9.519284844045663e-09
+            ],
+            [
+              -1.0000000001307634,
+              9.519284861374759e-09
+            ]
+          ],
+          "max_distance_from_minus_one": 9.520182946708875e-09,
+          "det_U_plus_I_abs": 3.5932411537766365e-16
+        },
+        {
+          "k": 3.261791494362562,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -1.0000000234962918,
+              7.793904814021828e-12
+            ],
+            [
+              -0.9999999765037073,
+              -7.793893028833133e-12
+            ]
+          ],
+          "max_distance_from_minus_one": 2.349629398191922e-08,
+          "det_U_plus_I_abs": 2.1849654828226296e-15
+        }
+      ],
+      "status": "resolved_finite_fundamental_gap",
+      "pass": true
+    },
+    {
+      "omega": 1.8,
+      "kind": "strength",
+      "m": 0.1,
+      "static_lower_polariton_crossing": 3.2252294899987963,
+      "weak_edges": [
+        3.1500000000000004,
+        3.2987437800344233
+      ],
+      "scan_range": [
+        3.0607537319793465,
+        3.387990048055077
+      ],
+      "all_negative_determinant_components": [
+        [
+          3.1481016065677263,
+          3.297212558105873
+        ]
+      ],
+      "selection": "connected det(U+I)<0 interval containing the static lower-polariton omega=Omega/2 crossing",
+      "scan_max_determinant_imaginary": 0.0,
+      "scan_max_detU_error": 4.107825191113079e-15,
+      "left": 3.1481016065677263,
+      "right": 3.297212558105873,
+      "width": 0.1491109515381468,
+      "relative_width": 0.04626956816330706,
+      "weak_relative_width_error": 0.002462404672067045,
+      "midpoint_negative_multiplier_count": 2,
+      "midpoint_multipliers": [
+        [
+          0.9978401371198788,
+          0.06568912202626176
+        ],
+        [
+          0.9978401371198787,
+          -0.06568912202626181
+        ],
+        [
+          -1.0148198761862468,
+          -4.661585041219232e-17
+        ],
+        [
+          -0.9853965452056964,
+          4.050830131436055e-17
+        ]
+      ],
+      "midpoint_max_growth": 0.004214429696644928,
+      "boundary": [
+        {
+          "k": 3.1481016065677263,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -0.9999999500979289,
+              -3.802710035325097e-11
+            ],
+            [
+              -1.0000000499020731,
+              3.802719196390608e-11
+            ]
+          ],
+          "max_distance_from_minus_one": 4.9902087629421736e-08,
+          "det_U_plus_I_abs": 9.72881325056543e-15
+        },
+        {
+          "k": 3.297212558105873,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -0.9999999754971245,
+              -7.880540969038163e-11
+            ],
+            [
+              -1.0000000245028762,
+              7.880540909922503e-11
+            ]
+          ],
+          "max_distance_from_minus_one": 2.4503002897963922e-08,
+          "det_U_plus_I_abs": 2.3837938058918e-15
+        }
+      ],
+      "gamma_0p01_positive_growth_intervals": [
+        {
+          "status": "zero_growth_roots",
+          "left": 3.195779118974303,
+          "right": 3.2444141525691834,
+          "width": 0.04863503359488064,
+          "edge_growth_residuals": [
+            1.6831495374299987e-13,
+            -3.908901703518929e-14
+          ]
+        }
+      ],
+      "status": "resolved_finite_fundamental_gap",
+      "pass": true
+    },
+    {
+      "omega": 1.8,
+      "kind": "resonance",
+      "m": 0.025,
+      "static_lower_polariton_crossing": 3.2252294899987963,
+      "weak_edges": [
+        3.1320919526731656,
+        3.328303717181294
+      ],
+      "scan_range": [
+        3.0143648939682888,
+        3.446030775886171
+      ],
+      "all_negative_determinant_components": [
+        [
+          3.132005349855456,
+          3.328175890065568
+        ]
+      ],
+      "selection": "connected det(U+I)<0 interval containing the static lower-polariton omega=Omega/2 crossing",
+      "scan_max_determinant_imaginary": 0.0,
+      "scan_max_detU_error": 4.3298697960381105e-15,
+      "left": 3.132005349855456,
+      "right": 3.328175890065568,
+      "width": 0.1961705402101117,
+      "relative_width": 0.060732209492162764,
+      "weak_relative_width_error": -0.00021014520310954068,
+      "midpoint_negative_multiplier_count": 2,
+      "midpoint_multipliers": [
+        [
+          0.9991076575732591,
+          0.04223610515275278
+        ],
+        [
+          0.9991076575732589,
+          -0.042236105152752806
+        ],
+        [
+          -0.9808748699758084,
+          -7.818830555857693e-17
+        ],
+        [
+          -1.0194980324296248,
+          1.1059388251007257e-16
+        ]
+      ],
+      "midpoint_max_growth": 0.005532016687348204,
+      "boundary": [
+        {
+          "k": 3.132005349855456,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -0.9999999999410445,
+              3.349474503355013e-08
+            ],
+            [
+              -1.000000000058954,
+              -3.349474519960377e-08
+            ]
+          ],
+          "max_distance_from_minus_one": 3.3494797081859356e-08,
+          "det_U_plus_I_abs": 4.348871715872805e-15
+        },
+        {
+          "k": 3.328175890065568,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -1.0000000000199065,
+              2.0304189974792325e-08
+            ],
+            [
+              -0.9999999999800938,
+              -2.0304190058909185e-08
+            ]
+          ],
+          "max_distance_from_minus_one": 2.0304199816900437e-08,
+          "det_U_plus_I_abs": 1.5917267686722405e-15
+        }
+      ],
+      "status": "resolved_finite_fundamental_gap",
+      "pass": true
+    },
+    {
+      "omega": 1.8,
+      "kind": "resonance",
+      "m": 0.05,
+      "static_lower_polariton_crossing": 3.2252294899987963,
+      "weak_edges": [
+        3.0474159850677616,
+        3.4431750675001336
+      ],
+      "scan_range": [
+        2.8099605356083384,
+        3.680630516959557
+      ],
+      "all_negative_determinant_components": [
+        [
+          3.047137419581497,
+          3.442560681847676
+        ]
+      ],
+      "selection": "connected det(U+I)<0 interval containing the static lower-polariton omega=Omega/2 crossing",
+      "scan_max_determinant_imaginary": 0.0,
+      "scan_max_detU_error": 5.329070518200751e-15,
+      "left": 3.047137419581497,
+      "right": 3.442560681847676,
+      "width": 0.3954232622661791,
+      "relative_width": 0.12186183581609081,
+      "weak_relative_width_error": -0.0008492676031964901,
+      "midpoint_negative_multiplier_count": 2,
+      "midpoint_multipliers": [
+        [
+          -1.0392845340703265,
+          -1.1968999061176891e-17
+        ],
+        [
+          -0.9622004053919002,
+          -1.109794214195609e-16
+        ],
+        [
+          0.9999940687410496,
+          -0.0034441955108729305
+        ],
+        [
+          0.9999940687410502,
+          0.003444195510872648
+        ]
+      ],
+      "midpoint_max_growth": 0.011038756256200167,
+      "boundary": [
+        {
+          "k": 3.047137419581497,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -1.0000000001175178,
+              -5.5980331138612977e-08
+            ],
+            [
+              -0.9999999998824786,
+              5.598033125958716e-08
+            ]
+          ],
+          "max_distance_from_minus_one": 5.5980454617850966e-08,
+          "det_U_plus_I_abs": 1.1498001849203965e-14
+        },
+        {
+          "k": 3.442560681847676,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -0.9999999999701196,
+              8.695559206923143e-09
+            ],
+            [
+              -1.000000000029879,
+              -8.69555933415748e-09
+            ]
+          ],
+          "max_distance_from_minus_one": 8.695610667905244e-09,
+          "det_U_plus_I_abs": 2.9124170048526933e-16
+        }
+      ],
+      "status": "resolved_finite_fundamental_gap",
+      "pass": true
+    },
+    {
+      "omega": 1.8,
+      "kind": "resonance",
+      "m": 0.1,
+      "static_lower_polariton_crossing": 3.2252294899987963,
+      "weak_edges": [
+        2.8989222135131536,
+        3.718582679309034
+      ],
+      "scan_range": [
+        2.4071259340356255,
+        4.2103789587865625
+      ],
+      "all_negative_determinant_components": [
+        [
+          2.898274844953749,
+          3.715039810142783
+        ]
+      ],
+      "selection": "connected det(U+I)<0 interval containing the static lower-polariton omega=Omega/2 crossing",
+      "scan_max_determinant_imaginary": 0.0,
+      "scan_max_detU_error": 1.0325074129013956e-14,
+      "left": 2.898274844953749,
+      "right": 3.715039810142783,
+      "width": 0.8167649651890341,
+      "relative_width": 0.24700623145447842,
+      "weak_relative_width_error": -0.0035450842411882213,
+      "midpoint_negative_multiplier_count": 2,
+      "midpoint_multipliers": [
+        [
+          0.9809777234449384,
+          -0.1941203392351863
+        ],
+        [
+          0.9809777234449386,
+          0.1941203392351865
+        ],
+        [
+          -1.0793117778337618,
+          -1.0632105571041267e-16
+        ],
+        [
+          -0.9265163417442325,
+          -8.042078461863574e-18
+        ]
+      ],
+      "midpoint_max_growth": 0.021865099429503616,
+      "boundary": [
+        {
+          "k": 2.898274844953749,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -1.0000000000272509,
+              2.4218688680389657e-08
+            ],
+            [
+              -0.9999999999727471,
+              -2.421868894320056e-08
+            ]
+          ],
+          "max_distance_from_minus_one": 2.4218704276782532e-08,
+          "det_U_plus_I_abs": 1.875351141638179e-15
+        },
+        {
+          "k": 3.715039810142783,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -1.0000000000002487,
+              -1.4815519780281027e-06
+            ],
+            [
+              -0.9999999999975581,
+              1.4815519784004041e-06
+            ]
+          ],
+          "max_distance_from_minus_one": 1.4815519784024165e-06,
+          "det_U_plus_I_abs": 4.774434611056732e-12
+        }
+      ],
+      "gamma_0p01_positive_growth_intervals": [
+        {
+          "status": "zero_growth_roots",
+          "left": 2.902729619927606,
+          "right": 3.704915640922527,
+          "width": 0.8021860209949208,
+          "edge_growth_residuals": [
+            9.250446095152896e-11,
+            1.7486689638681078e-13
+          ]
+        }
+      ],
+      "status": "resolved_finite_fundamental_gap",
+      "pass": true
+    },
+    {
+      "omega": 1.9,
+      "kind": "strength",
+      "m": 0.025,
+      "static_lower_polariton_crossing": 4.6614829268080635,
+      "weak_edges": [
+        4.633474564348178,
+        4.689324004095324
+      ],
+      "scan_range": [
+        4.59996490049989,
+        4.722833667943612
+      ],
+      "all_negative_determinant_components": [
+        [
+          4.633417934225934,
+          4.689269822281223
+        ]
+      ],
+      "selection": "connected det(U+I)<0 interval containing the static lower-polariton omega=Omega/2 crossing",
+      "scan_max_determinant_imaginary": 0.0,
+      "scan_max_detU_error": 1.554312234475219e-14,
+      "left": 4.633417934225934,
+      "right": 4.689269822281223,
+      "width": 0.0558518880552894,
+      "relative_width": 0.011981928283783881,
+      "weak_relative_width_error": 4.383572745946693e-05,
+      "midpoint_negative_multiplier_count": 2,
+      "midpoint_multipliers": [
+        [
+          -0.8687294057993535,
+          -0.49528700719833896
+        ],
+        [
+          -0.8687294057993538,
+          0.49528700719833885
+        ],
+        [
+          -1.001908277439752,
+          1.539279393029829e-17
+        ],
+        [
+          -0.9980953571472333,
+          9.305683495855494e-18
+        ]
+      ],
+      "midpoint_max_growth": 0.0005765025073363603,
+      "boundary": [
+        {
+          "k": 4.633417934225934,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -1.000000000878699,
+              -7.711715712982606e-10
+            ],
+            [
+              -0.999999999121301,
+              7.711714471138397e-10
+            ]
+          ],
+          "max_distance_from_minus_one": 1.169109634614507e-09,
+          "det_U_plus_I_abs": 3.688570070675333e-20
+        },
+        {
+          "k": 4.689269822281223,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -1.000000000000325,
+              -1.0471232769759808e-08
+            ],
+            [
+              -0.9999999999996748,
+              1.0471232966326855e-08
+            ]
+          ],
+          "max_distance_from_minus_one": 1.0471232971376156e-08,
+          "det_U_plus_I_abs": 3.898044386107811e-17
+        }
+      ],
+      "status": "resolved_finite_fundamental_gap",
+      "pass": true
+    },
+    {
+      "omega": 1.9,
+      "kind": "strength",
+      "m": 0.05,
+      "static_lower_polariton_crossing": 4.6614829268080635,
+      "weak_edges": [
+        4.6052958645455115,
+        4.717000758304597
+      ],
+      "scan_range": [
+        4.53827292829006,
+        4.784023694560049
+      ],
+      "all_negative_determinant_components": [
+        [
+          4.605064093882054,
+          4.716788623640802
+        ]
+      ],
+      "selection": "connected det(U+I)<0 interval containing the static lower-polariton omega=Omega/2 crossing",
+      "scan_max_determinant_imaginary": 0.0,
+      "scan_max_detU_error": 1.63202784619898e-14,
+      "left": 4.605064093882054,
+      "right": 4.716788623640802,
+      "width": 0.11172452975874858,
+      "relative_width": 0.023970455904915377,
+      "weak_relative_width_error": 0.00017575370158285405,
+      "midpoint_negative_multiplier_count": 2,
+      "midpoint_multipliers": [
+        [
+          -0.8693871076263799,
+          0.49413161919980897
+        ],
+        [
+          -0.8693871076263799,
+          -0.4941316191998087
+        ],
+        [
+          -1.0038208313079708,
+          -2.622319485896518e-16
+        ],
+        [
+          -0.9961937118768586,
+          -7.865777419738037e-17
+        ]
+      ],
+      "midpoint_max_growth": 0.001153196275873536,
+      "boundary": [
+        {
+          "k": 4.605064093882054,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -0.9999999999803331,
+              6.831693610760484e-09
+            ],
+            [
+              -1.0000000000196665,
+              -6.831693749227113e-09
+            ]
+          ],
+          "max_distance_from_minus_one": 6.831722056266898e-09,
+          "det_U_plus_I_abs": 5.371802226602387e-18
+        },
+        {
+          "k": 4.716788623640802,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -1.0000000000003197,
+              4.2939806710329265e-08
+            ],
+            [
+              -0.999999999999677,
+              -4.293980691867217e-08
+            ]
+          ],
+          "max_distance_from_minus_one": 4.293980691988673e-08,
+          "det_U_plus_I_abs": 8.475737946808575e-16
+        }
+      ],
+      "status": "resolved_finite_fundamental_gap",
+      "pass": true
+    },
+    {
+      "omega": 1.9,
+      "kind": "strength",
+      "m": 0.1,
+      "static_lower_polariton_crossing": 4.6614829268080635,
+      "weak_edges": [
+        4.548414770343279,
+        4.771872717368856
+      ],
+      "scan_range": [
+        4.414340002127933,
+        4.9059474855842025
+      ],
+      "all_negative_determinant_components": [
+        [
+          4.5474414524673055,
+          4.771058796492154
+        ]
+      ],
+      "selection": "connected det(U+I)<0 interval containing the static lower-polariton omega=Omega/2 crossing",
+      "scan_max_determinant_imaginary": 0.0,
+      "scan_max_detU_error": 1.9872992140790302e-14,
+      "left": 4.5474414524673055,
+      "right": 4.771058796492154,
+      "width": 0.22361734402484856,
+      "relative_width": 0.04799427763063451,
+      "weak_relative_width_error": 0.0007128114322562874,
+      "midpoint_negative_multiplier_count": 2,
+      "midpoint_multipliers": [
+        [
+          -0.8720119812850067,
+          0.4894845293728748
+        ],
+        [
+          -0.8720119812850063,
+          -0.4894845293728746
+        ],
+        [
+          -1.007661379946642,
+          -3.001031445898009e-17
+        ],
+        [
+          -0.9923968705171096,
+          -3.0347990402043645e-17
+        ]
+      ],
+      "midpoint_max_growth": 0.002307928616828551,
+      "boundary": [
+        {
+          "k": 4.5474414524673055,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -1.0000000000047782,
+              5.159109779636347e-07
+            ],
+            [
+              -0.9999999999949569,
+              -5.159109784257195e-07
+            ]
+          ],
+          "max_distance_from_minus_one": 5.159109784503678e-07,
+          "det_U_plus_I_abs": 6.989942708853736e-15
+        },
+        {
+          "k": 4.771058796492154,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -1.0000000000000455,
+              -1.9304937004528113e-07
+            ],
+            [
+              -0.9999999999999174,
+              1.9304937009082048e-07
+            ]
+          ],
+          "max_distance_from_minus_one": 1.9304937009083813e-07,
+          "det_U_plus_I_abs": 2.600425062629625e-14
+        }
+      ],
+      "gamma_0p01_positive_growth_intervals": [],
+      "status": "resolved_finite_fundamental_gap",
+      "pass": true
+    },
+    {
+      "omega": 1.9,
+      "kind": "resonance",
+      "m": 0.025,
+      "static_lower_polariton_crossing": 4.6614829268080635,
+      "weak_edges": [
+        4.4003099064415085,
+        4.979177229457988
+      ],
+      "scan_range": [
+        4.052989512631621,
+        5.326497623267875
+      ],
+      "all_negative_determinant_components": [
+        [
+          4.399969382362307,
+          4.978640788705439
+        ]
+      ],
+      "selection": "connected det(U+I)<0 interval containing the static lower-polariton omega=Omega/2 crossing",
+      "scan_max_determinant_imaginary": 0.0,
+      "scan_max_detU_error": 4.0190073491430667e-14,
+      "left": 4.399969382362307,
+      "right": 4.978640788705439,
+      "width": 0.5786714063431324,
+      "relative_width": 0.12340237962513613,
+      "weak_relative_width_error": -0.00033856290668448545,
+      "midpoint_negative_multiplier_count": 2,
+      "midpoint_multipliers": [
+        [
+          -0.8221168665369307,
+          0.569318766382671
+        ],
+        [
+          -0.8221168665369306,
+          -0.5693187663826711
+        ],
+        [
+          -1.0196687958130624,
+          -7.904353027158682e-18
+        ],
+        [
+          -0.980710603390214,
+          -8.427654997545033e-18
+        ]
+      ],
+      "midpoint_max_growth": 0.005889997014468167,
+      "boundary": [
+        {
+          "k": 4.399969382362307,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -0.9999993312065096,
+              2.654363785046032e-14
+            ],
+            [
+              -1.0000006687939376,
+              -2.654664289744261e-14
+            ]
+          ],
+          "max_distance_from_minus_one": 6.687939375638057e-07,
+          "det_U_plus_I_abs": 3.907516663067851e-14
+        },
+        {
+          "k": 4.978640788705439,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -1.0000000000053881,
+              -3.8210442665690754e-07
+            ],
+            [
+              -0.9999999999944663,
+              3.8210442667640846e-07
+            ]
+          ],
+          "max_distance_from_minus_one": 3.821044267164782e-07,
+          "det_U_plus_I_abs": 2.7555852993297195e-13
+        }
+      ],
+      "status": "resolved_finite_fundamental_gap",
+      "pass": true
+    },
+    {
+      "omega": 1.9,
+      "kind": "resonance",
+      "m": 0.05,
+      "static_lower_polariton_crossing": 4.6614829268080635,
+      "weak_edges": [
+        4.180793060203399,
+        5.376906237759327
+      ],
+      "scan_range": [
+        3.4631251536698424,
+        6.094574144292883
+      ],
+      "all_negative_determinant_components": [
+        [
+          4.1796793049269105,
+          5.374102928196461
+        ]
+      ],
+      "selection": "connected det(U+I)<0 interval containing the static lower-polariton omega=Omega/2 crossing",
+      "scan_max_determinant_imaginary": 0.0,
+      "scan_max_detU_error": 1.3322676295501878e-13,
+      "left": 4.1796793049269105,
+      "right": 5.374102928196461,
+      "width": 1.1944236232695502,
+      "relative_width": 0.25004204494601784,
+      "weak_relative_width_error": -0.0014145352230665205,
+      "midpoint_negative_multiplier_count": 2,
+      "midpoint_multipliers": [
+        [
+          -0.6370271421698579,
+          -0.7708413715797098
+        ],
+        [
+          -0.6370271421698579,
+          0.7708413715797097
+        ],
+        [
+          -1.0392418857005528,
+          5.7227455055558955e-18
+        ],
+        [
+          -0.9622398921362757,
+          3.407941667765919e-18
+        ]
+      ],
+      "midpoint_max_growth": 0.011639611097498363,
+      "boundary": [
+        {
+          "k": 4.1796793049269105,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -0.9999997820992136,
+              -9.708396778583165e-13
+            ],
+            [
+              -1.0000002179008356,
+              9.708158710647716e-13
+            ]
+          ],
+          "max_distance_from_minus_one": 2.1790083559952484e-07,
+          "det_U_plus_I_abs": 4.1951915739026343e-14
+        },
+        {
+          "k": 5.374102928196461,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -1.0000000000076064,
+              -1.7276364841654594e-07
+            ],
+            [
+              -0.9999999999923631,
+              1.727636484776109e-07
+            ]
+          ],
+          "max_distance_from_minus_one": 1.727636486464025e-07,
+          "det_U_plus_I_abs": 1.1524344378161824e-13
+        }
+      ],
+      "status": "resolved_finite_fundamental_gap",
+      "pass": true
+    },
+    {
+      "omega": 1.9,
+      "kind": "resonance",
+      "m": 0.1,
+      "static_lower_polariton_crossing": 4.6614829268080635,
+      "weak_edges": [
+        3.8300716902614713,
+        6.607003859541782
+      ],
+      "scan_range": [
+        2.1639123886932845,
+        8.273163161109968
+      ],
+      "all_negative_determinant_components": [
+        [
+          3.827006190555867,
+          6.584834980288548
+        ]
+      ],
+      "selection": "connected det(U+I)<0 interval containing the static lower-polariton omega=Omega/2 crossing",
+      "scan_max_determinant_imaginary": 0.0,
+      "scan_max_detU_error": 2.4216184613123914e-12,
+      "left": 3.827006190555867,
+      "right": 6.584834980288548,
+      "width": 2.757828789732681,
+      "relative_width": 0.5297485323643325,
+      "weak_relative_width_error": -0.006926963565958637,
+      "midpoint_negative_multiplier_count": 2,
+      "midpoint_multipliers": [
+        [
+          0.6142471970476887,
+          -0.7891136679332241
+        ],
+        [
+          0.6142471970476885,
+          0.789113667933224
+        ],
+        [
+          -1.0753513027103658,
+          -8.042637644652521e-18
+        ],
+        [
+          -0.9299286637581172,
+          -2.9249573738990114e-18
+        ]
+      ],
+      "midpoint_max_growth": 0.021968166771644114,
+      "boundary": [
+        {
+          "k": 3.827006190555867,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -0.9999996068091945,
+              1.6195787767520309e-12
+            ],
+            [
+              -1.000000393190958,
+              -1.61963619995479e-12
+            ]
+          ],
+          "max_distance_from_minus_one": 3.931909580179356e-07,
+          "det_U_plus_I_abs": 4.5394311485642654e-13
+        },
+        {
+          "k": 6.584834980288548,
+          "two_nearest_minus_one_multipliers": [
+            [
+              -0.9999999897599341,
+              -2.6791839843152808e-11
+            ],
+            [
+              -1.000000010240068,
+              2.6791989891998075e-11
+            ]
+          ],
+          "max_distance_from_minus_one": 1.0240102953791359e-08,
+          "det_U_plus_I_abs": 8.217419187255696e-18
+        }
+      ],
+      "gamma_0p01_positive_growth_intervals": [
+        {
+          "status": "zero_growth_roots",
+          "left": 3.8381178199005688,
+          "right": 6.524328422519527,
+          "width": 2.686210602618958,
+          "edge_growth_residuals": [
+            2.1636550164098695e-11,
+            5.5327515658875847e-14
+          ]
+        }
+      ],
+      "status": "resolved_finite_fundamental_gap",
+      "pass": true
+    }
+  ]
+}

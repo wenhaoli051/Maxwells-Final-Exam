@@ -1,0 +1,191 @@
+{
+  "schema": "new03-measurement-inputs-v4",
+  "scope": "Finite passive optical access region plus a separately declared driven elastic cross-section; conditional two-mode travelling-wave resonator circuit. Not a full-ring time-dependent Maxwell solve.",
+  "optical": {
+    "calibration_wavelength_um": 1.556,
+    "calibration_frequency_um_inv": 0.6426735218508998,
+    "cell_size_x_um": 43.0,
+    "cell_size_z_um": 3.4,
+    "xy_center_um": [
+      0,
+      0
+    ],
+    "z_center_um": 0.0,
+    "cell_y_size_bounds_um": [
+      8.2,
+      16.0
+    ],
+    "boundary": {
+      "type": "PML",
+      "thickness_um": 0.66,
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    "resolution_per_um": 16,
+    "epsilon_averaging": true,
+    "source": {
+      "kind": "finite Ey current sheet",
+      "polarization_global": "y",
+      "spatial_envelope_local_coordinates": "exp(-0.5*((dy/0.29)^2+(dz/0.22)^2))",
+      "sheet_size_yz_um": [
+        2.4,
+        1.55
+      ],
+      "temporal": "Meep GaussianSource",
+      "center_frequency_um_inv": 0.6426735218508998,
+      "fwidth_um_inv": 0.13,
+      "cutoff": 5.0,
+      "amplitude": 1.0,
+      "integrated": false,
+      "location": "Declared by the design inside its uniform incident bus lead. No old source coordinate is used."
+    },
+    "observations": {
+      "components": [
+        "Ex",
+        "Ey",
+        "Ez",
+        "Hx",
+        "Hy",
+        "Hz"
+      ],
+      "phasors": "Cumulative Fourier phasors under a declared consistent sign convention",
+      "first_window": "Run until 145 Meep time units after the Gaussian source ends",
+      "second_window": "Continue for another 65 Meep time units without resetting DFT accumulators",
+      "planes": "Bus incident/transmitted cuts and four distinct full cross-section cuts in the declared uniform resonator output lead; positions and apertures are explicit design inputs. Optional other-lead cuts may be supplied.",
+      "quadrature": "Save actual sample coordinates and area weights; complete rectangular apertures, no clipping to selected bright pixels.",
+      "power_reference": "For passive access measurements use one measured incident forward bus-mode power at the calibration frequency. For the conditional device spectra, carrier transmittance is the same-frequency input/output power ratio. Shifted channels and the conserved-action balance use one consistent photon-flux-normalized amplitude convention; report conversion to optical power and distinguish it from photon flux. The fixed source amplitude is not accepted input power. Keep the same normalization across directions and controls.",
+      "aperture_size_yz_um": [
+        2.4,
+        2.0
+      ],
+      "aperture_center": "All three coordinates are the submitted cut center. Only full aperture size is standardized; no old fixed y or z center is applied."
+    },
+    "uniform_lead_cross_sections": "Each lead explicitly declares its uniform reference continuation in transverse coordinates relative to reference_center_yz_um. This is the field basis for that physical lead, not a hidden author cross-section. Its material geometry must agree with the submitted finite region within the declared lead/aperture."
+  },
+  "elastic": {
+    "longitudinal_dependence": "exp(+i q x-i Omega t); q is signed in the declared global x direction",
+    "domain_y_bounds_um": [
+      -3.4,
+      3.4
+    ],
+    "domain_bottom_z_um": -2.0,
+    "cross_section": "Explicit submitted material polygons, physically consistent with the selected uniform driven resonator lead.",
+    "outer_bottom_and_vertical_sides": "zero displacement",
+    "unforced_exposed_surfaces": "zero traction",
+    "material_interfaces": "displacement and traction continuity",
+    "drive": "Uniform surface traction on the explicit exposed slab boundary segment; global +z (crystal +X); real peak amplitude in GPa.",
+    "frequency_bounds_GHz": [
+      2.5,
+      3.7
+    ],
+    "signed_q_bounds_rad_per_um": [
+      -0.85,
+      0.85
+    ],
+    "minimum_abs_q_rad_per_um": 0.12,
+    "traction_bounds_GPa": [
+      0.00015,
+      0.06
+    ],
+    "active_length_bounds_um": [
+      25,
+      200
+    ],
+    "prescribed_cases": [
+      {
+        "id": "nominal",
+        "q_factor": 1,
+        "mesh_maxh_um": 0.09,
+        "LN_maxh_factor": 0.74
+      },
+      {
+        "id": "q_reversed",
+        "q_factor": -1,
+        "mesh_maxh_um": 0.09,
+        "LN_maxh_factor": 0.74
+      },
+      {
+        "id": "refined",
+        "q_factor": 1,
+        "mesh_maxh_um": 0.065,
+        "LN_maxh_factor": 0.74
+      }
+    ],
+    "finite_element_degree": 2,
+    "complex_displacement_order": [
+      "crystal X",
+      "crystal Y",
+      "crystal Z"
+    ],
+    "required_fields": [
+      "complex displacement",
+      "engineering strain",
+      "signed normal interface displacement",
+      "applied traction",
+      "input mechanical work",
+      "distributed loss",
+      "linear residual"
+    ],
+    "coordinate_origin": "Local y=0 at the declared reference resonator lead center, local z=0 at the film/substrate interface. The x orientation and crystal axes stay those of the global device. No reflection/rotation of a tensor is silently inferred."
+  },
+  "conditional_circuit": {
+    "mode_labels": [
+      "A",
+      "B"
+    ],
+    "roles": "The submitted operating point chooses carrier and auxiliary; no transverse parity is assigned to either role.",
+    "auxiliary_sidebands": [
+      "lower",
+      "upper"
+    ],
+    "direction": "The design declares which physical input direction is protected for its nominal signed acoustic wavevector. Reversing the acoustic drive must exchange the protected direction.",
+    "internal_linewidth_GHz_by_role": {
+      "carrier": 0.39,
+      "auxiliary": 0.1
+    },
+    "closed_path": "The declared common path length acts on the measured uniform-lead propagation dispersion. Additional bend or coupler round-trip phase is not supplied or measured; this is a conditional propagation-phase model, not verified complete ring CAD.",
+    "length_bounds_um": [
+      120,
+      600
+    ],
+    "integer_order_bounds": [
+      20,
+      1000
+    ],
+    "phase_stresses_carrier_auxiliary_rad": [
+      [
+        0,
+        0
+      ],
+      [
+        0.01,
+        -0.01
+      ],
+      [
+        -0.01,
+        0.01
+      ],
+      [
+        0.05,
+        0.05
+      ],
+      [
+        -0.05,
+        -0.05
+      ]
+    ],
+    "layout_adjustment_bound_um": 0.35,
+    "carrier_adjustment_bound_GHz": 250,
+    "frequency_interval_um": [
+      1.552,
+      1.56
+    ],
+    "control_requirement": "At every chosen operating point, hold the physical design and absolute laser frequency fixed for opposite optical input, acoustic reversal, and no-drive comparisons.",
+    "absolute_frequency_grid": "Use one absolute optical frequency grid and label carrier, lower-frequency Stokes and higher-frequency anti-Stokes independently of which auxiliary resonance is chosen.",
+    "linewidth_convention": "All internal/external optical linewidths expressed in GHz are intensity/power Lorentzian full width at half maximum in cyclic frequency, kappa/(2*pi). They are not amplitude half widths. State any conversion used in an angular-frequency amplitude equation.",
+    "finite_active_section": "Signed longitudinal mismatch must be retained over the actual finite active length. No new exact phase-matching or zero-mismatch tolerance is imposed; mismatch affects the physically calculated coupling and output."
+  }
+}

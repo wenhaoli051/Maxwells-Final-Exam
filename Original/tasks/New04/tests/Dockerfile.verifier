@@ -1,0 +1,4 @@
+FROM optics-new04-agent:review-camera56-r3
+USER root
+COPY tests/ /tests/
+RUN chmod 0755 /tests/test.sh
