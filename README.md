@@ -1,12 +1,20 @@
-# Maxwell's Final Exam
+![Maxwell's Final Exam — A benchmark for autonomous research in optics and photonics](docs/images/banner.png)
 
-**A benchmark for AI agents doing computational optics and photonics research**
+<p align="center">
+  <a href="https://github.com/wenhaoli051/Maxwells-Final-Exam/releases/tag/v5.1"><strong>Download v5.1</strong></a> &nbsp;·&nbsp;
+  <a href="Optics40/CATALOG.md">Task catalogue</a> &nbsp;·&nbsp;
+  <a href="#historical-results">Results</a> &nbsp;·&nbsp;
+  <a href="#run-an-evaluation">Run an evaluation</a> &nbsp;·&nbsp;
+  <a href="Optics40/PROTOCOL.md">Protocol</a>
+</p>
 
-[Download v5.1](https://github.com/wenhaoli051/Maxwells-Final-Exam/releases/tag/v5.1) · [Browse 40 tasks](Optics40/CATALOG.md) · [Inspect the results](#historical-results) · [Run an evaluation](#run-an-evaluation)
+Can an agent design a lens that stays sharp when its elements shift? Can it distinguish a planet's signal from changes in a star's spectrum? In **Maxwell's Final Exam**, agents submit optical designs, numerical predictions or executable programs. An independent verifier checks each submission against the task's physical and numerical criteria.
 
-Can an agent design a lens that stays sharp when the glass elements shift? Can it tell an orbiting planet from a change in a star's spectrum? In **Maxwell's Final Exam**, agents answer questions like these by submitting optical designs, numerical predictions or executable programs. An independent verifier tests each submission against the task's physical and numerical criteria.
+![Optical domains (O1–O8), scientific objectives (A–E) and physical levels (L1–L4). The task catalogue lists these codes for each problem.](docs/images/atlas.png)
 
-The 40 tasks span eight areas of optics. The distribution uses the name `Optics40` for the dataset and its directories. The examples below show three ways an agent can demonstrate a solution.
+## Task examples
+
+The [task catalogue](Optics40/CATALOG.md) uses the codes above. For example, the wide-field triplet combines imaging (**O4**), optical design (**C**) and a system of coupled elements (**L3**). A fourth code identifies the [research skill](Optics40/results/dimensions.csv). The dataset and its directories use the name `Optics40`.
 
 | Task | What the agent must demonstrate |
 | --- | --- |
@@ -98,3 +106,7 @@ Consult the [submission requirements](grading.csv) and [scoring criteria](Optics
 Read `status.json` first. When `complete` is true and `requires_attention` is false, `reward` is 1 for a pass and 0 for a failure. Leave missing scores and execution errors unresolved until investigated. New03 can return `method_review_pending` for expert review of the Meep and NGSolve calculations. Keep the full output directory, including `score/`, `sealed/` and any host records, for [independent regrading](REPLAY.md).
 
 **Blind evaluation requires an evaluator-controlled host.** The package includes test data and reference values used by the graders. Author solutions, historical agent submissions and provider credentials are excluded. Expose only the current task's solver environment to the model. Keep the repository, grading files, host records, credentials and Docker socket out of the solver container. Use only trusted agent code on the host.
+
+---
+
+<sub>Portrait of James Clerk Maxwell engraved by G. J. Stodart after a photograph by Fergus of Greenock. <a href="https://library.si.edu/image-gallery/73659">Smithsonian Libraries</a> · <a href="https://commons.wikimedia.org/wiki/File:James_Clerk_Maxwell_gravure.jpg">Digital scan (CC0)</a>.</sub>
