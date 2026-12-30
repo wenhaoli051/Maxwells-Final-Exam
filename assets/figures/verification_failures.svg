@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="471" viewBox="0 0 1120 471" role="img" aria-labelledby="ttl dsc">
-<title id="ttl">What happened after the primary target was met?</title><desc id="dsc">167 evaluations met the main target. 87 passed all checks. Of the 80 remaining, 36 showed physical inconsistencies, 27 lacked verified simulation evidence, and 17 failed convergence or robustness checks. The other 233 failures belong to a separate group.</desc>
+<title id="ttl">What happened after the primary target was met?</title><desc id="dsc">41.75% of attempts met the primary optical target. Of those, 52.1% passed every check and 47.9% failed a further check. The bars show the causes of these later failures.</desc>
 <rect x="0" y="0" width="1120" height="471" rx="0" fill="#fbfaf7"/>
 <line x1="0" y1="1" x2="1120" y2="1" stroke="#d6d2ca" stroke-width="1" />
 <line x1="0" y1="470" x2="1120" y2="470" stroke="#d6d2ca" stroke-width="1" />
 <text x="32" y="35" font-size="15" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="start" letter-spacing="1.6">RESULTS    /    INDEPENDENT VERIFICATION</text>
 <text x="32" y="78" font-size="34" font-family="Georgia, Times New Roman, serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">From the main optical target to a verified pass</text>
 <line x1="32" y1="101" x2="1088" y2="101" stroke="#d6d2ca" stroke-width="1" />
-<text x="32" y="141" font-size="15" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="start" letter-spacing="1.6">ALL 400 EVALUATIONS</text>
-<text x="648" y="141" font-size="15" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="start" letter-spacing="1.6">WHY THE 80 FAILED</text>
+<text x="32" y="141" font-size="15" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="start" letter-spacing="1.6">ALL ATTEMPTS</text>
+<text x="648" y="141" font-size="15" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="start" letter-spacing="1.6">WHY FURTHER CHECKS FAILED</text>
 <rect x="32" y="166" width="12" height="248" rx="0" fill="#292622"/>
 <path d="M44,166 C119.5,166 119.5,166 195,166 v103.54000000000002 C119.5,269.54 119.5,269.54 44,269.54 Z" fill="#acd0c8" stroke="none" stroke-width="1" />
 <path d="M44,269.54 C119.5,269.54 119.5,281.54 195,281.54 v144.45999999999998 C119.5,426.0 119.5,414.0 44,414.0 Z" fill="#e3dfd8" stroke="none" stroke-width="1" />
@@ -17,15 +17,16 @@
 <path d="M205,219.94 C292.0,219.94 292.0,232.94 379,232.94 v49.6 C292.0,282.54 292.0,269.54 205,269.54 Z" fill="#ebc3b2" stroke="none" stroke-width="1" />
 <rect x="379" y="166" width="10" height="53.94" rx="0" fill="#136967"/>
 <rect x="379" y="232.94" width="10" height="49.6" rx="0" fill="#9d3b26"/>
-<text x="119" y="211" font-size="28" font-family="Georgia, Times New Roman, serif" fill="#292622" font-weight="700" text-anchor="middle" letter-spacing="0">167</text>
+<text x="119" y="211" font-size="28" font-family="Georgia, Times New Roman, serif" fill="#292622" font-weight="700" text-anchor="middle" letter-spacing="0">41.75%</text>
 <text x="119" y="235" font-size="16" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="600" text-anchor="middle" letter-spacing="0">met target</text>
-<text x="413" y="201" font-size="22" font-family="Arial, Helvetica, sans-serif" fill="#136967" font-weight="700" text-anchor="start" letter-spacing="0">87 passed</text>
-<text x="413" y="265" font-size="22" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="start" letter-spacing="0">80 failed</text>
-<text x="119" y="349" font-size="28" font-family="Georgia, Times New Roman, serif" fill="#292622" font-weight="700" text-anchor="middle" letter-spacing="0">233</text>
+<text x="407" y="168" font-size="14" font-family="Arial, Helvetica, sans-serif" fill="#5e5c57" font-weight="600" text-anchor="start" letter-spacing="0">Of those meeting the target</text>
+<text x="407" y="203" font-size="20" font-family="Arial, Helvetica, sans-serif" fill="#136967" font-weight="700" text-anchor="start" letter-spacing="0">52.1% passed</text>
+<text x="407" y="265" font-size="20" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="start" letter-spacing="0">47.9% failed</text>
+<text x="119" y="349" font-size="28" font-family="Georgia, Times New Roman, serif" fill="#292622" font-weight="700" text-anchor="middle" letter-spacing="0">58.25%</text>
 <text x="119" y="374" font-size="16" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="600" text-anchor="middle" letter-spacing="0">other failures</text>
-<text x="231" y="353" font-size="49" font-family="Georgia, Times New Roman, serif" fill="#9d3b26" font-weight="400" text-anchor="start" letter-spacing="0">47.9%</text>
-<text x="232" y="387" font-size="19" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">of the 167 fell short on</text>
-<text x="232" y="413" font-size="19" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">an additional check.</text>
+<text x="231" y="353" font-size="49" font-family="Georgia, Times New Roman, serif" fill="#136967" font-weight="400" text-anchor="start" letter-spacing="0">21.75%</text>
+<text x="232" y="387" font-size="19" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">of all attempts passed</text>
+<text x="232" y="413" font-size="19" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">every check.</text>
 <line x1="603" y1="128" x2="603" y2="426" stroke="#d6d2ca" stroke-width="1" />
 <text x="648" y="194" font-size="19" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="600" text-anchor="start" letter-spacing="0">Physical inconsistency</text>
 <text x="1088" y="194" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="end" letter-spacing="0">36 / 80</text>

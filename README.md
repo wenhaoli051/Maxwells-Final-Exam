@@ -12,7 +12,7 @@
 
 **Maxwell’s Final Exam** tests whether AI agents can solve 40 research problems across eight areas of optics and photonics. Agents design devices, predict physical behavior and write programs that must work on new measurements. Independent graders check the submitted designs, calculations and supporting evidence.
 
-Ten systems passed **87 of 400 evaluations (21.75%)**. GPT-6.2 Astra led with **24 of 40 tasks (60%)**. On **11 tasks**, no system passed.
+The overall pass rate was **21.75%**. GPT-6.2 Astra achieved the highest pass rate at **60%**. On **11 tasks**, none of the evaluated systems succeeded.
 
 <a name="historical-results"></a>
 
@@ -22,7 +22,7 @@ Each row shows a model and its harness. Each column corresponds to a task in the
 
 ![Results by task for ten systems and 40 tasks. Filled red circles mark passes. The final row counts passes per task.](Optics40/results/matrix.svg)
 
-[All 400 decisions](Optics40/results/trials.csv) · [By model](Optics40/results/by_model.csv) · [By task](Optics40/results/by_task.csv) · [By dimension](Optics40/results/by_dimension.csv) · [Review summaries](Optics40/results/review_30.csv)
+[Detailed results](Optics40/results/trials.csv) · [By model](Optics40/results/by_model.csv) · [By task](Optics40/results/by_task.csv) · [By dimension](Optics40/results/by_dimension.csv) · [Review summaries](Optics40/results/review_30.csv)
 
 <a name="explore-the-tasks"></a>
 
@@ -61,15 +61,15 @@ Pilot runs informed task selection and revision. With one result per model and t
 
 ### Where did the systems succeed?
 
-Across the ten systems, pooled pass rates ranged from **5/50 in imaging (10%)** to **21/70 in fibers (30%)**. The strongest domain varied by model. For example, Claude Opus 5.5 passed all four optical-field tasks and one of the seven fiber tasks.
+Across the ten systems, pooled pass rates ranged from **10% in imaging** to **30% in fibers**. The strongest domain varied by model. For example, Claude Opus 5.5 passed all four optical-field tasks and one of the seven fiber tasks.
 
 ![Plate I. Model pass counts across eight optical domains. Each tick represents one task. Long ticks indicate passes, and red highlights the highest counts in each column.](assets/plates/domain_performance.png)
 
 ### What happened after a design met its main target?
 
-Of 167 attempts that met the main optical target, **87 passed** and **80 failed a further check (47.9%)**. The review attributed 36 of those 80 failures to physical inconsistencies, 27 to unverified simulations and 17 to convergence or robustness issues.
+Across all attempts, **41.75%** met the primary optical target. Of those, **52.1% passed** every check and **47.9% failed** a further check. Reviewers attributed these later failures to physical inconsistencies (36), unverified simulations (27) and convergence or robustness issues (17).
 
-![Plate II. The top row follows 400 attempts through the primary target and further checks. Below, each symbol represents one failure, grouped by model and primary cause.](assets/plates/verification_failures.png)
+![Plate II. The left chart covers all attempts. The right chart shows the outcomes for attempts that met the primary optical target. Each symbol below represents one failure, grouped by model and primary cause.](assets/plates/verification_failures.png)
 
 ### How much time and computation did the attempts use?
 
@@ -209,7 +209,7 @@ python -B Optics40/evaluation/verify_verdicts.py
 python -B analysis/plot_highlights.py --check
 ```
 
-The first three checks recompute the [model](Optics40/results/by_model.csv), [task](Optics40/results/by_task.csv) and [dimension](Optics40/results/by_dimension.csv) summaries and verify all 400 cells in the figure. They also compare the final scores with the review summaries. The fourth command regenerates nine analytical SVGs in memory and compares them with the files in `assets/cases` and `assets/figures`. Omit `--check` to redraw those charts. The illustrated plates on this page are separate PNGs in [assets/plates](assets/plates). The [figure guide](analysis/README.md) explains which measurements each version uses.
+The first three checks recompute the [model](Optics40/results/by_model.csv), [task](Optics40/results/by_task.csv) and [dimension](Optics40/results/by_dimension.csv) summaries and verify every entry in the results matrix. They also compare the final scores with the review summaries. The fourth command regenerates nine analytical SVGs in memory and compares them with the files in `assets/cases` and `assets/figures`. Omit `--check` to redraw those charts. The illustrated plates on this page are separate PNGs in [assets/plates](assets/plates). The [figure guide](analysis/README.md) explains which measurements each version uses.
 
 </details>
 

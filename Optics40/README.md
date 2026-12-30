@@ -2,7 +2,7 @@
 
 # Optics40
 
-These 40 research tasks cover eight areas of optics. Participants build models, design devices, choose experiments, run simulations or test predictions under new conditions. The results cover ten model configurations, each evaluated on all 40 tasks, for 400 accepted records.
+These 40 research tasks cover eight areas of optics. Participants build models, design devices, choose experiments, run simulations or test predictions under new conditions. We evaluated ten model configurations on the same set of tasks.
 
 [Task catalogue](CATALOG.md) · [Scoring guide](SCORING.md) · [Evaluation protocol](PROTOCOL.md) · [Installation and use](RUN.md) · [Trial data](results/trials.csv)
 
@@ -24,7 +24,7 @@ The last command runs a small numerical example inside an isolated Harbor contai
 
 ## Evaluation results
 
-Each model contributes one result per task. The models passed **87 of 400 evaluations (21.75%)**. On 11 tasks, none of the models passed. See the summaries by [model](results/by_model.csv), [task](results/by_task.csv) and [dimension](results/by_dimension.csv).
+Each model contributes one result per task. The overall pass rate was **21.75%**. On 11 tasks, none of the models passed. See the summaries by [model](results/by_model.csv), [task](results/by_task.csv) and [dimension](results/by_dimension.csv).
 
 ![Results for ten models on 40 tasks, with the harness, pass count and pass rate for each model. Filled red circles mark passes and open grey circles mark failures.](results/matrix.svg)
 
@@ -43,7 +43,7 @@ python -B analysis/plot.py --check
 python -B evaluation/verify_verdicts.py
 ~~~
 
-The [environment validation records](VALIDATION.csv) cover empty and example submissions for the public edition. These software checks are separate from the 400 evaluations.
+The [environment validation records](VALIDATION.csv) cover empty and example submissions for the public edition. These software checks do not contribute to the reported pass rates.
 
 ## Running an evaluation
 

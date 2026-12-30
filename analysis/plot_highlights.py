@@ -250,7 +250,7 @@ def triplet():
 def domains():
     f=Figure(630,'Pass rate by optical domain',
              'Domain pass rates for 10 systems. Each column uses its own task count. The pooled rate is 10 percent in imaging and 30 percent in fibers.')
-    f.header('RESULTS    /    OPTICAL DOMAINS', 'Pass rates across eight areas of optics', '400 evaluations')
+    f.header('RESULTS    /    OPTICAL DOMAINS', 'Pass rates across eight areas of optics', f'Overall pass rate {sum(counts.values()) / len(trials):.2%}')
     labels=['Fields','Materials','Integrated','Imaging','Metrology','Fibers','Lasers','Nonlinear']
     groups=[[i for i,t in tasks.items() if t['domain']==f'O{n}'] for n in range(1,9)]
     pal=['#ecebe7','#d7e6e1','#b5d6cf','#8ebfb6','#5ca29a','#33867f','#176f69','#125953','#103f3e']
@@ -289,11 +289,11 @@ def failures():
     met=passed+post
     require(met+groups[3][1]==n and post==80,'Failure group totals')
     f=Figure(471,'What happened after the primary target was met?',
-             '167 evaluations met the main target. 87 passed all checks. Of the 80 remaining, 36 showed physical inconsistencies, 27 lacked verified simulation evidence, and 17 failed convergence or robustness checks. The other 233 failures belong to a separate group.')
+             f'{met/n:.2%} of attempts met the primary optical target. Of those, {passed/met:.1%} passed every check and {post/met:.1%} failed a further check. The bars show the causes of these later failures.')
     f.header('RESULTS    /    INDEPENDENT VERIFICATION','From the main optical target to a verified pass')
-    f.tag(32,141,'ALL 400 EVALUATIONS')
-    f.tag(648,141,'WHY THE 80 FAILED')
-    # Alluvial branches are proportional to the 400 evaluations.
+    f.tag(32,141,'ALL ATTEMPTS')
+    f.tag(648,141,'WHY FURTHER CHECKS FAILED')
+    # Ribbon widths use the full trial table. The second split is conditional on meeting the target.
     scale=.62
     a=166
     b=a+met*scale
@@ -310,15 +310,16 @@ def failures():
     ribbon(205,379,a+passed*scale,a+passed*scale+13,post*scale,'#ebc3b2')
     f.rect(379,a,10,passed*scale,TEAL)
     f.rect(379,a+passed*scale+13,10,post*scale,RED)
-    f.text(119,211,met,28,INK,700,'middle',True)
+    f.text(119,211,f'{met/n:.2%}',28,INK,700,'middle',True)
     f.text(119,235,'met target',16,INK,600,'middle')
-    f.text(413,201,'87 passed',22,TEAL,700)
-    f.text(413,265,'80 failed',22,RED,700)
-    f.text(119,349,'233',28,INK,700,'middle',True)
+    f.text(407,168,'Of those meeting the target',14,MUTED,600)
+    f.text(407,203,f'{passed/met:.1%} passed',20,TEAL,700)
+    f.text(407,265,f'{post/met:.1%} failed',20,RED,700)
+    f.text(119,349,f'{(n-met)/n:.2%}',28,INK,700,'middle',True)
     f.text(119,374,'other failures',16,INK,600,'middle')
-    f.text(231,353,'47.9%',49,RED,400,serif=True)
-    f.text(232,387,'of the 167 fell short on',19)
-    f.text(232,413,'an additional check.',19)
+    f.text(231,353,f'{passed/n:.2%}',49,TEAL,400,serif=True)
+    f.text(232,387,'of all attempts passed',19)
+    f.text(232,413,'every check.',19)
     f.line(603,128,603,426)
     for j,(lab,v) in enumerate(groups[:3]):
         y=194+82*j

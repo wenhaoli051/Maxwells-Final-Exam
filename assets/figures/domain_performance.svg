@@ -5,7 +5,7 @@
 <line x1="0" y1="629" x2="1120" y2="629" stroke="#d6d2ca" stroke-width="1" />
 <text x="32" y="35" font-size="15" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="start" letter-spacing="1.6">RESULTS    /    OPTICAL DOMAINS</text>
 <text x="32" y="78" font-size="34" font-family="Georgia, Times New Roman, serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">Pass rates across eight areas of optics</text>
-<text x="1088" y="74" font-size="19" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="end" letter-spacing="0">400 evaluations</text>
+<text x="1088" y="74" font-size="19" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="end" letter-spacing="0">Overall pass rate 21.75%</text>
 <line x1="32" y1="101" x2="1088" y2="101" stroke="#d6d2ca" stroke-width="1" />
 <text x="32" y="170" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#5e5c57" font-weight="600" text-anchor="start" letter-spacing="0">System</text>
 <text x="320" y="136" font-size="16" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="middle" letter-spacing="0">O1</text>

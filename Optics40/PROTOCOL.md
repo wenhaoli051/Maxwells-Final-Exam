@@ -1,10 +1,10 @@
 # Optics40 evaluation protocol
 
-Ten models each attempted 40 tasks. They passed **87/400 evaluations (21.75%)**. On 11 tasks, none of the models passed. We count one accepted record per model and task. These scores describe the tested models and tools in this evaluation. A single trial per pair cannot estimate the probability of passing on repeated attempts.
+Ten models each attempted 40 tasks. The overall pass rate was **21.75%**. On 11 tasks, none of the models passed. We count one accepted record per model and task. These scores describe the tested models and tools in this evaluation. A single trial per pair cannot estimate the probability of passing on repeated attempts.
 
 ## Scoring
 
-The final decision is `effective_score`, where 1 means pass and 0 means fail. Divide each model's passes by 40 and total passes by 400. The denominators include accepted records for normal timeouts, usage limits and incomplete submissions. They exclude infrastructure failures superseded by valid trials, debugging runs and duplicates.
+The final decision is `effective_score`, where 1 means pass and 0 means fail. A model’s pass rate is the percentage of tasks it passed. The overall pass rate is the percentage of all accepted model–task pairs that passed, with equal weight for each pair. We include normal timeouts, usage limits and incomplete submissions. We exclude infrastructure failures superseded by valid trials, debugging runs and duplicates.
 
 All models face the same criteria for a given task. Tasks 8, 20 and 40 each require all 12 instances to pass. If an interruption occurs after submission, an evaluator can independently check the sealed originals. We adopt a review decision only when supported by evidence.
 
@@ -47,7 +47,7 @@ python -B analysis/plot.py --check
 python -B evaluation/verify_verdicts.py
 ~~~
 
-The first command recomputes the statistics from all 400 records and compares them field by field with the published model, task and dimension summaries. Add `--output reproduced` to write fresh tables. The remaining commands verify all 400 cells in the figure and the scoring review records, respectively.
+The first command recomputes the statistics from the full trial table and compares them field by field with the published model, task and dimension summaries. Add `--output reproduced` to write fresh tables. The remaining commands verify every entry in the results matrix and the scoring review records, respectively.
 
 ## Data index
 
@@ -57,7 +57,7 @@ The CSV files in `results/` use UTF-8 with a byte order mark. Task numbers are i
 |---|---|
 | tasks.csv, dimensions.csv | The number, version, domain, ability, physical level and research skill for each of the 40 tasks, plus definitions of the 22 classification codes |
 | models.csv | Model names, IDs, harnesses, versions and effort settings |
-| trials.csv | Final binary scores, time, token usage, submission status and review summaries for 400 evaluations |
+| trials.csv | Final binary scores, time, token usage, submission status and review summaries for each model–task pair |
 | review_30.csv | Review summaries for all 30 results on tasks 9, 12 and 21. These repeat the final decisions in trials.csv and do not add evaluations. |
 | by_model.csv | Per-model and overall results. Select `group=all` for the full set. |
 | by_task.csv | Each task's results across the ten models |

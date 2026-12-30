@@ -44,13 +44,15 @@ def draw():
     labels = ' '.join(f'{models[m]} ({display[harness[m]]}) passed {totals[m]} of 40.'
                       for m in order)
     total = sum(columns)
-    summary = f'Overall, {total} of 400 evaluations passed ({total / 4:.2f}%). {labels}'
+    rate = f'{total / len(scores):.2%}'
+    summary = f'The overall pass rate was {rate}. {labels}'
     slot = '<!-- Passes by task: ' + ' '.join(map(str, columns)) + ' -->'
     ids = re.findall(r'id="Task_([0-9]+)"', frame)
     printed = re.findall(r'id="Count_([0-9]+)_([0-9]+)"', frame)
     if printed != list(zip(questions, map(str, columns))):
         raise ValueError('The count glyphs differ from the task totals.')
-    if frame.count(slot) != 1 or summary not in frame or ids != questions:
+    if (frame.count(slot) != 1 or summary not in frame or ids != questions
+            or f'aria-label="Overall pass rate {rate}"' not in frame):
         raise ValueError('The printed labels or totals differ from the data. Refresh the layout.')
 
     lines = ['<g id="Individual_scores">']

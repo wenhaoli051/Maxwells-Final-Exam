@@ -42,7 +42,7 @@ The heatmap, resource chart and pass counts can be calculated from the released 
 ## Reading the data
 
 - The [official trial table](../Optics40/results/trials.csv) contains one final decision per model and task in `effective_score`. The case diagnostics never override it. Each system had one recorded attempt per task.
-- Of 313 unsuccessful evaluations, 80 reached the primary target and then failed another check. The other 233 include missed targets, incomplete evidence and execution limits. Only the first 80 enter the three cause categories at the right of the figure.
+- The first split in [Plate II](../assets/plates/verification_failures.png) covers all attempts. The second shows only those that met the primary target. Of that group, 47.9% failed a further check. These cases account for 25.6% of all failures. The remaining failures include missed targets, incomplete evidence and execution limits.
 - Solve time includes tool execution and excludes setup and independent grading. Known tokens include cached input and reasoning output once. Eight records carry usage flags. No missing usage is imputed.
 - Task numbers follow the paper throughout. The catalogue, task directories, scripts and trial records use the same numbering.
 - In the generated SVGs, the Task 22 cross section is schematic. Task 14 illustrates the magnitude of an analytic Laplacian on smooth disks. Task 15 uses a generic thin-lens ray construction and sinusoidal patterns with the two systems’ measured contrast values. These analytical SVGs contain no submitted images or prescriptions. The Task 22 numerical results come from separate control experiments. The compact CSV inputs omit exact geometries, field arrays, agent conversations, author solutions and raw grading records.
