@@ -1,6 +1,21 @@
-# Reproducing the research figures
+# Reading and reproducing the figures
 
 [Overview](../README.md) · [Trial table](../Optics40/results/trials.csv) · [Task catalogue](../Optics40/CATALOG.md)
+
+## Illustrated plates
+
+The [nine plates](../assets/plates) in the overview and case studies are high-resolution PNG illustrations. The numerical checks below use compact SVG charts generated from the released tables. Regenerating the charts leaves the illustrated plates intact.
+
+| Plates | How to read them |
+| --- | --- |
+| [I · Fiber](../assets/plates/task22_fiber.png) | The air-hole outlines follow the submitted design. The slice thickness is illustrative. The field maps show energy density on a shared logarithmic scale. The [two controls](../case-studies/task22.md) compare different quantities. |
+| [II · Filter](../assets/plates/task14_filter.png) · [VII · Principle](../assets/plates/task14_edges.png) · [VIII · Resolution](../assets/plates/task14_convergence.png) | The ideal edge response, the two saved vector fields and the independent grading calculation answer separate questions. See the [filter study](../case-studies/task14.md). |
+| [III · Lenses](../assets/plates/task15_lens.png) · [IX · Contrast](../assets/plates/task15_contrast.png) | The instrument and ray paths are illustrative. The MTF measurements compare nominal and worst-case performance. Only the Task 15 row in the cross-task comparison can be reconstructed from the [lens table](figure_data/task15.csv). |
+| [IV · Domains](../assets/plates/domain_performance.png) · [V · Verification](../assets/plates/verification_failures.png) · [VI · Resources](../assets/plates/resource_efficiency.png) | The task and trial tables give the pass counts, timing and token use. The [failure table](figure_data/failures.csv) gives aggregate causes. Plate V also shows their per-model breakdown from the scientific review. |
+
+The [case archives](../examples/README.md) include the selected designs, saved fields and additional measurements. They are optional for the checks below.
+
+## Regenerate the analytical charts
 
 Use Python 3.11 or later from the repository root. The script uses only the standard library. It needs no model calls, scientific runtime or simulation files.
 
@@ -30,4 +45,4 @@ The heatmap, resource chart and pass counts can be calculated from the released 
 - Of 313 unsuccessful evaluations, 80 reached the primary target and then failed another check. The other 233 include missed targets, incomplete evidence and execution limits. Only the first 80 enter the three cause categories at the right of the figure.
 - Solve time includes tool execution and excludes setup and independent grading. Known tokens include cached input and reasoning output once. Eight records carry usage flags. No missing usage is imputed.
 - Task numbers follow the paper throughout. The catalogue, task directories, scripts and trial records use the same numbering.
-- The cross section in the Task 22 illustration is schematic. Task 14 illustrates the magnitude of an analytic Laplacian on smooth disks. Task 15 uses a generic thin-lens ray construction and sinusoidal patterns with the two systems’ measured contrast values. These illustrations contain no submitted images or prescriptions. The Task 22 numerical results come from separate control experiments. The released figure inputs omit exact geometries, field arrays, agent conversations, author solutions and raw grading records.
+- In the generated SVGs, the Task 22 cross section is schematic. Task 14 illustrates the magnitude of an analytic Laplacian on smooth disks. Task 15 uses a generic thin-lens ray construction and sinusoidal patterns with the two systems’ measured contrast values. These analytical SVGs contain no submitted images or prescriptions. The Task 22 numerical results come from separate control experiments. The compact CSV inputs omit exact geometries, field arrays, agent conversations, author solutions and raw grading records.

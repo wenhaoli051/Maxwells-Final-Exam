@@ -1,79 +1,109 @@
-![Maxwell's Final Exam — A benchmark for autonomous research in optics and photonics](docs/images/banner.png)
+![Maxwell’s Final Exam — A benchmark for autonomous research in optics and photonics](docs/images/banner.png)
 
 <p align="center">
   <a href="#case-studies">Case studies</a> &nbsp;·&nbsp;
   <a href="#historical-results">Results</a> &nbsp;·&nbsp;
   <a href="Optics40/CATALOG.md">Task catalogue</a> &nbsp;·&nbsp;
+  <a href="#reproduce-the-results">Reproduce the results</a> &nbsp;·&nbsp;
   <a href="#run-an-evaluation">Run an evaluation</a> &nbsp;·&nbsp;
-  <a href="Optics40/PROTOCOL.md">Protocol</a> &nbsp;·&nbsp;
-  <a href="https://github.com/wenhaoli051/Maxwells-Final-Exam/releases/tag/case-data-v1">Case data</a>
+  <a href="Optics40/PROTOCOL.md">Protocol</a>
 </p>
 
-**Maxwell’s Final Exam** asks AI agents to solve 40 research problems across eight areas of optics. Agents design devices, predict physical behavior and write programs that must work on new measurements. An independent verifier tests the submitted work.
+**Maxwell’s Final Exam** tests whether AI agents can solve 40 research problems across eight areas of optics and photonics. Agents design devices, predict physical behavior and write programs that must work on new measurements. Independent graders check the submitted designs, calculations and supporting evidence.
 
-Ten systems passed **87 of 400 evaluations (21.75%)**. The highest score was **24/40**. On **11 tasks**, no system passed. The examples below show what a successful design can achieve and where a promising result can break down.
+Ten systems passed **87 of 400 evaluations (21.75%)**. GPT-6.2 Astra led with **24 of 40 tasks**. On **11 tasks**, no system passed. The cases below explore why a design can meet its main optical target and still fail verification.
 
 ## Case studies
 
-[Inspect the four selected submissions](examples/README.md) from the three studies below. Each task has a separate download with verification instructions and file checksums. These examples contain solutions and should stay outside blind evaluations.
+[22 · Fiber confinement](#22-fiber-confinement) &nbsp;·&nbsp; [14 · Edge detection](#14-edge-detection) &nbsp;·&nbsp; [15 · Lens tolerances](#15-lens-tolerances)
 
-### 22 · Can a pattern of air holes confine light?
+### 22. Fiber confinement
 
-GPT-6.2 Astra was the only system to pass all 13 checks for a Dirac-vortex fiber. With the same 451-hole cladding, a comparison design with a monotonic profile lost energy about **9.2 times as fast** in simulation.
+Can a pattern of air holes trap light inside silica? Astra’s design was the only one to pass all 13 checks. The modulation of its **451 air holes** makes one full turn around the core. The localized mode falls inside a frequency gap shared by all eight sampled phases.
 
-![A schematic fiber cross section, the mode inside the sampled gap and two independent control comparisons.](assets/cases/task22_fiber.svg)
+![Plate I. Astra’s 451-hole fiber and a detail of its core. The mode lies at 1.73782 in the common gap. Two controls compare the radial profile and the phase winding.](assets/plates/task22_fiber.png)
 
-The two controls answer different questions. One measures decay over time. The other tests how much energy remains in the core at one instant when the phase winding is removed. [Read the fiber study](case-studies/task22.md) · [Open Task 22](Optics40/tasks/22/instruction.md)
+Two controls isolate different effects. Changing the radial profile made the field decay **9.2 times as fast**. In a separate comparison at a single instant, the original design retained **22.3 times as much core energy** as the design without phase winding.
 
-### 14 · Can the grader reproduce the edge image?
+[Read the fiber study](case-studies/task22.md) · [Open Task 22](Optics40/tasks/22/instruction.md) · [View Plate I](assets/plates/task22_fiber.png)
 
-A photonic crystal had to highlight edges while suppressing uniform light. Astra’s design came within **5.5%** of the ideal edge image, yet the field it submitted differed from an independent calculation by **38.1%**. The allowed discrepancy was 10%.
+### 14. Edge detection
 
-![Four groups of checks for all ten systems and three of Astra’s errors against their limits. Three systems met 19 of 20 checks.](assets/cases/task14_filter.svg)
+A photonic crystal had to suppress uniform illumination and highlight edges. The grader’s calculation for Astra’s design came within **5.5%** of the ideal image. But the electric field Astra submitted differed from that calculation by **38.1%**, well above the **10%** limit.
 
-Fable and Kimi missed the resonance prediction check. Opus predicted the resonances accurately but produced too little edge contrast. [See the convergence test](case-studies/task14.md) · [Open Task 14](Optics40/tasks/14/instruction.md)
+![Plate II. The two-layer filter, four measurements from Astra and the checks for all ten systems. Three systems met 19 of 20 checks. None passed all 20.](assets/plates/task14_filter.png)
 
-### 15 · Which lens holds its contrast after assembly?
+Three systems missed just one check. Fable and Kimi missed the resonance prediction. Opus predicted the resonances accurately but produced too little edge contrast.
 
-Eight triplet lenses could be compared at 20 line pairs per millimeter. When the test included manufacturing and assembly tolerances, **15 of 28 pairs switched order**. Astra’s design rose from fourth to first. Fable’s lens met the optical criteria but lacked the required trace for its final prescription.
+<details>
+<summary><strong>Plates VII–VIII · How the filter works and why numerical resolution matters</strong></summary>
 
-![A slope graph compares the nominal and tolerance rankings of eight lenses. Fable moves from first to third and Astra from fourth to first.](assets/cases/task15_lens.svg)
+The ideal filter suppresses slowly varying regions. A line through the test disk shows where the output peaks around its boundaries.
 
-The sensor stayed fixed. The tests sampled different field positions and pupil grids, and contrast was one of several acceptance criteria. [Read the lens comparison](case-studies/task15.md) · [Open Task 15](Optics40/tasks/15/instruction.md)
+![Plate VII. The input disk, patterned slab, quadratic response and ideal edge magnitude. Cross sections show how the disk boundaries produce peaks.](assets/plates/task14_edges.png)
+
+Astra saved fields at several truncation orders but submitted the order-1 field. The left plot compares each transmission matrix with order 8. The maps on the right compare two fields saved by Astra. The grader measured the **38.1%** discrepancy in a separate, independent calculation.
+
+![Plate VIII. Transmission matrix error relative to order 8 falls from 44.6% at order 1 to 0.36% at order 7. The maps show the two saved fields and the magnitude of their complex difference.](assets/plates/task14_convergence.png)
+
+</details>
+
+[Read the filter study](case-studies/task14.md) · [Open Task 14](Optics40/tasks/14/instruction.md) · [View Plate II](assets/plates/task14_filter.png)
+
+### 15. Lens tolerances
+
+Which lens holds its contrast after assembly? At 20 line pairs per millimeter, Astra’s triplet rose **from fourth to first** when ranked by its worst result across four perturbations. Fable’s fell from first to third. Among eight comparable designs, **15 of 28 pairs** changed order.
+
+![Plate III. A schematic optical bench and the rankings of eight triplet lenses. Lines connect each design’s nominal and worst-case contrast. The lower panel compares reversals across six tasks.](assets/plates/task15_lens.png)
+
+The detector stayed fixed. The two tests sampled different field positions and pupil grids, so a rise in rank alone cannot establish that a manufacturing error improved a lens. Fable met the optical limits, but its final prescription lacked a matching Optiland run record.
+
+<details>
+<summary><strong>Plate IX · Compare the two lenses at the same detector plane</strong></summary>
+
+The stripes illustrate the measured modulation transfer function (MTF). Higher MTF means more contrast reaches the sensor. Centering produced Fable’s lowest value, while a combination of errors produced Astra’s.
+
+![Plate IX. A ray diagram and sinusoidal patterns show how contrast changes. Fable’s MTF falls from 0.818 to 0.546 and Astra’s from 0.777 to 0.680.](assets/plates/task15_contrast.png)
+
+</details>
+
+[Read the lens study](case-studies/task15.md) · [Open Task 15](Optics40/tasks/15/instruction.md) · [View Plate III](assets/plates/task15_lens.png)
+
+> **Inspect the evidence.** The [case data guide](examples/README.md) covers four selected submissions, one each for Tasks 22 and 14 and two for Task 15. [Download the archives](https://github.com/wenhaoli051/Maxwells-Final-Exam/releases/tag/case-data-v1) separately and keep them outside blind evaluations.
 
 ## Historical results
 
-Each column represents one task and each row one model with its evaluation harness. The two Claude models used Claude Code. The other eight used Codex.
+Each row pairs a model with its evaluation harness. The two Claude models used Claude Code. The other eight systems used Codex. Each column is one task, numbered as in the [catalogue](Optics40/CATALOG.md).
 
-![A 10-by-40 pass matrix. Filled red circles indicate a pass. Open gray circles indicate a failure. The last row counts passes per task.](Optics40/results/matrix.svg)
+![Results by task for ten systems and 40 tasks. Filled red circles mark passes. The final row counts passes per task.](Optics40/results/matrix.svg)
 
-[All 400 decisions](Optics40/results/trials.csv) · [Results by model](Optics40/results/by_model.csv) · [Results by task](Optics40/results/by_task.csv) · [Review summaries](Optics40/results/review_30.csv)
+[All 400 decisions](Optics40/results/trials.csv) · [By model](Optics40/results/by_model.csv) · [By task](Optics40/results/by_task.csv) · [By dimension](Optics40/results/by_dimension.csv) · [Review summaries](Optics40/results/review_30.csv)
 
 ### Where did the systems succeed?
 
-Claude Opus 5.5 passed all four optical-field tasks and one of seven fiber tasks. Across all ten systems, pass rates ranged from **10% in imaging** to **30% in fibers**. Each domain contains three to seven tasks.
+Across the ten systems, pooled pass rates ranged from **5/50 in imaging (10%)** to **21/70 in fibers (30%)**. The strongest domain varied by model. For example, Claude Opus 5.5 passed all four optical-field tasks and one of the seven fiber tasks.
 
-![Pass rates for ten systems across eight optical domains. The number of tasks appears above each column.](assets/figures/domain_performance.svg)
+![Plate IV. Model pass counts across eight optical domains. Each tick represents one task. Long ticks indicate passes, and red highlights the highest counts in each column.](assets/plates/domain_performance.png)
 
 ### What happened after a design met its main target?
 
-Of 167 attempts that met the primary optical target, **80 (47.9%)** failed an additional check. The most common problem was physical inconsistency, followed by missing simulation evidence and problems with convergence or robustness.
+Of 167 attempts that met the main optical target, **87 passed** and **80 failed a further check (47.9%)**. The review attributed 36 of those 80 failures to physical inconsistencies, 27 to unverified simulations and 17 to convergence or robustness issues.
 
-![Of 400 attempts, 87 passed and 80 met the main target but failed another check. The other 233 failures fall outside this group.](assets/figures/verification_failures.svg)
+![Plate V. The top row follows 400 attempts through the primary target and further checks. Below, each symbol represents one failure, grouped by model and primary cause.](assets/plates/verification_failures.png)
 
 ### How much time and computation did the attempts use?
 
-The median solve took **34.1 minutes** for Astra and **146.8 minutes** for Fable. Each row includes all 40 attempts, including failures. Solve time includes tool calls and excludes setup and grading.
+Astra’s median solve took **34.1 minutes** and Fable’s **146.8 minutes**. The comparison includes all 40 attempts per system. Solve time includes tool calls and excludes setup and grading.
 
-![Median solve time, recorded input plus output tokens and pass rates for each system. Horizontal lines show the middle half of the observations.](assets/figures/resource_efficiency.svg)
+![Plate VI. Recorded tokens on a logarithmic scale, solve time in minutes and pass rate. Lines span the middle half of observations. Open squares show median end-to-end time.](assets/plates/resource_efficiency.png)
 
-Eight trials carry usage flags. Token totals include known input and output usage, with cached input and reasoning output counted once. [Inspect the calculations and reduced data](analysis/README.md).
+Eight trials carry usage flags. Token totals include known input and output usage, with cached input and reasoning output counted once. [Inspect the figure data and calculations](analysis/README.md).
 
-**Interpreting the results.** Pilot runs informed task selection and revision. Each model–task pair contributes one final result. The results describe the tested configurations on this deliberately challenging set. They cannot establish repeatability or separate a model’s contribution from its tools. See the [protocol](Optics40/PROTOCOL.md) and [model settings](Optics40/results/models.csv).
+**Interpreting the results.** Pilot runs informed task selection and revision. Each model–task pair contributes one final result. These scores describe the tested configurations on a deliberately challenging set. They cannot establish repeatability or separate a model’s contribution from its tools. See the [protocol](Optics40/PROTOCOL.md) and [model settings](Optics40/results/models.csv).
 
 ## Explore the tasks
 
-The [catalogue](Optics40/CATALOG.md) uses numbers **1–40** throughout the repository. Use these numbers in commands and file paths. These numbers match the paper. For example, the fiber case is Task 22 in the paper, the results and the runner.
+The [catalogue](Optics40/CATALOG.md), paper, results and runner share the same task numbers, **1–40**. Use the number in the task path and in commands. The atlas below groups the problems by optical domain, scientific objective and physical level.
 
 ![Optical domains, scientific objectives and physical levels covered by the tasks.](docs/images/atlas.png)
 
@@ -98,7 +128,7 @@ python -B Optics40/evaluation/verify_verdicts.py
 python -B analysis/plot_highlights.py --check
 ```
 
-The first three checks recompute the [model](Optics40/results/by_model.csv), [task](Optics40/results/by_task.csv) and [dimension](Optics40/results/by_dimension.csv) summaries and verify all 400 cells in the figure. They also compare the final scores with the review summaries. The fourth command verifies the nine SVGs in the [case studies and analysis](analysis/README.md). Omit the last flag to redraw them.
+The first three checks recompute the [model](Optics40/results/by_model.csv), [task](Optics40/results/by_task.csv) and [dimension](Optics40/results/by_dimension.csv) summaries and verify all 400 cells in the figure. They also compare the final scores with the review summaries. The fourth command regenerates nine analytical SVGs in memory and compares them with the files in `assets/cases` and `assets/figures`. Omit `--check` to redraw those charts. The illustrated plates on this page are separate PNGs in [assets/plates](assets/plates). The [figure guide](analysis/README.md) explains which measurements each version uses.
 
 **What the release contains.** The sole score field for each evaluation is `effective_score`. We report timing, token counts, review summaries and selected aggregate measurements for the figures. A [separate download](examples/README.md) contains four selected submissions. We exclude model workspaces, conversations and raw grading directories. The independent graders and their test data let you evaluate new work locally. Save your own run directories outside the checkout.
 

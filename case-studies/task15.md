@@ -6,15 +6,17 @@ The agent designs a 50 mm, f/5.6 objective with three air-spaced glass elements.
 
 **Only GPT-6.2 Astra passed the full task.** Its lens ranked fourth in nominal contrast and first in the tolerance test. The nominal leader, Claude Fable 5.2, ranked third in the tolerance test.
 
-![The eight comparable lens designs change rank between nominal and worst tolerance tests. Fifteen of twenty-eight pairs swap order.](../assets/cases/task15_lens.svg)
+![Plate III. Lines trace eight lens designs between the nominal and tolerance rankings. Fifteen of twenty-eight pairs swap order.](../assets/plates/task15_lens.png)
 
-## Reading the graph
+## Reading the plates
+
+Each line in Plate III connects the same lens across two tests. Vertical position gives rank. Eight of ten attempts had comparable values for both tests. The remaining two still count toward the formal pass rate.
 
 The modulation transfer function (MTF) measures how much contrast the lens preserves at a specified spatial frequency. At 20 line pairs per millimeter, a repeating pattern has a 50 µm period. Higher MTF means more contrast reaches the sensor.
 
-![A paraxial triplet and four illustrative stripe patterns using the measured contrast values for Fable and Astra.](../assets/cases/task15_contrast.svg)
+![Plate IX. A paraxial triplet and four illustrative stripe patterns show the measured contrast values for Fable and Astra. The table identifies each lens’s worst perturbation.](../assets/plates/task15_contrast.png)
 
-Each curve connects the same lens across the two tests. Vertical position represents rank. The numbers next to each endpoint give the measured MTF. Eight of ten attempts had comparable values for both tests. The remaining two still count toward the formal pass rate.
+The bench and ray paths are schematic. The gratings use the measured MTF values to show the contrast of an ideal sinusoidal target. Centering produced Fable’s lowest MTF (0.546). Combined changes produced Astra’s lowest MTF (0.680).
 
 | System | Nominal MTF | Nominal rank | Worst tolerance MTF | Tolerance rank |
 |---|---:|---:|---:|---:|

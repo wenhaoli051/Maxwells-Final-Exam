@@ -6,7 +6,7 @@ A conventional fiber confines light with a higher refractive index in its core. 
 
 **GPT-6.2 Astra was the only system to pass all 13 checks.** Its design used 451 air holes. Moving around the core, the phase of the structural modulation completed one full turn. The modulation opened a frequency gap in the surrounding material, and a localized mode appeared inside that gap.
 
-![Conceptual cross section, sampled common gap and two separate control experiments. The mode is inside the gap. Astra’s decay rate is 0.109 of the baseline.](../assets/cases/task22_fiber.svg)
+![Plate I. The 451-hole cross section, a close-up of the core, the common gap and two controls for radial profile and phase winding.](../assets/plates/task22_fiber.png)
 
 ## What the verifier checked
 
@@ -29,7 +29,7 @@ The ratio of decay rates changed from 9.49 to 9.19 as the mesh spacing decreased
 
 **Does the winding matter?** A second comparison kept the radial profile and excitation fixed and removed the phase winding. At one instant, t = 1,210 a/c, the winding design retained **326.70** units of energy inside r < 2.7a. The control retained **14.666**. The ratio of **22.3** describes this one snapshot, with energy in simulation units.
 
-The ratios describe two distinct comparisons. Neither sets an additional passing threshold. The drawing illustrates the mechanism and omits the exact air-hole geometry.
+The two ratios describe separate controls. Neither sets an additional passing threshold. Plate I uses the air-hole outlines in the submitted design. The illustrated thickness of the slice is schematic. The two energy maps use the same logarithmic scale and mark the core boundary with a dashed ring.
 
 ## Inspect the submitted work
 
