@@ -51,7 +51,8 @@ def calculate():
     trials = read('trials')
     reviews = read('review_30')
     check((len(tasks), len(models), len(trials), len(dims)) == (40, 10, 400, 22), 'Shape')
-    check({t['number'] for t in tasks.values()} == {f'{i:02d}' for i in range(1, 41)}, 'Numbering')
+    check(list(tasks) == [str(i) for i in range(1, 41)], 'Task order')
+    check(all(t['number'] == q for q, t in tasks.items()), 'Task numbering')
     pairs = {(r['question'], r['model_key']): r for r in trials}
     check(pairs.keys() == {(q, m) for q in tasks for m in models}, 'Trial matrix')
     for (q, m), r in pairs.items():
@@ -69,7 +70,7 @@ def calculate():
         if r['native_reward'] != r['effective_score']:
             check(r['review_note_zh'], 'Missing adjudication')
     review_pairs = {(r['question'], r['model_key']) for r in reviews}
-    check(len(reviews) == 30 and review_pairs == {(q, m) for q in ('G19C', 'G23H', 'G24G') for m in models}, 'Review sample')
+    check(len(reviews) == 30 and review_pairs == {(q, m) for q in ('37', '39', '40') for m in models}, 'Review sample')
     for row in reviews:
         src = pairs[row['question'], row['model_key']]
         check(row['effective_score'] == src['effective_score'] and row['reason_zh'] == src['review_note_zh'], 'Review match')

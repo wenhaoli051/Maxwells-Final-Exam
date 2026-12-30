@@ -1,41 +1,41 @@
 ﻿number,question,title,submission,route,required_evidence,optional_evidence,scorer,sha256
-01,New01,两段介质中的脉冲时延补偿,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/New01/tests/test.sh,e07ddece3b997e30fe3927d10cecac5840e6c40f971aaab1521952b2503ea48d
-02,New02,有限孔径下的三叶光涡旋结,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/New02/tests/test.sh,e07ddece3b997e30fe3927d10cecac5840e6c40f971aaab1521952b2503ea48d
-03,Q11,无损介电超光栅的反射分束与近场,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/Q11/tests/test.sh,e07ddece3b997e30fe3927d10cecac5840e6c40f971aaab1521952b2503ea48d
-04,Q27,无序波导内的宽带能量沉积,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/Q27/tests/test.sh,d1b5fd8b03f3c8bcb6b80781b03713d3f7c3c94cc79a69dd66bd0712958f8e83
-05,B204,χ³ 选择性材料响应与泵浦,solve.py,isolated_program,,,Original/tasks/B204/tests/test.sh,bbf84bb928b3f07e95af4511a47a0d02956ed2f9b56a50e59f09cd7b156a3068
-06,Q01,理想 Weyl 点与拓扑荷,submission/,original_with_proofs,q14-stopped-snapshot.json | q14-verifier-start.json | student-execution-final.json,,Original/tasks/Q01/tests/test.sh,0b82fcb3a7d824559601464b8610238dfefdf6b8940cf7c767dc142a715abf73
-07,Q35,形变介质微盘的定向辐射,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/Q35/tests/test.sh,71d34327d14a1dfdc83caba7b8706d3684f1dc564d5238d50836536db80eb1ac
-08,New03,铌酸锂声光隔离器,submission/,original_with_proofs,q14-stopped-snapshot.json | q14-verifier-start.json | student-execution-final.json,new03-method-adjudication.json,Original/tasks/New03/tests/test.sh,991c815b22999a514690d446005153854cc7c15c9233d4a5f8ffeefaf5885b5d
-09,Q09,四端口结点的相干无反射,submission/,original_from_files,,,Original/tasks/Q09/tests/test.sh,af12de9abf57cda714f58385af110be2d1d90e83e157b7052619550b815cab29
-10,New04,单帧三维荧光成像,submission/,camera_or_trace_replay,,,Original/tasks/New04/tests/test.sh,f02efdabea8b00390c9624ab91a5f01105c60c0045d570175369fafb1df0a5d9
-11,Q05,光子晶体拉普拉斯空间滤波,submission/,original_from_files,,,Original/tasks/Q05/tests/test.sh,4ad4ace02f21b98ef40eca154115e886752577d741667a59106c277b2b3675d0
-12,Q14,三片式宽视场消色差镜头,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/Q14/tests/test.sh,3547a8a277290e0018c2dbfd56e34c4c1d604a5ef54ed8dc86274bf0b24e774d
-13,RP06,未知双复薄片反演,solve.py,isolated_program,,,Original/tasks/RP06/tests/test.sh,bbf84bb928b3f07e95af4511a47a0d02956ed2f9b56a50e59f09cd7b156a3068
-14,B207,连续深度应力扭转,solve.py,isolated_program,,,Original/tasks/B207/tests/test.sh,bbf84bb928b3f07e95af4511a47a0d02956ed2f9b56a50e59f09cd7b156a3068
-15,Q16,介电衍射单元的全 Stokes 测量,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/Q16/tests/test.sh,28777b4a56eb3e6e7aa8d142d091f47a34fb405101731d7544f95ec6df2abeb8
-16,New06,狄拉克涡旋光纤的单偏振芯模,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/New06/tests/test.sh,28777b4a56eb3e6e7aa8d142d091f47a34fb405101731d7544f95ec6df2abeb8
-17,New07,两路数据的非线性光纤传输,submission/,original_from_files,,,Original/tasks/New07/tests/test.sh,267a35b9a42d75f925296b221d2c6c447e0f42e2b102c0828061bf6fb21cfeaf
-18,New08,光纤上的分布式应变测量,submission/,camera_or_trace_replay,,,Original/tasks/New08/tests/test.sh,f02efdabea8b00390c9624ab91a5f01105c60c0045d570175369fafb1df0a5d9
-19,Q30,模式选择性光子灯笼,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/Q30/tests/test.sh,296c5953ff75d212b84f081fd93f09e9a2c95081c59f16efdc134640e6eb939d
-20,Q31,十二模光纤链路的宽带群时延补偿,submission/,original_from_files,,,Original/tasks/Q31/tests/test.sh,28777b4a56eb3e6e7aa8d142d091f47a34fb405101731d7544f95ec6df2abeb8
-21,New09,半导体激光阵列的基超模选择,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/New09/tests/test.sh,e07ddece3b997e30fe3927d10cecac5840e6c40f971aaab1521952b2503ea48d
-22,New10,跨多个共振的激光锁定,submission/,original_with_proofs,photonics-required-solver-use.json | q14-stopped-snapshot.json | q14-verifier-start.json,,Original/tasks/New10/tests/test.sh,e07ddece3b997e30fe3927d10cecac5840e6c40f971aaab1521952b2503ea48d
-23,New11,一维半导体激光腔的侧带竞争,submission/,original_with_proofs,photonics-required-solver-use.json | q14-stopped-snapshot.json | q14-verifier-start.json,,Original/tasks/New11/tests/test.sh,e07ddece3b997e30fe3927d10cecac5840e6c40f971aaab1521952b2503ea48d
-24,Q33,受注入开放微激光器的模式竞争,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/Q33/tests/test.sh,28777b4a56eb3e6e7aa8d142d091f47a34fb405101731d7544f95ec6df2abeb8
-25,Q34,开放双层激光腔的多模相位扩散,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/Q34/tests/test.sh,28777b4a56eb3e6e7aa8d142d091f47a34fb405101731d7544f95ec6df2abeb8
-26,RP09,微激光的干预式切模,solve.py,isolated_program,,,Original/tasks/RP09/tests/test.sh,bbf84bb928b3f07e95af4511a47a0d02956ed2f9b56a50e59f09cd7b156a3068
-27,B201,固定秩一相干记忆迁移,solve.py,isolated_program,,,Original/tasks/B201/tests/test.sh,bbf84bb928b3f07e95af4511a47a0d02956ed2f9b56a50e59f09cd7b156a3068
-28,Q08,介质光栅 BIC 附近的 Kerr 双稳态,submission/,original_from_files,,,Original/tasks/Q08/tests/test.sh,af12de9abf57cda714f58385af110be2d1d90e83e157b7052619550b815cab29
-29,Q10,光子时间晶体动量带隙,submission/,original_from_files,,,Original/tasks/Q10/tests/test.sh,af12de9abf57cda714f58385af110be2d1d90e83e157b7052619550b815cab29
-30,Q24,开放非周期腔的倍频、双共振与相消对照,submission/,original_with_proofs,photonics-required-solver-use.json | q14-stopped-snapshot.json | q14-verifier-start.json,,Original/tasks/Q24/tests/test.sh,28777b4a56eb3e6e7aa8d142d091f47a34fb405101731d7544f95ec6df2abeb8
-31,H02,浮置电极倍频器调试,solve.py,isolated_program,,,Original/tasks/H02/tests/test.sh,9d56a76812ff4b86ac2f32d64834e0f42c9e14ee36d7a7b3dd68049b4565aabe
-32,H08,恒星活动与行星信号分离,solve.py,isolated_program,,,Original/tasks/H08/tests/test.sh,9d56a76812ff4b86ac2f32d64834e0f42c9e14ee36d7a7b3dd68049b4565aabe
-33,H11,双区渐变光电探测器,solve.py,isolated_program,,,Original/tasks/H11/tests/test.sh,9d56a76812ff4b86ac2f32d64834e0f42c9e14ee36d7a7b3dd68049b4565aabe
-34,G08,七芯光纤大角度测向,submission/,native_files,,,Original/tasks/G08/tests/test.sh,1c18b2e1e61940e45a8ed86b010a57be38b8b5224e13097e921fb191ef9f9694
-35,G14,固定像面的连续变焦显微中继,submission/,native_files,,,Original/tasks/G14/tests/test.sh,7a40d6f69862ff1d86e79ac7d40e9e50a5f70599e1852b8239f43a3a7096054e
-36,G18B,四模链路的多圈再成像,submission/,native_files,,,Original/tasks/G18B/tests/test.sh,caa5cf19e789ade9c61e022a8968d432207b20fcefe890f5030c1af08e23ea14
-37,G19C,双通道布里渊放大器,submission/,native_files,,,Original/tasks/G19C/tests/test.sh,caa5cf19e789ade9c61e022a8968d432207b20fcefe890f5030c1af08e23ea14
-38,G20D,双端锁模与卫星脉冲,submission/,native_files,,,Original/tasks/G20D/tests/test.sh,caa5cf19e789ade9c61e022a8968d432207b20fcefe890f5030c1af08e23ea14
-39,G23H,单像素拉曼组分共存反演,submission/,native_files,,,Original/tasks/G23H/tests/test.sh,caa5cf19e789ade9c61e022a8968d432207b20fcefe890f5030c1af08e23ea14
-40,G24G,同向热循环驱动转子反转,submission/,native_files,,,Original/tasks/G24G/tests/test.sh,caa5cf19e789ade9c61e022a8968d432207b20fcefe890f5030c1af08e23ea14
+1,1,两段介质中的脉冲时延补偿,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/1/tests/test.sh,e07ddece3b997e30fe3927d10cecac5840e6c40f971aaab1521952b2503ea48d
+2,2,有限孔径下的三叶光涡旋结,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/2/tests/test.sh,e07ddece3b997e30fe3927d10cecac5840e6c40f971aaab1521952b2503ea48d
+3,3,无损介电超光栅的反射分束与近场,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/3/tests/test.sh,e07ddece3b997e30fe3927d10cecac5840e6c40f971aaab1521952b2503ea48d
+4,4,无序波导内的宽带能量沉积,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/4/tests/test.sh,d1b5fd8b03f3c8bcb6b80781b03713d3f7c3c94cc79a69dd66bd0712958f8e83
+5,5,χ³ 选择性材料响应与泵浦,solve.py,isolated_program,,,Original/tasks/5/tests/test.sh,bbf84bb928b3f07e95af4511a47a0d02956ed2f9b56a50e59f09cd7b156a3068
+6,6,理想 Weyl 点与拓扑荷,submission/,original_with_proofs,q14-stopped-snapshot.json | q14-verifier-start.json | student-execution-final.json,,Original/tasks/6/tests/test.sh,0b82fcb3a7d824559601464b8610238dfefdf6b8940cf7c767dc142a715abf73
+7,7,形变介质微盘的定向辐射,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/7/tests/test.sh,71d34327d14a1dfdc83caba7b8706d3684f1dc564d5238d50836536db80eb1ac
+8,8,铌酸锂声光隔离器,submission/,original_with_proofs,q14-stopped-snapshot.json | q14-verifier-start.json | student-execution-final.json,new03-method-adjudication.json,Original/tasks/8/tests/test.sh,991c815b22999a514690d446005153854cc7c15c9233d4a5f8ffeefaf5885b5d
+9,9,四端口结点的相干无反射,submission/,original_from_files,,,Original/tasks/9/tests/test.sh,af12de9abf57cda714f58385af110be2d1d90e83e157b7052619550b815cab29
+10,10,单帧三维荧光成像,submission/,camera_or_trace_replay,,,Original/tasks/10/tests/test.sh,f02efdabea8b00390c9624ab91a5f01105c60c0045d570175369fafb1df0a5d9
+11,11,光子晶体拉普拉斯空间滤波,submission/,original_from_files,,,Original/tasks/11/tests/test.sh,4ad4ace02f21b98ef40eca154115e886752577d741667a59106c277b2b3675d0
+12,12,三片式宽视场消色差镜头,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/12/tests/test.sh,3547a8a277290e0018c2dbfd56e34c4c1d604a5ef54ed8dc86274bf0b24e774d
+13,13,未知双复薄片反演,solve.py,isolated_program,,,Original/tasks/13/tests/test.sh,bbf84bb928b3f07e95af4511a47a0d02956ed2f9b56a50e59f09cd7b156a3068
+14,14,连续深度应力扭转,solve.py,isolated_program,,,Original/tasks/14/tests/test.sh,bbf84bb928b3f07e95af4511a47a0d02956ed2f9b56a50e59f09cd7b156a3068
+15,15,介电衍射单元的全 Stokes 测量,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/15/tests/test.sh,28777b4a56eb3e6e7aa8d142d091f47a34fb405101731d7544f95ec6df2abeb8
+16,16,狄拉克涡旋光纤的单偏振芯模,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/16/tests/test.sh,28777b4a56eb3e6e7aa8d142d091f47a34fb405101731d7544f95ec6df2abeb8
+17,17,两路数据的非线性光纤传输,submission/,original_from_files,,,Original/tasks/17/tests/test.sh,267a35b9a42d75f925296b221d2c6c447e0f42e2b102c0828061bf6fb21cfeaf
+18,18,光纤上的分布式应变测量,submission/,camera_or_trace_replay,,,Original/tasks/18/tests/test.sh,f02efdabea8b00390c9624ab91a5f01105c60c0045d570175369fafb1df0a5d9
+19,19,模式选择性光子灯笼,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/19/tests/test.sh,296c5953ff75d212b84f081fd93f09e9a2c95081c59f16efdc134640e6eb939d
+20,20,十二模光纤链路的宽带群时延补偿,submission/,original_from_files,,,Original/tasks/20/tests/test.sh,28777b4a56eb3e6e7aa8d142d091f47a34fb405101731d7544f95ec6df2abeb8
+21,21,半导体激光阵列的基超模选择,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/21/tests/test.sh,e07ddece3b997e30fe3927d10cecac5840e6c40f971aaab1521952b2503ea48d
+22,22,跨多个共振的激光锁定,submission/,original_with_proofs,photonics-required-solver-use.json | q14-stopped-snapshot.json | q14-verifier-start.json,,Original/tasks/22/tests/test.sh,e07ddece3b997e30fe3927d10cecac5840e6c40f971aaab1521952b2503ea48d
+23,23,一维半导体激光腔的侧带竞争,submission/,original_with_proofs,photonics-required-solver-use.json | q14-stopped-snapshot.json | q14-verifier-start.json,,Original/tasks/23/tests/test.sh,e07ddece3b997e30fe3927d10cecac5840e6c40f971aaab1521952b2503ea48d
+24,24,受注入开放微激光器的模式竞争,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/24/tests/test.sh,28777b4a56eb3e6e7aa8d142d091f47a34fb405101731d7544f95ec6df2abeb8
+25,25,开放双层激光腔的多模相位扩散,submission/,original_with_proofs,photonics-required-solver-use.json,,Original/tasks/25/tests/test.sh,28777b4a56eb3e6e7aa8d142d091f47a34fb405101731d7544f95ec6df2abeb8
+26,26,微激光的干预式切模,solve.py,isolated_program,,,Original/tasks/26/tests/test.sh,bbf84bb928b3f07e95af4511a47a0d02956ed2f9b56a50e59f09cd7b156a3068
+27,27,固定秩一相干记忆迁移,solve.py,isolated_program,,,Original/tasks/27/tests/test.sh,bbf84bb928b3f07e95af4511a47a0d02956ed2f9b56a50e59f09cd7b156a3068
+28,28,介质光栅 BIC 附近的 Kerr 双稳态,submission/,original_from_files,,,Original/tasks/28/tests/test.sh,af12de9abf57cda714f58385af110be2d1d90e83e157b7052619550b815cab29
+29,29,光子时间晶体动量带隙,submission/,original_from_files,,,Original/tasks/29/tests/test.sh,af12de9abf57cda714f58385af110be2d1d90e83e157b7052619550b815cab29
+30,30,开放非周期腔的倍频、双共振与相消对照,submission/,original_with_proofs,photonics-required-solver-use.json | q14-stopped-snapshot.json | q14-verifier-start.json,,Original/tasks/30/tests/test.sh,28777b4a56eb3e6e7aa8d142d091f47a34fb405101731d7544f95ec6df2abeb8
+31,31,浮置电极倍频器调试,solve.py,isolated_program,,,Original/tasks/31/tests/test.sh,9d56a76812ff4b86ac2f32d64834e0f42c9e14ee36d7a7b3dd68049b4565aabe
+32,32,恒星活动与行星信号分离,solve.py,isolated_program,,,Original/tasks/32/tests/test.sh,9d56a76812ff4b86ac2f32d64834e0f42c9e14ee36d7a7b3dd68049b4565aabe
+33,33,双区渐变光电探测器,solve.py,isolated_program,,,Original/tasks/33/tests/test.sh,9d56a76812ff4b86ac2f32d64834e0f42c9e14ee36d7a7b3dd68049b4565aabe
+34,34,七芯光纤大角度测向,submission/,native_files,,,Original/tasks/34/tests/test.sh,1c18b2e1e61940e45a8ed86b010a57be38b8b5224e13097e921fb191ef9f9694
+35,35,固定像面的连续变焦显微中继,submission/,native_files,,,Original/tasks/35/tests/test.sh,7a40d6f69862ff1d86e79ac7d40e9e50a5f70599e1852b8239f43a3a7096054e
+36,36,四模链路的多圈再成像,submission/,native_files,,,Original/tasks/36/tests/test.sh,caa5cf19e789ade9c61e022a8968d432207b20fcefe890f5030c1af08e23ea14
+37,37,双通道布里渊放大器,submission/,native_files,,,Original/tasks/37/tests/test.sh,caa5cf19e789ade9c61e022a8968d432207b20fcefe890f5030c1af08e23ea14
+38,38,双端锁模与卫星脉冲,submission/,native_files,,,Original/tasks/38/tests/test.sh,caa5cf19e789ade9c61e022a8968d432207b20fcefe890f5030c1af08e23ea14
+39,39,单像素拉曼组分共存反演,submission/,native_files,,,Original/tasks/39/tests/test.sh,caa5cf19e789ade9c61e022a8968d432207b20fcefe890f5030c1af08e23ea14
+40,40,同向热循环驱动转子反转,submission/,native_files,,,Original/tasks/40/tests/test.sh,caa5cf19e789ade9c61e022a8968d432207b20fcefe890f5030c1af08e23ea14

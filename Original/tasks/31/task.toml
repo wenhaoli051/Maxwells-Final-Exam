@@ -1,0 +1,47 @@
+schema_version = "1.4"
+artifacts = ["/app/output/solve.py"]
+
+[task]
+name = "optics40-original/31"
+description = "Commission a continuous-wave frequency doubler with a floating electrode array"
+authors = []
+keywords = ["optics","physical-inference","transfer"]
+
+[metadata]
+status = "blind-pilot-candidate"
+tags = ["optics","numerical-modeling","experimental-inference"]
+domain = "physical-sciences"
+field = "physics"
+subfield = "classical-optics"
+expert_time_status = "pending-human-estimate"
+author_name = ""
+author_email = ""
+author_organization = ""
+author_profile = ""
+relevant_experience = ""
+conflicts_of_interest = ""
+
+[agent]
+timeout_sec = 10800.0
+user = "agent"
+
+[environment]
+build_timeout_sec = 1200.0
+network_mode = "no-network"
+cpus = 8
+memory_mb = 16384
+storage_mb = 4096
+gpus = 0
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+user = "root"
+
+[verifier.environment]
+build_timeout_sec = 1200.0
+network_mode = "no-network"
+cpus = 1
+memory_mb = 4096
+storage_mb = 1024
+gpus = 0

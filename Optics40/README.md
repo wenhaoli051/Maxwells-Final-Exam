@@ -8,19 +8,19 @@
 
 ## 从一道题开始
 
-以 [Q30 模式选择性光子灯笼](tasks/Q30/instruction.md) 为例。题目要求同时考虑多个输入模式、相干叠加以及锥段缩短后的变化。用户可在 NGSolve 环境里建立模型，导出自己的答卷。
+以 [第 19 题「模式选择性光子灯笼」](tasks/19/instruction.md) 为例。题目要求同时考虑多个输入模式、相干叠加以及锥段缩短后的变化。用户可在 NGSolve 环境里建立模型，导出自己的答卷。
 
-已有 Harbor 的 Linux x86_64 主机，另备同一版本的公共科学环境附件 `Optics40_Public_Runtime_R2.tar`，放在仓库上一级目录。在仓库根目录执行以下命令。
+请在已安装 Harbor 的 Linux x86_64 主机上准备配套的公共科学环境附件 `Optics40_Public_Runtime_R2.tar`，放在仓库上一级目录。在 `Optics40/` 目录下执行以下命令。
 
 ~~~bash
 python3.12 -B install.py ../../Optics40_Public_Runtime_R2.tar
-python3.12 -B lab.py smoke Q30
-python3.12 -B lab.py demo Q30 --out ../optics40-trials
+python3.12 -B lab.py smoke 19
+python3.12 -B lab.py demo 19 --out ../optics40-trials
 ~~~
 
 最后一条命令让 Harbor 在隔离容器内执行一个小型数值算例，保存示例文件并核对归档。三条命令均不调用模型。[运行指南](RUN.md) 还包括批量自检、运行自己的程序和对接已有的 Harbor agent。
 
-**如何理解输出**　公开运行器返回的 `submission_present` 只表示是否发现非空交卷文件。即使示例返回 1，也不能推断该题答对。答卷封存后，在独立环境执行 [grade.py](../README.md) 取得原评分器的结果。部分题还需可信宿主的运行记录。
+**如何理解输出**　公开运行器返回的 `submission_present` 只表示是否发现非空交卷文件。即使示例返回 1，也不能推断该题答对。答卷封存后，在独立环境执行 [grade.py](../grade.py) 取得原评分器的结果。部分题还需可信宿主的运行记录。
 
 ## 评测结果
 
@@ -41,7 +41,7 @@ python3.12 -B lab.py demo Q30 --out ../optics40-trials
 
 ![10 个模型在各题上的结果。暗红实心圆表示通过，灰色空心圆表示未通过。](results/matrix.svg)
 
-矩阵按[任务目录](CATALOG.md)中的 01–40 编号排列。每行对应一个模型，最下方一行列出每道题有多少个模型通过。
+矩阵按[任务目录](CATALOG.md)中的 1–40 题顺序排列。每行对应一个模型，最下方一行列出每道题有多少个模型通过。
 
 `effective_score` 是正式计分字段。原生结果和必要的复核说明保存在同一行。选题过程参考过模型表现，各模型使用的工具框架也有差异，结果仅描述这组测试。21 次没有留下答卷文件，另有 3 次文件未交齐。读者可在 [统计口径](PROTOCOL.md) 中核对计分及缺失情况。
 
@@ -60,5 +60,5 @@ python -B evaluation/verify_verdicts.py
 
 ## English quick start
 
-Optics40 contains 40 research tasks and 400 selected evaluations. Use [the catalogue](CATALOG.md) to open an instruction and its inputs. Run the four commands above to reproduce the tables offline. To run a task, use Harbor 0.24.0 and the matching public science runtime archive, then follow [the setup guide](RUN.md). The public lab exports submissions and tests the delivery pipeline. Run the separate verifier via ../grade.py. Some tasks require original host-side execution evidence. Only `effective_score` in the published trial table counts toward the reported results.
+Optics40 contains 40 research tasks and 400 selected evaluations. Use [the catalogue](CATALOG.md) to open an instruction and its inputs. Run the four commands above to reproduce the tables offline. To run a task, use Harbor 0.24.0 and the matching public science runtime archive, then follow [the setup guide](RUN.md). The public lab exports submissions and tests the delivery pipeline. Run the separate verifier via [grade.py](../grade.py). Some tasks require original host-side execution evidence. Only `effective_score` in the published trial table counts toward the reported results.
 

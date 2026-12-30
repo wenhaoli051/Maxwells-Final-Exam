@@ -35,8 +35,8 @@ def main():
         call('Optics40/lab.py','smoke','all','--jobs','2')
         call('grade.py','all','--prepare')
     def test(out):
-        print('Testing the full live path with an intentionally weak Q14 lens. The expected reward is 0.',flush=True)
-        call('run.py','Q14','--agent','optics_hooks:LensCheck','--out',out)
+        print('Testing the full live path with an intentionally weak lens for task 12. The expected reward is 0.',flush=True)
+        call('run.py','12','--agent','optics_hooks:LensCheck','--out',out)
         status=json.loads((out/'status.json').read_bytes())
         r=json.loads((out/'score/logs/verifier/grading.json').read_bytes())
         require(status.get('complete') and status.get('record_check')=='verified' and status.get('reward')==0 and

@@ -1,7 +1,7 @@
 """Issue local solver evidence while the agent is running. Never run a submission on the host.
 
 The command, solver identity, output names and evidence fields are per-task constants.
-Only the final candidate (plus New06's study) crosses into a fresh solver container.
+Only the final candidate (plus the study for task 16) crosses into a fresh solver container.
 """
 from pathlib import Path
 import hashlib
@@ -300,7 +300,7 @@ class Solver:
 
     def _read(self, stream):
         names = [self.plan['artifact']]
-        if self.question == 'New06':
+        if self.question == '16':
             names.append('study.json')
         _capture(self._exec(READ,str(INPUT_MAX),*names), sp.DEVNULL,stream,(INPUT_MAX+8)*len(names),15)
         stream.seek(0)
@@ -355,9 +355,9 @@ class Solver:
                         self._record(inputs,state,exit=result['exit'],detail=result['detail'])
                         return {'status':'simulation_failed','exit_code':result['exit'],'detail':result['detail']}
                     m = result['result']
-                    if self.question=='New06':
+                    if self.question=='16':
                         need(m['execution_mode']=='fresh_structure_solve' and m['study_sha256']==inputs['study.json'],
-                             'Fresh New06 study required')
+                             'Fresh study required for task 16')
                     outputs = _summarize_outputs(self.plan,m,out,result['sizes'])
                     record = dict(origin=ORIGIN,question=self.question,solver_image=self.image,
                                   source_container=self.cid,inputs=inputs,outputs=outputs,

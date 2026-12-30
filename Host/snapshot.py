@@ -18,9 +18,9 @@ import sys
 import tarfile
 import tempfile
 
-SOLVER = frozenset("New01 New02 New06 New09 New10 New11 Q11 Q14 Q16 Q24 Q27 Q30 Q33 Q34 Q35".split())
-PROJECT = frozenset(("Q01", "New03"))
-NEED_SNAPSHOT = PROJECT | {"Q24", "New10", "New11"}
+SOLVER = frozenset("1 2 16 21 22 23 3 12 15 30 4 19 24 25 7".split())
+PROJECT = frozenset(("6", "8"))
+NEED_SNAPSHOT = PROJECT | {"30", "22", "23"}
 LIVE = SOLVER | PROJECT
 SNAP = "trusted_submission_snapshot.json"
 START = "trusted_verifier_start.json"

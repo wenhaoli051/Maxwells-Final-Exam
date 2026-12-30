@@ -6,7 +6,8 @@ def need(cond,msg):
 def sha(p):
  with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def score(q,src,dest,root,image):
- g=q.startswith('G')
+ mode=json.loads((root/'native.json').read_bytes())[q]['route']
+ g=mode=='mounted'
  task=root/'tasks'/q
  cfg=tomllib.loads((task/'task.toml').read_text())
  name='o40r4-'+uuid.uuid4().hex[:16]
@@ -39,7 +40,7 @@ def score(q,src,dest,root,image):
  else:
   cmd+=['--tmpfs','/opt/replay-root/work:rw,nosuid,nodev,noexec,size=32m,mode=0711']
   tests=task/'tests';mount(tests,'/tests')
-  marker='.optics-v1-verifier' if q.startswith('H') else '.rp01-verifier'
+  marker='.optics-v1-verifier' if mode=='optics' else '.rp01-verifier'
   need((tests/marker).is_file(),'Missing verifier marker')
   launch='exec /bin/sh /tests/test.sh'
  cmd+=['--entrypoint','/bin/sh',ident,'-c',launch]

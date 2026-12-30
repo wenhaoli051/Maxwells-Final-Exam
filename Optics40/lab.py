@@ -43,19 +43,19 @@ def smoke(q):
           'assert root.is_dir() and any(root.rglob("*")) and not os.access(root,os.W_OK)',
           'assert os.access('+repr(r['output'])+',os.W_OK)',
           'assert not any(pathlib.Path(p).exists()for p in ("/tests","/solution","/app/tests","/app/solution"))']
-    if 'Meep' in r['tools'] and q not in ('Q01','New03'):code.append('import meep')
-    if 'NGSolve' in r['tools'] and q!='New06':code.append('import ngsolve,netgen')
-    if q in ('Q01','New03'):code+=['import subprocess','subprocess.run(["/opt/em-suite/bin/em-fdtd-python","-B","-c","import meep"],check=True)']
-    if q=='New06':code+=['import subprocess','subprocess.run(["/opt/em-suite/bin/em-fem-python","-B","-c","import ngsolve"],check=True)']
-    if q=='New03':code+=['import jsonschema']
-    if q in ('Q14','G14'):code+=['import optiland,rayoptics']
-    if q in ('Q33','Q34'):code+=['assert shutil.which("maxwell-bloch")']
-    if q=='Q01':code+=['assert shutil.which("q01-python") and shutil.which("em-mpb")']
-    if q=='Q16':code+=['assert shutil.which("em-s4")']
-    if q=='New10':code+=['assert shutil.which("g++")']
-    if q=='B207':code+=['import optics_math,collection_tools']
-    if q=='B204':code+=['import public_io']
-    if q=='RP06':code+=['import sheet_forward']
+    if 'Meep' in r['tools'] and q not in ('6','8'):code.append('import meep')
+    if 'NGSolve' in r['tools'] and q!='16':code.append('import ngsolve,netgen')
+    if q in ('6','8'):code+=['import subprocess','subprocess.run(["/opt/em-suite/bin/em-fdtd-python","-B","-c","import meep"],check=True)']
+    if q=='16':code+=['import subprocess','subprocess.run(["/opt/em-suite/bin/em-fem-python","-B","-c","import ngsolve"],check=True)']
+    if q=='8':code+=['import jsonschema']
+    if q in ('12','35'):code+=['import optiland,rayoptics']
+    if q in ('24','25'):code+=['assert shutil.which("maxwell-bloch")']
+    if q=='6':code+=['assert shutil.which("q01-python") and shutil.which("em-mpb")']
+    if q=='15':code+=['assert shutil.which("em-s4")']
+    if q=='22':code+=['assert shutil.which("g++")']
+    if q=='14':code+=['import optics_math,collection_tools']
+    if q=='5':code+=['import public_io']
+    if q=='13':code+=['import sheet_forward']
     code+=['print("PUBLIC_RUNTIME_READY")']
     p=sp.run(container(q,['run','--rm'])+[im,'optics-python','-B','-c','\n'.join(code)],stdout=sp.PIPE,stderr=sp.STDOUT,text=True)
     if p.returncode or 'PUBLIC_RUNTIME_READY' not in p.stdout:raise RuntimeError(p.stdout[-1100:])

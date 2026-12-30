@@ -92,7 +92,7 @@ def proof_data(args,q,v,src,public,work,image):
         rows=freeze(src,stopped,plain=True)
         receipt=bundle/'q14-stopped-snapshot.json'
         dump(receipt,dict(snapshot_origin='offline-replay-of-frozen-input',host_artifact_path=str(stopped),artifact_entries=rows,post_collection_agent_state=dict(Running=False)))
-        if q=='New04':
+        if q=='10':
             host=load_host(q,'camera_replay_host',work)
             host.PUBLIC=public
             host.IMAGE=image
@@ -139,13 +139,13 @@ def execute(args,q,v,src,tests,public,bundle,out,image):
     mem=str(v['memory_mb'])+'m'
     cmd=['docker','run','--rm','--pull=never','--name',name,'--network','none','--read-only','--user','0:0','--cap-drop','ALL',
          '--security-opt','no-new-privileges','--cpus',str(v['cpus']),'--memory',mem,'--memory-swap',mem,'--pids-limit','512',
-         '--tmpfs',('/tmp:rw,exec,nosuid,nodev,size=2048m,mode=1777' if q=='New10' else '/tmp:rw,nosuid,nodev,size=2048m,mode=1777'),'--tmpfs','/run:rw,nosuid,nodev,size=256m,mode=0700',
+         '--tmpfs',('/tmp:rw,exec,nosuid,nodev,size=2048m,mode=1777' if q=='22' else '/tmp:rw,nosuid,nodev,size=2048m,mode=1777'),'--tmpfs','/run:rw,nosuid,nodev,size=256m,mode=0700',
          '--shm-size','512m','--tmpfs','/tests:rw,nosuid,nodev,size=512m,mode=0755','--workdir','/app','-e','HOME=/tmp','-e','PYTHONDONTWRITEBYTECODE=1','-e','OMP_NUM_THREADS=1','-e','OPENBLAS_NUM_THREADS=1','-e','MKL_NUM_THREADS=1']
-    # Q01's trusted verifier temporarily owns the dedicated log directory and
+    # The trusted verifier for task 6 temporarily owns the dedicated log directory and
     # returns the output files to the host caller. All inputs remain read-only.
-    if q=='Q01':
+    if q=='6':
         cmd+=['--cap-add','CHOWN']
-    if q in ('Q27','Q30','Q35') and os.environ.get('OPTICS40_CPUSET'):
+    if q in ('4','19','7') and os.environ.get('OPTICS40_CPUSET'):
         cpus=os.environ['OPTICS40_CPUSET']
         need(re.fullmatch(r'[0-9]+(?:,[0-9]+){5}',cpus) and len(set(map(int,cpus.split(','))))==6,'Choose six distinct logical CPU numbers')
         cmd+=['--cpuset-cpus',cpus]
@@ -160,7 +160,7 @@ def execute(args,q,v,src,tests,public,bundle,out,image):
     try:
         with (out/'stdout.txt').open('xb')as stdout,(out/'stderr.txt').open('xb')as stderr:
             if args.live_trial:
-                if q=='Q01':cmd[cmd.index('--pids-limit')+1]='4096'
+                if q=='6':cmd[cmd.index('--pids-limit')+1]='4096'
                 import snapshot
                 status=snapshot.live_verify(args,q,cmd,src,bundle,image,v['timeout'],stdout,stderr)
             else:
@@ -179,9 +179,9 @@ SOURCES={'em':'145311be68346b8777d2e7d1177db5e9cf6c54b7a31fb4cbd9d18a0724c2100a'
          'lens':'a9a456795281b7a9572189dd520e2d9b2941cb89b196ea4ea4134f109cb77950'}
 
 def recipe(q):
-    f='lens' if q=='Q14' else 'em'
-    mode='tenq' if q in ('Q05','Q08','Q09','Q10') else q.lower() if q in ('Q01','New03') else f
-    if q in ('Q33','Q34'):mode='maxwell-bloch'
+    f='lens' if q=='12' else 'em'
+    mode='tenq' if q in ('11','28','9','29') else {'6':'q01','8':'new03'}.get(q,f)
+    if q in ('24','25'):mode='maxwell-bloch'
     source=SOURCES[f]
     ref='optics40-public/'+f+':r2-'+source[:12]
     prefix='/opt/q14/bin' if f=='lens' else '/opt/em-suite/bin'
@@ -224,7 +224,7 @@ def prepare(q,result):
         existing=sp.run(['docker','image','inspect',tag],capture_output=True,timeout=30)
         if existing.returncode:
             with tempfile.TemporaryDirectory()as ctx:
-                if q in ('Q33','Q34'):
+                if q in ('24','25'):
                     source_file=BASE.parent/'tasks'/q/'environment/public/maxwell_bloch.cpp'
                     need(sha(source_file)=='ee0f5cc0082b139f8b199e584757985c9bbf5a190b42af49aad084aeeb3b2114','Unexpected Maxwell-Bloch source')
                     shutil.copyfile(source_file,Path(ctx)/'maxwell_bloch.cpp')
@@ -251,7 +251,7 @@ def configure_local_camera(tests,image,result):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('id',choices=sorted(PROFILES))
+    p.add_argument('id',choices=sorted(PROFILES,key=int))
     p.add_argument('--submission',type=Path)
     p.add_argument('--out',type=Path)
     p.add_argument('--live-trial',type=Path,help='New trusted host trial. Set only by the live operator before the first verification')
@@ -310,7 +310,7 @@ def main():
                     if q in snapshot.SOLVER:
                         import solver
                         solver.bind_local(tests,bundle,result)
-                    if q=='Q01':
+                    if q=='6':
                         import project
                         project.bind_q01(tests,bundle,result)
                 result['exit'],result['reward']=execute(args,q,v,src,tests,public,bundle,out,image)

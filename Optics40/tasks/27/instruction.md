@@ -1,0 +1,3 @@
+# Task 27 · Passive material memory
+
+Identify or otherwise use the passive material memory observations to design one shared readout command for two publicly prepared standing memory states. Read /app/input/SPEC.md and interface_contract.json. Save /app/output/solve.py;one stage design,reply exactly knots,command. Functional two-input complex-field transfer is scored,no parameter/order matching or required method. Solve limit: 10,800 seconds, 8 CPUs, 16 GiB, 0 GPUs;isolated replay240seconds2GiB per specimen. Calibration-validation development task: the shared operator-error limit is0.1911; four fixed author-calibration instances, public cold reference incomplete. All physical/safety/runtime limits remain unchanged.

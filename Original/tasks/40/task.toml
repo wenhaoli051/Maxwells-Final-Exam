@@ -1,0 +1,23 @@
+schema_version = "1.4"
+artifacts = [{ source = "/app/submission", destination = "submission" }]
+
+[task]
+name = "optics40-original/40"
+version = "r616"
+
+[agent]
+timeout_sec = 10800
+user = "65534"
+
+[environment]
+docker_image = "optics-gbench-g24g:r616"
+cpus = 8
+memory_mb = 16384
+gpus = 0
+network_mode = "no-network"
+workdir = "/app/submission"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 12600
+user = "root"

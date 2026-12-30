@@ -20,6 +20,7 @@ def check():
     for base in (ORIG,LAB/'tasks'):
         for p in base.rglob('*'):
             require(not p.is_symlink() and (p.is_dir() or p.relative_to(ROOT).as_posix() in expected),'Unexpected build input '+str(p))
+    require(list(CASES)==[str(i) for i in range(1,41)] and all(row['number']==q for q,row in CASES.items()),'Invalid task numbering')
     require(len(CASES)==40 and len(NATIVE)==15 and len(CUSTOM)==25 and (set(CUSTOM)|set(NATIVE))==set(CASES),'Question manifest mismatch')
     for q in CASES:require((ORIG/'tasks'/q/'tests/test.sh').is_file(),'Missing verifier '+q)
     print('Verified 40 original test directories and',len(lines),'files',flush=True)
@@ -39,7 +40,7 @@ def unpack(src,dst):
 def build_native(q):
     cfg=NATIVE[q]
     image=cfg['image']
-    if q.startswith('G'):
+    if cfg['route']=='mounted':
         sp.run([sys.executable,'-B',str(LAB/'lab.py'),'build',q],check=True)
         return image
     base=CASES[q]['base']

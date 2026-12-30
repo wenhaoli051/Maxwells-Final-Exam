@@ -1,6 +1,6 @@
 # 公共科学环境 R2
 
-使用 [运行指南](RUN.md) 安装。运行环境是与本仓库版本配套的独立附件，下载代码 ZIP 后还需要取得下面的 TAR 文件。阅读题面及重算成绩表可省略该附件。
+使用 [运行指南](RUN.md) 安装。[离线安装包](https://github.com/wenhaoli051/Maxwells-Final-Exam/releases/download/v5.2/Optics40_Harbor_Offline_R5_2.zip)已包含下列 TAR 文件。使用 Git 仓库或源码 ZIP 时，请另备同一份 TAR 文件。阅读题面及重算成绩表可省略该附件。
 
 | 文件 | 平台 | 字节数 |
 |---|---|---:|

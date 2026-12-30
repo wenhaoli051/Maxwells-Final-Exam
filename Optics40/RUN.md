@@ -20,12 +20,12 @@ python3.12 -B install.py ../../Optics40_Public_Runtime_R2.tar
 
 ## 2. 单题和全量自检
 
-以下命令在仓库根目录执行。首次运行一个题号会在本地离线构建它的求解镜像。按 [编号与题号](CATALOG.md) 选题，例如第 19 题用 Q30。所有 ID 都区分大小写。
+以下命令继续在 `Optics40/` 目录下执行。首次运行时会在本地离线构建该题的求解镜像。请使用[任务目录](CATALOG.md)中的题号（1 至 40），例如下面的第 19 题。
 
 ~~~bash
-python3.12 -B lab.py smoke Q30
-python3.12 -B lab.py nop Q30 --out ../optics40-trials
-python3.12 -B lab.py demo Q30 --out ../optics40-trials
+python3.12 -B lab.py smoke 19
+python3.12 -B lab.py nop 19 --out ../optics40-trials
+python3.12 -B lab.py demo 19 --out ../optics40-trials
 ~~~
 
 | 命令 | 核对的内容 |
@@ -36,7 +36,7 @@ python3.12 -B lab.py demo Q30 --out ../optics40-trials
 
 `verifier/public_status.json` 中的 `scientific_score` 始终为空。交卷检查只看输出目录中是否有非空普通文件，无法判断内容正确性。演示代理只运行固定示例，不会解题。每次试跑均使用独立的试次目录。
 
-在有足够 CPU、内存和磁盘的主机上，可将单题名称改为 all。默认按顺序执行。
+在有足够 CPU、内存和磁盘的主机上，可将题号改为 `all`。默认按顺序执行。
 
 ~~~bash
 python3.12 -B lab.py smoke all --jobs 2
@@ -49,16 +49,16 @@ python3.12 -B lab.py demo all --out ../demo-trials
 准备一个 UTF-8、LF 换行的 Bash 文件。执行时程序从标准输入传入隔离容器，容器看不到本机仓库和同级文件。可在脚本中用 here-document 创建所需的程序文件。`optics-python` 指向本题的默认科学解释器，多工具任务按题面指定的路径选择程序。示例只用于检查打包，请用自己的解法替换。
 
 ~~~bash
-python3.12 -B lab.py run Q30 --script examples/probe.sh --out ../q30-example.tar
-tar -tf ../q30-example.tar
+python3.12 -B lab.py run 19 --script examples/probe.sh --out ../19-example.tar
+tar -tf ../19-example.tar
 ~~~
 
 命名一个尚不存在的输出文件。直接运行的本地脚本使用 Docker，最多 3 小时、8 核、16 GiB、无 GPU、无外网。它会将容器内输出目录打成 TAR。请把他人生成的答卷视为不受信任的数据，不要在宿主机直接执行或无检查解压。
 
 | 题目 | 输入 | 输出 |
 |---|---|---|
-| B、RP、H 系列 | /app/input | /app/output |
-| Q01 | /app/q01/public | /app/submission |
+| 5、13、14、26、27、31、32、33 | /app/input | /app/output |
+| 6 | /app/q01/public | /app/submission |
 | 其他 | /app/public | /app/submission |
 
 ## 4. 接入自己的 Harbor agent
@@ -66,15 +66,15 @@ tar -tf ../q30-example.tar
 先为目标题构建求解镜像。下例依赖接收方已安装的外部代理，AGENT 为注册名或 `module.path:ClassName`，MODEL 为自己的模型 ID。请事先在宿主侧为代理配置服务、授权、用量限制及日志策略。执行该例可能产生费用。
 
 ~~~bash
-python3.12 -B lab.py build Q30
-harbor trial start --path tasks/Q30 --agent "${AGENT:?set AGENT}" --model "${MODEL:?set MODEL}" --env docker --no-force-build --delete --trials-dir ../model-trials
+python3.12 -B lab.py build 19
+harbor trial start --path tasks/19 --agent "${AGENT:?set AGENT}" --model "${MODEL:?set MODEL}" --env docker --no-force-build --delete --trials-dir ../model-trials
 ~~~
 
 容器不联网。外部代理须在宿主侧与模型通信，并通过 Harbor 与题目容器交互。依赖在容器内联网安装工具或直连 API 的代理需要适配。不要把凭据、结果表或整个仓库挂进答题容器。标准模型限额为累计输入与输出 4500 万 token，须由代理或服务端计量。公开包不提供真实账户、托管中继或统一的收费模型控制器。
 
 ## 5. 科学验收范围
 
-所有题目都可启动公开求解环境。公开题面有时会提及正式评测系统的动态工况、调用接口或独立评分步骤。比如 B204 的隐蔽器件、New04 的相机复算和 New08 的盲测采集数据由同包的独立评分区使用。Q01、New03 等还需要运行时的受信执行记录。练习输出不包含这类认证。
+所有题目都可启动公开求解环境。公开题面有时会提及正式评测系统的动态工况、调用接口或独立评分步骤。比如第 5 题的隐蔽器件、第 10 题的相机复算和第 18 题的盲测采集数据由同包的独立评分区使用。另有 [17 道题](../Original/Photonics31/PROOFS.md)需要运行时的受信执行记录，其中第 6、8 题要求项目执行记录。练习输出不包含这类认证。
 
 本包支持试用求解环境、构建代码、保存交卷、复算已公布的统计。正式评测需在受信端按对应任务流程运行，不能把示例交卷的文件存在标记当作模型通过，也不能事后补签受信执行证据。参阅 [评分说明](SCORING.md) 与 [统计口径](PROTOCOL.md)。
 

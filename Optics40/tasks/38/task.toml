@@ -1,0 +1,24 @@
+schema_version = "1.4"
+artifacts = [{source = "/app/submission", destination = "submission"}]
+
+[task]
+name = "optics40-public/38"
+version = "2"
+description = "Public exercise. The submission check reports file presence only."
+
+[agent]
+timeout_sec = 10800
+user = "65534"
+
+[environment]
+docker_image = "optics40-lab/38:r2-67aa758f810c"
+cpus = 8
+memory_mb = 16384
+gpus = 0
+network_mode = "no-network"
+workdir = "/app/submission"
+
+[verifier]
+environment_mode = "shared"
+timeout_sec = 120
+user = "root"

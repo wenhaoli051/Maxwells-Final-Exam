@@ -1,6 +1,7 @@
 """Rebuild the published matrix from the trial table using only the standard library."""
 
 import csv
+import re
 import sys
 from html import escape
 from pathlib import Path
@@ -21,8 +22,9 @@ def draw():
     questions = [r['question'] for r in tasks]
     trials = records('trials')
     scores = {(r['model_key'], r['question']): int(r['effective_score']) for r in trials}
-    if (len(models) != 10 or len(set(questions)) != 40 or len(trials) != 400
-            or [t['number'] for t in tasks] != [f'{j:02}' for j in range(1, 41)]
+    if (len(models) != 10 or len(trials) != 400
+            or questions != [str(j) for j in range(1, 41)]
+            or any(r['number'] != r['question'] for r in tasks + trials)
             or set(scores) != {(m, q) for m in models for q in questions}
             or not set(scores.values()) <= {0, 1}):
         raise ValueError('Expected exactly one binary result per model and task')
@@ -38,8 +40,8 @@ def draw():
     total = sum(columns)
     summary = f'Overall, {total} of 400 evaluations passed ({total / 4:.2f}%). {labels}'
     slot = '<!-- Passes by task: ' + ' '.join(map(str, columns)) + ' -->'
-    ids = [f'id="Task_{j:02}__x2F__{q}"' for j, q in enumerate(questions, 1)]
-    if frame.count(slot) != 1 or summary not in frame or not all(key in frame for key in ids):
+    ids = re.findall(r'id="Task_([0-9]+)"', frame)
+    if frame.count(slot) != 1 or summary not in frame or ids != questions:
         raise ValueError('The printed labels or totals differ from the data. Refresh the layout.')
 
     lines = ['<g id="Individual_scores">']
@@ -50,9 +52,9 @@ def draw():
         for j, q in enumerate(questions):
             x = 293 + 21.8 * j + 8 * (j // 5)
             score = scores[model, q]
-            ident = f'M{i+1:02}_x5F_T{j+1:02}_x5F_S{score}'
+            ident = f'M{i+1:02}_x5F_T{q}_x5F_S{score}'
             verdict = 'Passed' if score else 'Did not pass'
-            title = f'{name} / Task {j+1:02} ({escape(q)}) / {verdict}'
+            title = f'{name} / Task {q} / {verdict}'
             if score:
                 style = 'fill="#883629"'
                 radius = '7.76'

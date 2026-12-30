@@ -1,4 +1,4 @@
-"""Run Q01/New03 projects inside the original resource-bound solver.
+"""Run projects for tasks 6 and 8 inside the original resource-bound solver.
 The frozen source runner, stage and stopped binding follow the benchmark's
 student execution protocol. A trusted host creates Project before the trial,
 owns its files throughout, and finalizes after the whole container stops.
@@ -493,8 +493,8 @@ class Project:
     """Host-owned single-trial registry. deadline is an absolute Unix timestamp."""
 
     def __init__(self,question,trial,cid,image_id,deadline):
-        if question not in ("Q01","New03") or not HEX.fullmatch(cid) or not re.fullmatch("sha256:[0-9a-f]{64}",image_id):
-            raise VerificationFault("ExpectedQ01OrNew03WithDockerIds")
+        if question not in ("6","8") or not HEX.fullmatch(cid) or not re.fullmatch("sha256:[0-9a-f]{64}",image_id):
+            raise VerificationFault("ExpectedTask6Or8WithDockerIds")
         self.root = Path(trial).resolve(strict=True)
         if not self.root.is_dir() or Path(trial).is_symlink():
             raise VerificationFault("PrivateTrialDirectoryRequired")
@@ -502,10 +502,10 @@ class Project:
         if not math.isfinite(self.deadline) or self.deadline <= time.monotonic():
             raise VerificationFault("NoExecutionWindow")
         self.lock = threading.Lock()
-        self.geometry_path = "design.json" if question=="New03" else None
+        self.geometry_path = "design.json" if question=="8" else None
         fem,fdtd = "/opt/em-suite/bin/em-fem-python","/opt/em-suite/bin/em-fdtd-python"
         probes = [(fem,("ngsolve","netgen"))]
-        if question=="New03":
+        if question=="8":
             probes.append((fdtd,("meep","numpy")))
         profile = Profile(expected_image=image_id,interpreters=(fem,fdtd),software_probes=tuple(probes))
         self.runner = HarborMainRunner(cid,self.root,profile)
@@ -739,7 +739,7 @@ def finalize(trial,snapshot_path,question):
         raise VerificationFault("StoppedSnapshotPathMismatch")
     snap=json.loads(snapshot_path.read_bytes())
     opened=json.loads((trial/'trusted_project_open.json').read_bytes())
-    if (question not in ('Q01','New03') or opened.get('question')!=question
+    if (question not in ('6','8') or opened.get('question')!=question
         or opened.get('schema')!='project-open-v1' or opened.get('recorder_sha256')!=sha(__file__)
         or opened.get('trial_name')!=trial.name or snap.get('trial_name')!=trial.name
         or opened['resources']['id']!=snap.get('container_id')
@@ -753,7 +753,7 @@ def finalize(trial,snapshot_path,question):
         if (item.get('schema')!='student-execution-stage-v1' or item.get('execution_id')!=stage.parent.name
                 or item.get('output_relative_path')!='student_runs/'+stage.parent.name):
             raise VerificationFault("WrongStageReceipt")
-    final=_build(trial,snapshot_path,geometry_path='design.json' if question=='New03' else None)
+    final=_build(trial,snapshot_path,geometry_path='design.json' if question=='8' else None)
     if json.loads(final.read_bytes()).get('status')=='incomplete_execution_record':
         raise VerificationFault("UnfinishedProjectExecution")
     return final
@@ -767,7 +767,7 @@ def bind_q01(tests,bundle,result):
     tests=Path(tests)
     target=tests/'verifier_binding.json'
     if target.is_symlink() or tests.is_symlink() or sha(target)!='b053121a28c8378444dea7198e718114aed495c6bbbcae5e103481283c8a5483':
-        raise VerificationFault("Q01VerifierBindingChanged")
+        raise VerificationFault("Task6VerifierBindingChanged")
     payload=target.read_bytes()
     old=json.loads(payload)['snapshot_hook_sha256']
     snapshot=json.loads((Path(bundle)/'q14-stopped-snapshot.json').read_bytes())
@@ -775,17 +775,18 @@ def bind_q01(tests,bundle,result):
     if seen==old:
         return
     hook=Path(__file__).resolve().with_name('snapshot.py')
-    if hook.is_symlink() or not hook.is_file() or sha(hook)!=seen:
-        raise VerificationFault("Q01UnknownCaptureHook")
+    # Archived v5.1 trials carry the original, exactly pinned snapshot hook.
+    if hook.is_symlink() or not hook.is_file() or seen not in (sha(hook), "b255e141f492b061fdc13db72b31432439f4373c9b7ffc83fc45e022e82fbe2e"):
+        raise VerificationFault("Task6UnknownCaptureHook")
     if target.resolve().is_relative_to(Path(__file__).resolve().parent.parent):
         raise VerificationFault("TemporaryVerifierCopyRequired")
     if payload.count(old.encode())!=1:
-        raise VerificationFault("Q01BindingDigestNotUnique")
+        raise VerificationFault("Task6BindingDigestNotUnique")
     updated=payload.replace(old.encode(),seen.encode())
     target.write_bytes(updated)
     if target.read_bytes().replace(seen.encode(),old.encode())!=payload:
-        raise VerificationFault("Q01UnexpectedBindingChange")
+        raise VerificationFault("Task6UnexpectedBindingChange")
     result.update(snapshot_hook_sha256=seen, historical_hook_sha256=old,
-                  binding_change='Q01 snapshot hook digest only, temporary working copy',
+                  binding_change='Task 6 snapshot hook digest only, temporary working copy',
                   bound_descriptor_sha256=sha(target), original_descriptor_sha256=hashlib.sha256(payload).hexdigest())
 

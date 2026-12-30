@@ -149,7 +149,7 @@ class Trial:
         data=read(result) if result.exists() else {}
         value=data.get('reward') if r.returncode==0 else None
         status=dict(task=q,trial=self.name,calls=self.calls,grader_status=data.get('status'),reward=value,grade_exit=r.returncode)
-        if q=='New03':
+        if q=='8':
             diag=out/'score/logs/verifier/diagnostics.json'
             if diag.is_file() and not diag.is_symlink() and read(diag).get('status')=='method_review_pending':
                 status.update(grader_status='method_review_pending',review_instructions='Host/PROJECTS.md')
@@ -217,7 +217,7 @@ def channel(path,func,guest,out):
 def main():
     os.umask(0o077)
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('task',choices=sorted(lab.TASKS))
+    ap.add_argument('task',choices=sorted(lab.TASKS,key=int))
     mode=ap.add_mutually_exclusive_group(required=True)
     mode.add_argument('--script',type=Path)
     mode.add_argument('--agent',help='Trusted host-side Harbor agent or module:Class')

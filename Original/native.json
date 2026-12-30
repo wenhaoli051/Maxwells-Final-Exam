@@ -1,62 +1,77 @@
 {
-  "B201": {
-    "image": "optics40-local/b201:r4-7eb3b2f894c17f02",
-    "build": "7eb3b2f894c17f027f3d5746ba0509bd25e2303ca2ef59689c3972506731d99c"
+  "5": {
+    "image": "optics40-local/5:r4-9d6a833cd12767a3",
+    "build": "9d6a833cd12767a3b628f2b8b8684a904f551bb47f7a1f9f7d14c38a35fc2a42",
+    "route": "replay"
   },
-  "B204": {
-    "image": "optics40-local/b204:r4-9d6a833cd12767a3",
-    "build": "9d6a833cd12767a3b628f2b8b8684a904f551bb47f7a1f9f7d14c38a35fc2a42"
+  "13": {
+    "image": "optics40-local/13:r4-6390cea817423be7",
+    "build": "6390cea817423be75bbdd5f964007ca7370f5afd3c84c61cc9440b0d13b74cfe",
+    "route": "replay"
   },
-  "B207": {
-    "image": "optics40-local/b207:r4-ed4a42f9b7820567",
-    "build": "ed4a42f9b7820567e8a4a1d36b18019f94b9a3d2b624b0c752d65100d35ce295"
+  "14": {
+    "image": "optics40-local/14:r4-ed4a42f9b7820567",
+    "build": "ed4a42f9b7820567e8a4a1d36b18019f94b9a3d2b624b0c752d65100d35ce295",
+    "route": "replay"
   },
-  "G08": {
-    "image": "optics40-lab/g08:r2-acb2785db70f",
-    "build": "efe833777f563d40a2ee8163eac24ea8c667a097922e1a810e46dae4e6886b22"
+  "26": {
+    "image": "optics40-local/26:r4-16c737f0e1ecba80",
+    "build": "16c737f0e1ecba80004a35fc4fdf87159663c9377024f71ee13095e54e599a85",
+    "route": "replay"
   },
-  "G14": {
-    "image": "optics40-lab/g14:r2-a9e93ea713bd",
-    "build": "8e46d14d0c9b9c00ebb9bd130e85e9d0c2dbf5b1c9712d98ce397866594b0735"
+  "27": {
+    "image": "optics40-local/27:r4-7eb3b2f894c17f02",
+    "build": "7eb3b2f894c17f027f3d5746ba0509bd25e2303ca2ef59689c3972506731d99c",
+    "route": "replay"
   },
-  "G18B": {
-    "image": "optics40-lab/g18b:r2-cb0089dfe013",
-    "build": "9a193d9fcc38a5573e08a9d53d452eecbdf0d1e62936cc13f4772488acee2566"
+  "31": {
+    "image": "optics40-local/31:r4-96d396550c56adb2",
+    "build": "96d396550c56adb283f6185f474e42b58016b4ab94507b9539c925fa93b14b27",
+    "route": "optics"
   },
-  "G19C": {
-    "image": "optics40-lab/g19c:r2-96535825d772",
-    "build": "fd9693ce9b4e8d4af22b4a93d4dd40292ac931609788370f6e08e3ef4453bcc6"
+  "32": {
+    "image": "optics40-local/32:r4-0063a50f4967513e",
+    "build": "0063a50f4967513eb37ea555cd1239067ec275dd44bf64f29a19d5f18c6d2334",
+    "route": "optics"
   },
-  "G20D": {
-    "image": "optics40-lab/g20d:r2-67aa758f810c",
-    "build": "c13b590da93828a8ecb60c1fa002164150f2d07e6eeee6402578c356eeb195ff"
+  "33": {
+    "image": "optics40-local/33:r4-db702a0714d7e47c",
+    "build": "db702a0714d7e47c8774b34f7fcc957bae0ce418233209db94bb67f6b49fa5fe",
+    "route": "optics"
   },
-  "G23H": {
-    "image": "optics40-lab/g23h:r2-89e85b8a0704",
-    "build": "8b27d545a402ced1d563e2eb8ed4b8d80663732c2f2c7c1681fd2b679ff44d9a"
+  "34": {
+    "image": "optics40-lab/34:r2-acb2785db70f",
+    "build": "efe833777f563d40a2ee8163eac24ea8c667a097922e1a810e46dae4e6886b22",
+    "route": "mounted"
   },
-  "G24G": {
-    "image": "optics40-lab/g24g:r2-6a739d8c2984",
-    "build": "794a3141d04ad2a66541779deab46f9dcd319b39107b3a8d32197cc60d828742"
+  "35": {
+    "image": "optics40-lab/35:r2-a9e93ea713bd",
+    "build": "8e46d14d0c9b9c00ebb9bd130e85e9d0c2dbf5b1c9712d98ce397866594b0735",
+    "route": "mounted"
   },
-  "H02": {
-    "image": "optics40-local/h02:r4-96d396550c56adb2",
-    "build": "96d396550c56adb283f6185f474e42b58016b4ab94507b9539c925fa93b14b27"
+  "36": {
+    "image": "optics40-lab/36:r2-cb0089dfe013",
+    "build": "9a193d9fcc38a5573e08a9d53d452eecbdf0d1e62936cc13f4772488acee2566",
+    "route": "mounted"
   },
-  "H08": {
-    "image": "optics40-local/h08:r4-0063a50f4967513e",
-    "build": "0063a50f4967513eb37ea555cd1239067ec275dd44bf64f29a19d5f18c6d2334"
+  "37": {
+    "image": "optics40-lab/37:r2-96535825d772",
+    "build": "fd9693ce9b4e8d4af22b4a93d4dd40292ac931609788370f6e08e3ef4453bcc6",
+    "route": "mounted"
   },
-  "H11": {
-    "image": "optics40-local/h11:r4-db702a0714d7e47c",
-    "build": "db702a0714d7e47c8774b34f7fcc957bae0ce418233209db94bb67f6b49fa5fe"
+  "38": {
+    "image": "optics40-lab/38:r2-67aa758f810c",
+    "build": "c13b590da93828a8ecb60c1fa002164150f2d07e6eeee6402578c356eeb195ff",
+    "route": "mounted"
   },
-  "RP06": {
-    "image": "optics40-local/rp06:r4-6390cea817423be7",
-    "build": "6390cea817423be75bbdd5f964007ca7370f5afd3c84c61cc9440b0d13b74cfe"
+  "39": {
+    "image": "optics40-lab/39:r2-89e85b8a0704",
+    "build": "8b27d545a402ced1d563e2eb8ed4b8d80663732c2f2c7c1681fd2b679ff44d9a",
+    "route": "mounted"
   },
-  "RP09": {
-    "image": "optics40-local/rp09:r4-16c737f0e1ecba80",
-    "build": "16c737f0e1ecba80004a35fc4fdf87159663c9377024f71ee13095e54e599a85"
+  "40": {
+    "image": "optics40-lab/40:r2-6a739d8c2984",
+    "build": "794a3141d04ad2a66541779deab46f9dcd319b39107b3a8d32197cc60d828742",
+    "route": "mounted"
   }
 }

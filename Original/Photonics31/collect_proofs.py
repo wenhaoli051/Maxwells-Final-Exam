@@ -13,9 +13,9 @@ import re
 import stat
 import sys
 
-SOLVER = frozenset("New01 New02 Q11 Q27 Q35 Q14 Q16 New06 Q30 New09 New10 New11 Q33 Q34 Q24".split())
-STUDENT = frozenset(("Q01", "New03"))
-SNAPSHOT = STUDENT | {"Q24", "New10", "New11"}
+SOLVER = frozenset("1 2 3 4 7 12 15 16 19 21 22 23 24 25 30".split())
+STUDENT = frozenset(("6", "8"))
+SNAPSHOT = STUDENT | {"30", "22", "23"}
 TASKS = SOLVER | STUDENT
 MAX_JSON = 64 * 1024 * 1024
 HOST = {
@@ -135,7 +135,7 @@ def check_task(q, trial, payload):
          and bool(r.get("finished_at")), "trial_id_or_completion_mismatch")
     task = r["task_name"].split("/")[-1].lower()
     need(task == q.lower() or task.startswith(q.lower()+"-") or
-         (q == "New02" and task == "finite-optical-trefoil"), "wrong_task")
+         (q == "2" and task == "finite-optical-trefoil"), "wrong_task")
     need(snap["schema"] == "q14-stopped-snapshot-v1" and
          snap["post_collection_agent_state"]["Running"] is False and
          snap["artifact_source"] == "/app/submission", "not_a_stopped_submission")
@@ -211,7 +211,7 @@ def collect(q, trial, out):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("task", choices=sorted(TASKS))
+    p.add_argument("task", choices=sorted(TASKS,key=int))
     p.add_argument("--trial", type=Path, required=True, help="Trusted completed Harbor trial root")
     p.add_argument("--out", type=Path, required=True, help="New directory outside Harbor trials")
     a = p.parse_args()

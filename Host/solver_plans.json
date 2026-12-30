@@ -1,5 +1,5 @@
 {
-  "New01": {
+  "1": {
     "solver": "Meep",
     "version": "1.25.0",
     "schema": "new01-meep-stwp-v1",
@@ -27,7 +27,7 @@
     "origin_replacements": 1,
     "origin_binding_sha256": "2cd0984915eb71d02f12d9917186786995c3aa3fb9fac69eb23979f32074c4d3"
   },
-  "New02": {
+  "2": {
     "command": "/opt/em-suite/bin/em-fdtd-python -I -B /app/public/calibrate.py",
     "grade_gate": "authentic_meep_calibration",
     "invalid_candidate_exit": 42,
@@ -55,7 +55,118 @@
     "origin_replacements": 1,
     "origin_binding_sha256": "2593e730be936185e1c0550c237ee88ab20241d293ab8c3545d441ce81ae0cac"
   },
-  "New06": {
+  "3": {
+    "solver": "Meep",
+    "version": "1.25.0",
+    "schema": "q11_meep_current_r2",
+    "timeout_sec": 180,
+    "invalid_candidate_exit": 3,
+    "record_invalid_candidate": true,
+    "record_deadline_limited": true,
+    "grade_gate": "protected_meep_use",
+    "outputs": [
+      "nominal",
+      "near_field"
+    ],
+    "command": "/opt/em-suite/bin/em-fdtd-python -I -B /app/public/simulate_design.py",
+    "artifact": "design.json",
+    "package_sha256": "b5aba42183bfe7b4a2e3259817b51cb1a3db37a1a38a511531748ccaed86da95",
+    "files": [],
+    "origin_replacements": 0,
+    "origin_binding_sha256": null
+  },
+  "4": {
+    "command": "/opt/em-suite/bin/em-fem-python -I -B /app/public/simulate.py",
+    "solver": "SciPy-SuperLU",
+    "version": "1.12.0",
+    "schema": "q27_superlu_waveguide_v1",
+    "timeout_sec": 100,
+    "invalid_candidate_exit": 42,
+    "record_invalid_candidate": true,
+    "record_deadline_limited": true,
+    "grade_gate": "required_solver_pass",
+    "outputs": [
+      "frequency_runs",
+      "geometry_sha256"
+    ],
+    "proof_fields": [
+      "frequency_runs",
+      "geometry_sha256"
+    ],
+    "artifact": "design.json",
+    "package_sha256": "9fa2332d01819262a61a9812f522d949d68971d713d0e0185951efc40a41e0d3",
+    "files": [],
+    "origin_replacements": 0,
+    "origin_binding_sha256": null
+  },
+  "7": {
+    "command": "/opt/em-suite/bin/em-fem-python -I -B /app/public/simulate.py",
+    "solver": "NGSolve",
+    "version": "6.2.2608",
+    "schema": "q35_ngsolve_deformed_microdisk_v1",
+    "timeout_sec": 260,
+    "invalid_candidate_exit": 42,
+    "record_invalid_candidate": true,
+    "record_deadline_limited": true,
+    "grade_gate": "required_solver_pass",
+    "outputs": [
+      "resonances",
+      "geometry",
+      "mesh"
+    ],
+    "proof_fields": [
+      "resonances",
+      "geometry",
+      "mesh"
+    ],
+    "artifact": "design.json",
+    "package_sha256": "74ef750e5046be3edf2e037cd27045908f964da5381c72f0af5f6ae95f1198ca",
+    "files": [],
+    "origin_replacements": 0,
+    "origin_binding_sha256": null
+  },
+  "12": {
+    "command": "/opt/q14/bin/python -I -B /app/public/simulate_design.py",
+    "grade_gate": "required_solver_pass",
+    "outputs": [
+      "fields",
+      "sensor_z_mm",
+      "field_wavelength_combinations"
+    ],
+    "proof_fields": [
+      "field_wavelength_combinations"
+    ],
+    "schema": "q14-optiland-public-trace-v1",
+    "solver": "Optiland",
+    "timeout_sec": 100,
+    "version": "0.6.3",
+    "artifact": "prescription.json",
+    "package_sha256": "fa77d1b90de79e66dfab41ec139fc07287812c0dfe9f2a1ed0e033b3669f6eed",
+    "files": [],
+    "origin_replacements": 0,
+    "origin_binding_sha256": null
+  },
+  "15": {
+    "solver": "S4",
+    "version": "7fd00a231610bff51f5c7de5f723e3956eab7453",
+    "schema": "q16_complementary_s4_receipt_r1",
+    "invalid_candidate_exit": 3,
+    "record_invalid_candidate": true,
+    "record_deadline_limited": true,
+    "timeout_sec": 100,
+    "grade_gate": "protected_s4_use",
+    "outputs": [
+      "main",
+      "control"
+    ],
+    "command": "/opt/em-suite/bin/em-fem-python -I -B /app/public/simulate_design.py",
+    "artifact": "design.json",
+    "package_sha256": "844b4e7cff723e484a38d98657650ccdb1147cea9523292b7517239508cf97ea",
+    "files": [],
+    "origin_replacements": 0,
+    "origin_binding_sha256": null
+  },
+  "16": {
     "solver": "Meep",
     "version": "1.25.0",
     "schema": "new06-meep-fibre-v1",
@@ -89,7 +200,35 @@
     "origin_replacements": 2,
     "origin_binding_sha256": "16c80913c86856acb5f02ece43c12d4429570358ed2697e84573f7841967cfd6"
   },
-  "New09": {
+  "19": {
+    "command": "/opt/em-suite/bin/em-fem-python -I -B /app/public/simulate.py",
+    "solver": "NGSolve",
+    "version": "6.2.2608",
+    "schema": "q30_ngsolve_photonic_lantern_v1",
+    "timeout_sec": 240,
+    "invalid_candidate_exit": 42,
+    "record_invalid_candidate": true,
+    "record_deadline_limited": true,
+    "grade_gate": "required_solver_pass",
+    "outputs": [
+      "results",
+      "geometry_sha256",
+      "slice_count",
+      "maximum_ndof"
+    ],
+    "proof_fields": [
+      "results",
+      "geometry_sha256",
+      "slice_count",
+      "maximum_ndof"
+    ],
+    "artifact": "design.json",
+    "package_sha256": "d6a1c384c5d13dabda668a67145095c9295630dace3d60d0c47d6868f5c934d4",
+    "files": [],
+    "origin_replacements": 0,
+    "origin_binding_sha256": null
+  },
+  "21": {
     "solver": "Meep",
     "version": "1.25.0",
     "schema": "new09-meep-ridge-v1",
@@ -125,7 +264,7 @@
     "origin_replacements": 1,
     "origin_binding_sha256": "e06f4307fa9a21a25edc2e9ba0276334ac676e6f94f1ff998ecbd435d2dbdbd6"
   },
-  "New10": {
+  "22": {
     "command": "/opt/em-suite/bin/em-fdtd-python -I -B /app/public/simulate.py",
     "grade_gate": "protected_meep",
     "invalid_candidate_exit": 42,
@@ -152,7 +291,7 @@
     "origin_replacements": 1,
     "origin_binding_sha256": "98ca033cc4c22b26b11b1d0ea79237fc3e79849d69d645e05aa1f84355125d2c"
   },
-  "New11": {
+  "23": {
     "command": "/opt/em-suite/bin/em-fdtd-python -I -B /app/public/simulate.py",
     "grade_gate": "protected_meep",
     "invalid_candidate_exit": 42,
@@ -182,145 +321,7 @@
     "origin_replacements": 1,
     "origin_binding_sha256": "5fc17f6370ad7705fb45160aae15d53a2dd286e4a097e149a8ad85679b394044"
   },
-  "Q11": {
-    "solver": "Meep",
-    "version": "1.25.0",
-    "schema": "q11_meep_current_r2",
-    "timeout_sec": 180,
-    "invalid_candidate_exit": 3,
-    "record_invalid_candidate": true,
-    "record_deadline_limited": true,
-    "grade_gate": "protected_meep_use",
-    "outputs": [
-      "nominal",
-      "near_field"
-    ],
-    "command": "/opt/em-suite/bin/em-fdtd-python -I -B /app/public/simulate_design.py",
-    "artifact": "design.json",
-    "package_sha256": "b5aba42183bfe7b4a2e3259817b51cb1a3db37a1a38a511531748ccaed86da95",
-    "files": [],
-    "origin_replacements": 0,
-    "origin_binding_sha256": null
-  },
-  "Q14": {
-    "command": "/opt/q14/bin/python -I -B /app/public/simulate_design.py",
-    "grade_gate": "required_solver_pass",
-    "outputs": [
-      "fields",
-      "sensor_z_mm",
-      "field_wavelength_combinations"
-    ],
-    "proof_fields": [
-      "field_wavelength_combinations"
-    ],
-    "schema": "q14-optiland-public-trace-v1",
-    "solver": "Optiland",
-    "timeout_sec": 100,
-    "version": "0.6.3",
-    "artifact": "prescription.json",
-    "package_sha256": "fa77d1b90de79e66dfab41ec139fc07287812c0dfe9f2a1ed0e033b3669f6eed",
-    "files": [],
-    "origin_replacements": 0,
-    "origin_binding_sha256": null
-  },
-  "Q16": {
-    "solver": "S4",
-    "version": "7fd00a231610bff51f5c7de5f723e3956eab7453",
-    "schema": "q16_complementary_s4_receipt_r1",
-    "invalid_candidate_exit": 3,
-    "record_invalid_candidate": true,
-    "record_deadline_limited": true,
-    "timeout_sec": 100,
-    "grade_gate": "protected_s4_use",
-    "outputs": [
-      "main",
-      "control"
-    ],
-    "command": "/opt/em-suite/bin/em-fem-python -I -B /app/public/simulate_design.py",
-    "artifact": "design.json",
-    "package_sha256": "844b4e7cff723e484a38d98657650ccdb1147cea9523292b7517239508cf97ea",
-    "files": [],
-    "origin_replacements": 0,
-    "origin_binding_sha256": null
-  },
-  "Q24": {
-    "command": "/opt/em-suite/bin/em-fem-python -I -B /app/public/replay.py",
-    "solver": "NGSolve",
-    "version": "6.2.2608",
-    "schema": "q24_two_pole_ngsolve_replay_v1",
-    "timeout_sec": 120,
-    "invalid_candidate_exit": 42,
-    "record_deadline_limited": true,
-    "outputs": [
-      "model_contract_sha256",
-      "sweep",
-      "dofs"
-    ],
-    "proof_fields": [
-      "model_contract_sha256",
-      "sweep",
-      "dofs"
-    ],
-    "grade_gate": "protected_ngsolve",
-    "artifact": "design.json",
-    "package_sha256": "0abeecc4795e726c6b97de4f7afbd2feaef20a1d40527afd5ac6210cc63b8b08",
-    "files": [],
-    "origin_replacements": 1,
-    "origin_binding_sha256": "3eeb675579183015bdf439c9933baaab5fb1bb3c171ff1d8a8f892184af58dc8"
-  },
-  "Q27": {
-    "command": "/opt/em-suite/bin/em-fem-python -I -B /app/public/simulate.py",
-    "solver": "SciPy-SuperLU",
-    "version": "1.12.0",
-    "schema": "q27_superlu_waveguide_v1",
-    "timeout_sec": 100,
-    "invalid_candidate_exit": 42,
-    "record_invalid_candidate": true,
-    "record_deadline_limited": true,
-    "grade_gate": "required_solver_pass",
-    "outputs": [
-      "frequency_runs",
-      "geometry_sha256"
-    ],
-    "proof_fields": [
-      "frequency_runs",
-      "geometry_sha256"
-    ],
-    "artifact": "design.json",
-    "package_sha256": "9fa2332d01819262a61a9812f522d949d68971d713d0e0185951efc40a41e0d3",
-    "files": [],
-    "origin_replacements": 0,
-    "origin_binding_sha256": null
-  },
-  "Q30": {
-    "command": "/opt/em-suite/bin/em-fem-python -I -B /app/public/simulate.py",
-    "solver": "NGSolve",
-    "version": "6.2.2608",
-    "schema": "q30_ngsolve_photonic_lantern_v1",
-    "timeout_sec": 240,
-    "invalid_candidate_exit": 42,
-    "record_invalid_candidate": true,
-    "record_deadline_limited": true,
-    "grade_gate": "required_solver_pass",
-    "outputs": [
-      "results",
-      "geometry_sha256",
-      "slice_count",
-      "maximum_ndof"
-    ],
-    "proof_fields": [
-      "results",
-      "geometry_sha256",
-      "slice_count",
-      "maximum_ndof"
-    ],
-    "artifact": "design.json",
-    "package_sha256": "d6a1c384c5d13dabda668a67145095c9295630dace3d60d0c47d6868f5c934d4",
-    "files": [],
-    "origin_replacements": 0,
-    "origin_binding_sha256": null
-  },
-  "Q33": {
+  "24": {
     "solver": "Maxwell-Bloch",
     "version": "ee0f5cc0082b139f8b199e584757985c9bbf5a190b42af49aad084aeeb3b2114",
     "schema": "q33-maxwell-bloch-attractors-v2",
@@ -366,7 +367,7 @@
     "origin_replacements": 1,
     "origin_binding_sha256": "d235aa99859793f0ca6219529382b646f29ab89cd3780f6ec098c13ec3053d28"
   },
-  "Q34": {
+  "25": {
     "solver": "Maxwell-Bloch",
     "version": "ee0f5cc0082b139f8b199e584757985c9bbf5a190b42af49aad084aeeb3b2114",
     "schema": "q34-open-cavity-phase-diffusion-r2",
@@ -464,30 +465,29 @@
     "origin_replacements": 1,
     "origin_binding_sha256": "9ac068b99289828d6f01f7f3aa064fec7530cfef78aa9c009b7d7e3085f2f82f"
   },
-  "Q35": {
-    "command": "/opt/em-suite/bin/em-fem-python -I -B /app/public/simulate.py",
+  "30": {
+    "command": "/opt/em-suite/bin/em-fem-python -I -B /app/public/replay.py",
     "solver": "NGSolve",
     "version": "6.2.2608",
-    "schema": "q35_ngsolve_deformed_microdisk_v1",
-    "timeout_sec": 260,
+    "schema": "q24_two_pole_ngsolve_replay_v1",
+    "timeout_sec": 120,
     "invalid_candidate_exit": 42,
-    "record_invalid_candidate": true,
     "record_deadline_limited": true,
-    "grade_gate": "required_solver_pass",
     "outputs": [
-      "resonances",
-      "geometry",
-      "mesh"
+      "model_contract_sha256",
+      "sweep",
+      "dofs"
     ],
     "proof_fields": [
-      "resonances",
-      "geometry",
-      "mesh"
+      "model_contract_sha256",
+      "sweep",
+      "dofs"
     ],
+    "grade_gate": "protected_ngsolve",
     "artifact": "design.json",
-    "package_sha256": "74ef750e5046be3edf2e037cd27045908f964da5381c72f0af5f6ae95f1198ca",
+    "package_sha256": "0abeecc4795e726c6b97de4f7afbd2feaef20a1d40527afd5ac6210cc63b8b08",
     "files": [],
-    "origin_replacements": 0,
-    "origin_binding_sha256": null
+    "origin_replacements": 1,
+    "origin_binding_sha256": "3eeb675579183015bdf439c9933baaab5fb1bb3c171ff1d8a8f892184af58dc8"
   }
 }
