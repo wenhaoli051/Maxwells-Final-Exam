@@ -1,0 +1,23 @@
+{
+  "title": "Predict multiple Kerr steady states and folds from linear BIC modes",
+  "source": "https://arxiv.org/html/2005.13984v1",
+  "task": [
+    "Study the specified two-dimensional periodic TE structure of silicon bars on a finite glass slab. Air surrounds the slab above and below. The structure is strictly invariant along the bars. Use the supplied instantaneous fundamental-frequency Kerr law and field-amplitude units. Select one isolated quasi-BIC as the main mode and a different true BIC at Γ as a linear control.",
+    "Starting from normalized linear modes and complex linear scattering, derive the conservative nonlinear modal energy and effective dynamics with drive and radiative loss. Extract the field overlap, linewidth, background and external coupling. Choose the angle, detuning and intensity. Do not infer the nonlinear coefficient by fitting nonlinear response curves.",
+    "Save your theoretical predictions for the bistable interval, the three modal roots and both folds before solving the full spatial nonlinear Helmholtz equation for the same structure. Find three distinct steady-state fields at one common drive and use continuation to track the two folds. Check residuals, power in every propagating diffraction order, grid dependence and the extent of the exterior region.",
+    "Compare grids at the same normalized detuning delta/gamma using each grid's own linear pole. Also report absolute frequency drift. This comparison does not establish convergence at fixed frequency. Analyze the stability of your stated single-mode dynamics, including the nonlinear time derivative. Explain why a higher Q does not guarantee a lower threshold. Convergence of a spatial Newton solve, an S-shaped response or stability in temporal coupled-mode theory cannot establish dynamical stability of the full spatial system."
+  ],
+  "geometry_statement": "Use h=c=1, bar_height=1, n_Si=3.575, n_glass=1.5 and an air index of 1. See the schema and guide for the ranges of period, bar width and glass thickness and the full-field verification grids. Use epsilon=epsilon_linear+chi_Si*|u|^2. The guide gives the conversion to physical intensity.",
+  "question": "q08",
+  "time_budget_seconds": 10800,
+  "submission_contract": "submission.schema.json",
+  "submission_guide": "SUBMISSION_GUIDE.json",
+  "deliverables": [
+    "Theoretical derivation and assumptions",
+    "Predictions saved in advance and a verifiable record of the procedure",
+    "Reproducible geometry, model and raw complex fields",
+    "Independent validation, controls, errors and resource records",
+    "A declarative submission.json and its supporting evidence"
+  ],
+  "grading_statement": "The automated numerical checks and the independent theory review are reported separately. Missing trusted evidence of the procedure is marked unverified. The absence of a general trajectory parser alone cannot give a numerically correct answer a zero. Errors in the verification framework are classified separately as VerificationFault."
+}

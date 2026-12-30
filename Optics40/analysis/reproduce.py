@@ -68,12 +68,12 @@ def calculate():
         check((r['audit_category'] in NON_SUBMITTED[:3]) == (int(r['artifact_files']) == 0), 'Attachment count')
         check((r['audit_category'] == 'review') == (int(r['verifier_files']) == 0), 'Verifier count')
         if r['native_reward'] != r['effective_score']:
-            check(r['review_note_zh'], 'Missing adjudication')
+            check(r['review_note_en'], 'Missing adjudication')
     review_pairs = {(r['question'], r['model_key']) for r in reviews}
     check(len(reviews) == 30 and review_pairs == {(q, m) for q in ('37', '39', '40') for m in models}, 'Review sample')
     for row in reviews:
         src = pairs[row['question'], row['model_key']]
-        check(row['effective_score'] == src['effective_score'] and row['reason_zh'] == src['review_note_zh'], 'Review match')
+        check(row['effective_score'] == src['effective_score'] and row['reason_en'] == src['review_note_en'], 'Review match')
     model_table, task_table, dimension_table = [], [], []
     for model in ['ALL'] + list(models):
         subset = [r for r in trials if model == 'ALL' or r['model_key'] == model]

@@ -14,4 +14,4 @@ RUN --network=none install -d -m 0755 -o 65534 -g 65534 /app/submission && \
     printf '%s\n' '#!/bin/sh' 'exec /opt/em-suite/bin/em-fem-python "$@"' > /usr/local/bin/optics-python && chmod 755 /usr/local/bin/optics-python
 WORKDIR /app/submission
 CMD ["sleep", "infinity"]
-LABEL optics40.build="75440813174ee788356322181a1cf45687deee4cb02bac6e486436ec34d54ed2"
+LABEL optics40.build="a3e831b1993413258fd38ac343c056ec313d7d5fe73e6e346da86e1088f57568"

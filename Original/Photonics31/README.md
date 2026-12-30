@@ -1,16 +1,15 @@
-# 25 道专用题的独立复评
+# Independent regrading of 25 specialized tasks
 
-只在可信 Linux 主机运行。先核对外层清单、已停止写入的普通答卷目录和 Docker 镜像。以下示例从 Original 的上层目录开始，工作目录需位于题包与答卷之外。
+Use a trusted Linux host. Check the outer manifest, the submission directory of ordinary files after all writes have stopped, and the Docker images. Run the example from the parent directory of `Original`. Use a working directory outside both the task package and the submission.
 
 ~~~bash
 python3.12 -I -B Original/Photonics31/replay.py 28 --submission /path/to/submission --out /path/to/new-dir --tasks Optics40/tasks
 ~~~
 
-程序只使用本机已有镜像，不拉取镜像、不调用模型。脚本默认从 Original/tasks 取 tests，从 --tasks 取公开输入。缺少相应的原始工具时，不应把运行失败记为零分。按题的镜像、时限与前置条件见 tasks.json。只用可信主机出具的记录。答卷数据不得包含设备、链接或指向其他目录的文件。先将压缩素材按原路径完整恢复。
+The program uses installed local images without pulling images or calling a model. By default it reads tests from `Original/tasks` and public inputs from `--tasks`. A run that fails because an original tool is missing must remain unscored. See `tasks.json` for each task's images, time limits and prerequisites. Accept records only from a trusted host. Exclude device nodes, links and files pointing outside the submission. First restore compressed assets in full at their original paths.
 
-- 第 9、11、17、20、28、29 题直接复评已停止的数值答卷。
-- 第 10、18 题必须在 Linux 下提供原光学镜像。原隔离程序在单独的断网容器中使用提交的代码，在主机重建五帧相机实验或四份双梳观测。答题程序只接触单次调用需要的已冻结输入。第 10 题只保留原场景、判据、前向传播和物理阈值。第 18 题的公开校准与四份保密观测要保持原始字节。两题产生新的离线回放记录，不能代替原试次签名。
-- 其余 17 题需用 `--proofs` 指定可信管理端保存的[证据目录](PROOFS.md)。其中 15 题需要 `photonics-required-solver-use.json` 和各题规定的补充文件，第 6、8 题需要项目执行记录。第 8 题的方法审阅状态独立保留。缺少记录时程序返回待核，禁止用答卷内的 JSON、示例或人工伪造的回执补齐。
-- --image 仅用于测试本机其他已安装的兼容运行环境，--python 指定评分容器内的 Python 解释器。两个选项只作用于外层，除解释器路径外不改原始 test.sh，结果文件记录镜像摘要、是否匹配和解释器覆盖情况。内部回放镜像仍严格匹配。
-- 返回值 0 表示收到了有效的原生数值，包括 0 分。返回值 2 表示未取得成绩，详见 result.json、stdout.txt、stderr.txt 及 logs/verifier。原生分由程序独立产生，历史复核、论文采纳分和缺交处理均不写回评分器。
-
+- Tasks 9, 11, 17, 20, 28 and 29 directly regrade the frozen numerical submission.
+- Tasks 10 and 18 require the original optics images on Linux. The original isolation program runs submitted code in a separate offline container. The host reconstructs the five-frame camera experiment or four dual-comb observations. The solver sees only the frozen inputs required for each call. Task 10 retains only the original scenes, criteria, forward propagation and physical thresholds. Task 18 requires byte-identical public calibration data and four private observations. These tasks generate new offline replay records that cannot substitute for the original trial signatures.
+- For the remaining 17 tasks, pass `--proofs` with the [evidence directory](PROOFS.md) saved by the trusted evaluator. Fifteen require `photonics-required-solver-use.json` plus any task-specific supplementary files. Tasks 6 and 8 require project execution records. Task 8 tracks method review separately. Missing records leave the score pending. Never substitute JSON from the submission, examples or fabricated receipts.
+- Use `--image` only to test another locally installed compatible runtime. Use `--python` to select the grading container's Python interpreter. Both options affect only the outer layer. Except for the interpreter path, the original `test.sh` stays unchanged. The results record the image digest, match status and interpreter override. Internal replay images must still match exactly.
+- Exit code 0 means a valid native score was obtained, including a score of 0. Exit code 2 means the score is unavailable. Check `result.json`, `stdout.txt`, `stderr.txt` and `logs/verifier`. The program computes the native score independently. Historical reviews, scores adopted for publication and missing-submission decisions do not modify the grader.

@@ -1,57 +1,57 @@
-# 40 题评分速查
+# Scoring guide for all 40 tasks
 
-本页用一句话说明每题最值得核对的物理量或交付证据。点题号可看原题，具体单位、适用条件、文件格式和数值界限以原题及其公开附件为准。下表只摘录部分公开门槛，不代表只需满足这一项，也不保证题面各项论证均由程序自动判定。本包的 [独立评分区](../Original/tasks) 提供原评分程序与原始工况。
+Each row highlights a physical quantity or piece of evidence worth checking. Follow the task number for the full instructions. The task and its public attachments specify units, applicable conditions, file formats and numerical limits. This table lists selected public criteria. Other requirements still apply, and some arguments in the instructions may require human review. The [independent grading area](../Original/tasks) includes the original verifiers and test conditions.
 
-每个模型每题采纳一次，正式分为 0 或 1。成绩汇总请读 [统计口径](PROTOCOL.md)。0 分还可能来自交卷不完整、格式不合要求或资源到限，不能直接当成某项物理预测失败。
+Each model contributes one accepted score per task, either 0 or 1. See the [evaluation protocol](PROTOCOL.md) for aggregation rules. A zero can also reflect an incomplete submission, invalid format or resource limit. The score alone cannot establish a specific physics error.
 
-| 题号 | 重点核对什么 |
+| Task | What to check |
 |---|---|
-| [1](tasks/1/instruction.md) | 脉冲过两段介质时，包络峰的时延应一正一负，出口峰值时刻接近入口，同时仍有足够的透射信号。 |
-| [2](tasks/2/instruction.md) | 由有限孔径、离散高度的调制器生成孤立闭合三叶结，检查三维交叉关系、相位绕转以及加密采样和相位扰动后的结型。 |
-| [3](tasks/3/instruction.md) | 核对两束非镜面反射光的功率与相对相位、镜面反射抑制效果，以及等效电流模型能否解释近场。 |
-| [4](tasks/4/instruction.md) | 用一组不随频率改变的入射权重向波导内部指定区域输送能量，比较带宽、目标深度和不同优化目标的影响。 |
-| [5](tasks/5/instruction.md) | 先选一次弱探测，再由实测复场决定强泵浦脉冲，各器件都要在指定时刻储存足够有用能量，并限制泵浦和衰减全过程的金属吸收。 |
-| [6](tasks/6/instruction.md) | 用完整三维结构的电磁本征场核验理论模型，检查四个互异、同频的 I 型 Weyl 点及其拓扑荷。 |
-| [7](tasks/7/instruction.md) | 核验微盘在指定频段能否同时维持多个长寿命共振并向正 x 方向辐射，再用波动计算和偏振对照解释出光机制。 |
-| [8](tasks/8/instruction.md) | 在同一绝对载频下检查正向透射、反向隔离和两侧频移光的泄漏，并核对结构与光声模式计算。 |
-| [9](tasks/9/instruction.md) | 让两个端口相干入射后几乎没有功率返回，两路输出都需有光，并用基准结构的模型预测改变几何后的工作点。 |
-| [10](tasks/10/instruction.md) | 从单幅荧光图像恢复三维位置，检查横向和轴向近邻能否区分以及视场边缘的深度精度。 |
-| [11](tasks/11/instruction.md) | 检查光子晶体对均匀照明的抑制，以及不同方向、不同空间频率下能否实现接近二维拉普拉斯算子的透射响应。 |
-| [12](tasks/12/instruction.md) | 在固定像面上核验三片透镜在可见光各波长、从中心到 18° 半视场的成像质量，同时检查焦距和光圈。 |
-| [13](tasks/13/instruction.md) | 根据光子计数反演两片复透射薄片，8 个样品各 3 种留出照明的暗场强度相对 L2 误差均须不超过 0.03。 |
-| [14](tasks/14/instruction.md) | 用两次自选测量预测应力随深度旋转的涂层，联合核验归一化穆勒矩阵、宽窄光束退偏差和绝对反射率。 |
-| [15](tasks/15/instruction.md) | 以五路衍射功率恢复全部 Stokes 参数，核查任意一路失效后在三个波长及加工偏差下能否维持精度。 |
-| [16](tasks/16/instruction.md) | 检查工作窗口内是否出现所需的单偏振局域芯模，并以真实结构的麦克斯韦谱核验包层带隙和缺陷机制。 |
-| [17](tasks/17/instruction.md) | 在同一波形中传输两路数据，逐一核验 16 种符号组合在损耗、增益和独立噪声下的解码误差。 |
-| [18](tasks/18/instruction.md) | 从光梳回波恢复应变的符号、位置和时间变化，检查相邻弱源的分离和深衰落区的不可靠性标识。 |
-| [19](tasks/19/instruction.md) | 检查三个输入到目标模式的宽带传输、相干叠加时的损耗和缩短锥段后的模式交换，并核对仿真与预测的一致性。 |
-| [20](tasks/20/instruction.md) | 分别核验两种补偿方案在全带固定设置下，最差频率和不确定情形中主模峰峰时延的第 95 百分位。 |
-| [21](tasks/21/instruction.md) | 检查同相超模能否先起振、增益饱和后能否保持，以及两个泵浦工作点的输出和远场表现。 |
-| [22](tasks/22/instruction.md) | 对照匹配终端，核验双向扫频时在多个微环共振上的持续锁定及占比，复算所报谱线、功率与轨迹。 |
-| [23](tasks/23/instruction.md) | 固定有效泵浦，核验所有指定侧带中最大增长率的降低是否超过空间网格误差，并检查残余增长模。 |
-| [24](tasks/24/instruction.md) | 在两种注入强度下判定哪些自主模式仍在振荡、是否与驱动频率共存，并检查频域与时域结果能否互相印证。 |
-| [25](tasks/25/instruction.md) | 找出第二模式的起振点，核验模式相互作用对本征线宽的影响，并和独立随机传播结果比较。 |
-| [26](tasks/26/instruction.md) | 用一次局域探测区分初始功率相近的状态，在给定泵浦预算内切到目标模式，并预测另一种扰动下的响应。 |
-| [27](tasks/27/instruction.md) | 两个预制相干记忆态必须共用一条读出指令，按两种输入下实际得到的复场传递效果判定。 |
-| [28](tasks/28/instruction.md) | 在连续谱束缚态附近设计可驱动的工作点，用空间非线性场方程核验预测的 Kerr 双稳态。 |
-| [29](tasks/29/instruction.md) | 对给定调制方案比较基频动量带隙宽度，检查时域材料动力学与独立 Floquet 计算能否得到相同结论。 |
-| [30](tasks/30/instruction.md) | 核验泵浦与倍频双共振、向右输出及相消对照，器件表现与提交模型的独立数值比较都要通过。 |
-| [31](tasks/31/instruction.md) | 同一永久电极图案需在多档功率和热重启后同时满足效率、相对相位及温度稳定要求，12 个系统全部通过。 |
-| [32](tasks/32/instruction.md) | 12 个系统都要校准探测器、判断行星是否存在并通过适用的轨道检验，81 个日期的速度预报均方根误差须不超过 0.18 m/s。 |
-| [33](tasks/33/instruction.md) | 每片晶圆只补测一次，用同一模型预测不同位置和角度下的响应，并核验双波片在两端及装调偏差下的表现，12 例全部通过。 |
-| [34](tasks/34/instruction.md) | 核验端面的复场预测和最弱方向响应，检查固定读出能否在五个波长下分辨七个方向的独立入射功率。 |
-| [35](tasks/35/instruction.md) | 固定物面和像面，检查整个变焦区间内不同视场与波长下的复对比度、图像恢复效果及噪声放大。 |
-| [36](tasks/36/instruction.md) | 三条链路共用处理器设计，检查相移系数的数值一致性，以及第 4、8、12 圈后任意相干输入的畸变、时延和噪声。 |
-| [37](tasks/37/instruction.md) | 两个泵同时开启时检查目标放大、非目标声模耦合、相干串扰、延迟和噪声，按 0.60% 耦合上限复核。 |
-| [38](tasks/38/instruction.md) | 核验两端共用压缩设置时的脉冲能量与时宽、窗外能量、对延迟弱脉冲的抑制、稳定性及泵浦调制响应。 |
-| [39](tasks/39/instruction.md) | 由强度反推组分在相干区内的共存关系，按新仪器单位总曝光约定检查任意丢一帧时的读出无偏性和协方差。 |
-| [40](tasks/40/instruction.md) | 先按原文件检查材料数组，再核验同一转子在两条同向热循环和转动扩散下是否保持取向有序并产生反向平均转动。 |
+| [1](tasks/1/instruction.md) | The pulse envelope peak should experience opposite delays in the two media, leave near its entrance time and retain sufficient transmitted signal. |
+| [2](tasks/2/instruction.md) | A finite-aperture modulator with discrete heights must generate an isolated closed trefoil. Check the 3D crossings, phase winding and knot type after finer sampling and phase perturbations. |
+| [3](tasks/3/instruction.md) | Check the powers and relative phase of the two nonspecular reflected beams, suppression of specular reflection and how well the equivalent-current model explains the near field. |
+| [4](tasks/4/instruction.md) | Deliver energy to a specified region inside the waveguide with frequency-independent input weights. Compare the effects of bandwidth, target depth and optimization objective. |
+| [5](tasks/5/instruction.md) | Choose one weak probe and use the measured complex field to set the strong pump pulse. Each device must store enough useful energy at the specified time while limiting absorption in the metal throughout pumping and decay. |
+| [6](tasks/6/instruction.md) | Test the theoretical model against electromagnetic eigenfields of the full 3D structure. Verify four distinct type-I Weyl points at the same frequency and their topological charges. |
+| [7](tasks/7/instruction.md) | Check that the microdisk sustains multiple long-lived resonances in the specified band and radiates along positive x. Use wave calculations and a polarization control to explain the emission mechanism. |
+| [8](tasks/8/instruction.md) | At the same absolute carrier frequency, check forward transmission, reverse isolation and leakage of frequency-shifted light on both sides. Verify the structure and the optical and acoustic mode calculations. |
+| [9](tasks/9/instruction.md) | Coherent excitation of two ports should return almost no power while illuminating both outputs. Use the baseline model to predict the operating point after a geometry change. |
+| [10](tasks/10/instruction.md) | Recover 3D positions from a single fluorescence image. Check whether close neighbors are resolved laterally and axially, and measure depth accuracy near the field edge. |
+| [11](tasks/11/instruction.md) | Check suppression of uniform illumination by the photonic crystal and how closely its transmission approximates the 2D Laplacian across orientations and spatial frequencies. |
+| [12](tasks/12/instruction.md) | Evaluate the triplet at a fixed image plane across visible wavelengths and from the field center to an 18° half-field angle. Check focal length and aperture. |
+| [13](tasks/13/instruction.md) | Infer two complex transmission sheets from photon counts. The relative L2 error in dark-field intensity must be at most 0.03 for each of three held-out illuminations on each of eight samples. |
+| [14](tasks/14/instruction.md) | Choose two measurements to predict the response of a coating with a rotating stress axis through its depth. Check normalized Mueller matrices, the depolarization difference between wide and narrow beams, and absolute reflectance. |
+| [15](tasks/15/instruction.md) | Recover all Stokes parameters from five diffracted powers. Check accuracy after the loss of any one channel at three wavelengths and under fabrication errors. |
+| [16](tasks/16/instruction.md) | Identify the required single-polarization localized core mode in the operating window. Verify the cladding bandgap and defect mechanism against the Maxwell spectrum of the actual structure. |
+| [17](tasks/17/instruction.md) | Transmit two data streams in one waveform. Check decoding errors for each of the 16 symbol pairs under loss, gain and independent noise. |
+| [18](tasks/18/instruction.md) | Recover the sign, location and time dependence of strain from comb echoes. Check separation of nearby weak sources and reliability flags in deep fades. |
+| [19](tasks/19/instruction.md) | Check broadband transfer of three inputs to their target modes, loss under coherent superposition and mode exchange after shortening the taper. Compare predictions with simulations. |
+| [20](tasks/20/instruction.md) | For each of two compensation designs, fix one setting across the band. Check the 95th percentile of peak-to-peak principal-mode delay at the worst frequency and under the worst uncertainty scenario. |
+| [21](tasks/21/instruction.md) | Check whether the in-phase supermode reaches threshold first and persists after gain saturation. Evaluate output and far-field behavior at two pump settings. |
+| [22](tasks/22/instruction.md) | Compare against a matched termination. Check sustained locking and the fraction of both sweep directions spent locked across multiple microring resonances. Recompute the reported spectral lines, powers and trajectories. |
+| [23](tasks/23/instruction.md) | Hold the effective pump fixed. Check whether the reduction in maximum growth rate over all specified sidebands exceeds the spatial discretization error. Inspect any remaining growing modes. |
+| [24](tasks/24/instruction.md) | At two injection strengths, identify the autonomous modes that continue to oscillate and whether they coexist with the drive frequency. Cross-check time- and frequency-domain results. |
+| [25](tasks/25/instruction.md) | Locate the second mode's threshold. Check how mode interactions affect the intrinsic linewidth and compare with independent stochastic propagation. |
+| [26](tasks/26/instruction.md) | Use one local probe to distinguish states with similar initial powers, switch to the target mode within the pump budget and predict the response to a different perturbation. |
+| [27](tasks/27/instruction.md) | Two prepared coherent memory states must share one readout command. Judge the actual complex-field transfer for both inputs. |
+| [28](tasks/28/instruction.md) | Design a drivable operating point near a bound state in the continuum. Verify predicted Kerr bistability with the spatial nonlinear field equations. |
+| [29](tasks/29/instruction.md) | Compare fundamental momentum bandgap widths for the specified modulation schemes. Check agreement between time-domain material dynamics and an independent Floquet calculation. |
+| [30](tasks/30/instruction.md) | Verify double resonance at the pump and second harmonic, rightward output and a destructive-interference control. Both device performance and the independent numerical comparison with the submitted model must pass. |
+| [31](tasks/31/instruction.md) | A single permanent electrode pattern must meet efficiency, relative phase and temperature stability requirements at multiple powers and after a hot restart. All 12 systems must pass. |
+| [32](tasks/32/instruction.md) | Calibrate the detector, decide whether a planet is present and pass applicable orbital checks in all 12 systems. The root-mean-square velocity forecast error over 81 dates must not exceed 0.18 m/s. |
+| [33](tasks/33/instruction.md) | Make one additional measurement per wafer. Use one model to predict responses across positions and angles, and check the two-waveplate illuminator at both edges and under alignment errors. All 12 cases must pass. |
+| [34](tasks/34/instruction.md) | Check the predicted complex field at the facet and the weakest directional response. At five wavelengths, a fixed readout must resolve independent incident powers from seven directions. |
+| [35](tasks/35/instruction.md) | Keep the object and image planes fixed. Check complex contrast, image restoration and noise amplification across fields and wavelengths over the full zoom range. |
+| [36](tasks/36/instruction.md) | Use a common processor design for three links. Verify numerical consistency of the phase-shift coefficients and check distortion, delay and noise for arbitrary coherent inputs after round trips 4, 8 and 12. |
+| [37](tasks/37/instruction.md) | With both pumps on, check target amplification, coupling to nontarget acoustic modes, coherent crosstalk, delay and noise. Apply the 0.60% coupling limit on review. |
+| [38](tasks/38/instruction.md) | Use a common compression setting for both ends. Verify pulse energy and duration, out-of-window energy, suppression of a weak delayed pulse, stability and response to pump modulation. |
+| [39](tasks/39/instruction.md) | Infer which components coexist within coherent regions from intensity data. Normalize the new instrument's total exposure to 1 and verify readout unbiasedness and covariance after dropping any single frame. |
+| [40](tasks/40/instruction.md) | Check the material array in the original file. With rotational diffusion, the same rotor must retain orientational order and reverse its mean rotation between two thermal cycles traversed in the same direction. |
 
-## 如何核对成绩
+## Verifying reported scores
 
-[逐次明细](results/trials.csv) 中的 `effective_score` 是唯一计入通过率的分数。[复核说明](results/review_30.csv) 逐条列出第 37、39、40 题的判定依据，覆盖 30 条记录。第 37 题的网格复核只适用于已检查的工况。第 39 题使用新仪器总曝光量为 1 的约定。第 40 题按实际提交的文件类型检查。
+Only `effective_score` in the [trial table](results/trials.csv) contributes to pass rates. The [review notes](results/review_30.csv) explain decisions for all 30 records on tasks 37, 39 and 40. The mesh review for task 37 applies only to the conditions checked. Task 39 sets the new instrument's total exposure to 1. Task 40 checks the actual data type in the submitted file.
 
-使用 Python 3.11 或更新版本，在 `Optics40/` 目录下运行以下命令可核对逐项成绩、复核记录与分题汇总是否一致。该检查不执行物理仿真，也不对新提交评分。
+Run the following command from `Optics40/` with Python 3.11 or later to check consistency across trial scores, review records and task totals. It performs no physical simulations and does not score new submissions.
 
 ~~~sh
 python -B evaluation/verify_verdicts.py

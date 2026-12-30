@@ -1,12 +1,12 @@
-# 本地复现 25 道专用题
+# Local replay of 25 specialized tasks
 
-Linux x86_64、Python 3.11+ 和本机 Docker。先用配套 R2 离线安装器导入公开基础环境。本目录只需其中的 em 和 lens 两种，不使用作者解。请在可信目录解压后调用，输出目录必须不存在，并位于解压目录外。仅在隔离机器上执行不可信答卷。
+Use Linux x86_64, Python 3.11+ and local Docker. Import the public base environments with the matching R2 offline installer first. This directory uses only the em and lens environments and requires no author solutions. Extract the package in a trusted directory. Choose a new output directory outside the extracted tree. Run untrusted submissions only on an isolated machine.
 
     python3 -I -B Original/Portable/portable.py 10 --prepare
     python3 -I -B Original/Portable/portable.py 10 --submission /tmp/answer --out /tmp/check-10
     python3 -I -B Original/Portable/portable.py 6 --submission /tmp/answer --proofs /tmp/provenance --out /tmp/check-6
 
-- 第 9、11、17、20、28、29 题可以直接评分。第 10、18 题会在独立容器内重新运行冻结的程序，生成本次本地复验的观测证据。
-- 其余 17 题还需受信运行器在实际答题时保存的回执。清单见 [tasks.json](../Photonics31/tasks.json) 中各题的 `required` 和 `optional` 字段。缺必要回执时返回 missing_receipts 和 null 分数。第 8 题的方法审查可能还需要人工裁决。请勿将选手交来的文件当成可信回执。
-- --prepare 只做本地镜像准备，不代表已判分。多道题可复用同一镜像。第 6 题创建专用解释器入口，第 8 题检查 MPI、Meep、NGSolve、JSON Schema，第 12 题使用光学镜头环境。
-- result.json 记录环境、真实镜像 ID、回执摘要、原程序出口和分数。便携复现一律标记 official_image=false。第 10、18 题的原专业镜像无法随包提供，因此只在工作副本中将镜像身份绑定至本地真实镜像，保留隔离、输入校验和计分函数，记录变更前后的散列。原版入口 ../Photonics31/replay.py 及题目文件不改动。
+- Tasks 9, 11, 17, 20, 28 and 29 support direct grading. Tasks 10 and 18 rerun frozen programs in independent containers to generate evidence for this local replay.
+- The other 17 tasks require receipts saved by the trusted runner during solving. See the `required` and `optional` fields in [tasks.json](../Photonics31/tasks.json). Missing required receipts produce `missing_receipts` and a null score. Task 8 may require manual adjudication of the method. Never trust receipts supplied by a participant.
+- `--prepare` prepares local images only. Several tasks can reuse the same image. Task 6 creates a dedicated interpreter entry point, task 8 checks MPI, Meep, NGSolve and JSON Schema, and task 12 uses the lens environment.
+- `result.json` records the environment, actual image ID, receipt digests, original program exit status and score. Portable replay always sets `official_image=false`. The original specialized images for tasks 10 and 18 cannot be distributed in this package. In a working copy only, the runner binds the image identity to the actual local image, preserves isolation, input checks and scoring functions, and records the hashes before and after the change. The original `../Photonics31/replay.py` entry point and task files remain unchanged.

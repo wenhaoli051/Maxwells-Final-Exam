@@ -1,46 +1,46 @@
-# Optics40 统计口径
+# Optics40 evaluation protocol
 
-10 个模型各测 40 题，共通过 **87/400（21.75%）**。其中 11 道题没有模型通过。每个模型与每道题的组合只计一份采纳记录。成绩表示这组模型及工具在本次测试中的表现，无法据此估计多次重复试验的通过概率。
+Ten models each attempted 40 tasks. They passed **87/400 evaluations (21.75%)**. On 11 tasks, none of the models passed. We count one accepted record per model and task. These scores describe the tested models and tools in this evaluation. A single trial per pair cannot estimate the probability of passing on repeated attempts.
 
-## 计分规则
+## Scoring
 
-每条记录以 `effective_score` 为准，1 表示通过，0 表示未通过。单个模型的通过率为通过题数除以 40，整体通过率为所有通过次数除以 400。已采纳的正常超时、用量到限及交卷不完整的记录计入分母。被后续有效测试替代的设施故障、调试和重复试验不计入分母。
+The final decision is `effective_score`, where 1 means pass and 0 means fail. Divide each model's passes by 40 and total passes by 400. The denominators include accepted records for normal timeouts, usage limits and incomplete submissions. They exclude infrastructure failures superseded by valid trials, debugging runs and duplicates.
 
-所有模型在同一题上使用相同的评判口径。第 31、32、33 题都要求通过全部 12 个实例。已提交的成果即使发生后续中断，仍可依据冻结原件独立核验。只有在有证据支持时才采纳复核结果。
+All models face the same criteria for a given task. Tasks 31, 32 and 33 each require all 12 instances to pass. If an interruption occurs after submission, an evaluator can independently check the sealed originals. We adopt a review decision only when supported by evidence.
 
-`native_reward` 记录程序原始返回值，只用于核查。6 条缺少原始数值，复核后采纳 5 个 0 分和 1 个 1 分。另有 3 条程序原始值与最终认定不同。相应的 `review_note_zh` 解释了处理依据。原始数值缺失不能自动按 0 分处理。
+The field `native_reward` preserves the raw program output for audit. Of six records without a numerical native reward, review assigned five zeros and one pass. Three other records have final scores that differ from their native rewards. The corresponding `review_note_en` explains the decision. Never infer a zero from a missing reward.
 
-| 题号 | 采用的依据 | 通过 |
+| Task | Basis for the decision | Passed |
 |---|---|---:|
-| 37 | 非目标耦合峰值上限为 0.60%。有完整复算记录的 5 份交卷使用 5 组加密网格核对。峰值范围仅覆盖已检查的 6 个工况 | 2/10 |
-| 39 | 新仪器总曝光量按 1 计算，须满足相干读出及误差要求 | 0/10 |
-| 40 | 以交卷原件检查材料编号数组的数据类型，再核对物理条件 | 2/10 |
+| 37 | Peak coupling to nontarget modes must stay at or below 0.60%. Five submissions with complete recalculation records were checked on five refined meshes. The peak covers only the six operating conditions examined. | 2/10 |
+| 39 | The new instrument has a total exposure of 1. The coherent readout and error requirements both apply. | 0/10 |
+| 40 | Check the data type of the material ID array in the original submission before evaluating the physical conditions. | 2/10 |
 
-## 交卷状况
+## Submission status
 
-没有文件的共 21 条，另有 3 条未交齐文件，共 24 条，占 6.00%。这些记录与物理预测不准确的情形要分开解释。原生评分目录缺失的两条有答卷，单独列为复核。
+There were 21 records with no files and three more with incomplete submissions, a total of 24 (6.00%). Distinguish these outcomes from inaccurate physical predictions. Two submissions with missing native grading directories appear in a separate review category.
 
-| audit_category | 条数 | 保存的证据 |
+| audit_category | Records | Evidence |
 |---|---:|---|
-| cap | 13 | 单条回复达到输出上限，无交卷附件 |
-| ref | 5 | 框架记录拒答，无交卷附件 |
-| time | 3 | 用满求解时限，无交卷附件 |
-| partial | 3 | 有附件，未交齐必需文件 |
-| review | 2 | DeepSeek 在第 6 题、Claude Opus 在第 18 题均有提交，缺少原生评分目录，独立复评后均为 0 |
-| other | 374 | 不在这次交卷专项检查范围内，不能据此推断附件完整 |
+| cap | 13 | A single reply reached the output limit. No submission files. |
+| ref | 5 | The harness recorded a refusal. No submission files. |
+| time | 3 | The solver exhausted its time allowance. No submission files. |
+| partial | 3 | Some required files were missing. |
+| review | 2 | DeepSeek on task 6 and Claude Opus on task 18 both submitted files but had no native grading directory. Independent regrading gave both a score of 0. |
+| other | 374 | Outside this targeted submission audit. The category alone does not establish completeness. |
 
-`artifact_files` 为去除清单后的附件数，`verifier_files` 为原生评分目录文件数。`audit_reason_zh` 和 `audit_check_zh` 分别记录终止说明和核查依据。`native_exception` 与 `stop_reason` 记录异常类型与停止码，均不替代判分。汇总表的 `no_files` 统计无文件情况，`unsubmitted` 将未交齐也计入，`no_native_verifier` 与 `missing_native_reward` 分别统计原生评分目录与数值缺失。
+`artifact_files` counts submission files excluding the manifest. `verifier_files` counts files in the native grading directory. The fields `audit_reason_en` and `audit_check_en` document the reason for termination and the evidence reviewed. The exception type in `native_exception` and the stop code in `stop_reason` do not determine the score. In the summary tables, `no_files` counts records with no files and `unsubmitted` includes incomplete submissions as well. The fields `no_native_verifier` and `missing_native_reward` count missing native grading directories and missing numerical rewards, respectively.
 
-## 资源与用量
+## Resources and usage
 
-- 名义求解资源为 8 核 CPU、16 GiB 内存、0 GPU、3 小时、累计输入与输出 4500 万 token，独立评分另计。320 条采用 Codex 0.163.0，80 条采用 Claude Code 2.1.326。DeepSeek 使用 V4.1 Flash 1017。`configured_effort` 是各自框架的配置，不能用它直接比较不同服务的实际推理投入。
-- `config_timeout_seconds` 是所选运行段的配置。396 条为 10800 秒。续跑记录中，混元在第 31、36、37 题的配置分别为 6115、2834、6745 秒，Gemini 4 Carbon 在第 34 题的配置为 1719 秒。此前被替代试验的用时和用量未叠加。`solve_seconds`、`verify_seconds`、`wall_seconds` 分别为求解、原生评分和总墙钟秒数。总时间包含初始化和收尾。两条缺少原生评分目录的记录无原生评分秒数。
-- `variant` 为部署记录的匿名标识，共 116 个。同一题存在不同部署标识，不能据此认定它们采用不同科学标准，也无法保证历史目录与当前公开材料逐字节一致。
-- 本次已知用量为 **6,429,006,626 token**。`known_total_tokens` 为输入量与输出量之和。缓存输入和推理输出已包含其中，不再重复计算。`settled_requests` 为已结算请求数。有 8 条记录的 `unknown_or_violation` 非零，汇总表的 `usage_flagged` 统计此类记录数。已知用量不足以推算完整账单。
+- The nominal solver allocation was 8 CPU cores, 16 GiB of RAM, 0 GPUs, 3 hours and 45 million combined input and output tokens. Independent grading had a separate allowance. Codex 0.163.0 handled 320 trials and Claude Code 2.1.326 handled 80. DeepSeek used V4.1 Flash 1017. The field `configured_effort` records the setting in each harness. It cannot directly compare actual reasoning effort across providers.
+- `config_timeout_seconds` gives the configured duration for the selected run segment. It was 10800 seconds for 396 records. For resumed Hunyuan runs on tasks 31, 36 and 37, the limits were 6115, 2834 and 6745 seconds, respectively. The resumed Gemini 4 Carbon run on task 34 had 1719 seconds. We exclude time and usage from earlier superseded attempts. `solve_seconds`, `verify_seconds` and `wall_seconds` give the solver time, native grading time and total elapsed time in seconds. The last includes setup and cleanup. Two records without native grading directories lack native grading times.
+- `variant` is an anonymized deployment identifier. There are 116 distinct identifiers. Different identifiers for one task do not establish different scientific standards. Historical directories may differ byte for byte from the current public files.
+- Known usage totals **6,429,006,626 tokens**. `known_total_tokens` adds input and output tokens, including cached input and reasoning output exactly once. `settled_requests` counts settled requests. Eight records have a nonzero `unknown_or_violation` value. The summary field `usage_flagged` counts these records. Known usage cannot establish the full cost.
 
-## 如何复算
+## Reproducing the results
 
-在 `Optics40/` 目录下使用 Python 3.11 或更新版本执行。仅需标准库。命令不联网，不调用模型，也不运行仿真。
+Run the following commands from `Optics40/` with Python 3.11 or later. They use only the standard library and require no network access, model calls or simulations.
 
 ~~~sh
 python -B analysis/reproduce.py
@@ -48,20 +48,20 @@ python -B analysis/plot.py --check
 python -B evaluation/verify_verdicts.py
 ~~~
 
-第一条命令从 400 条明细重算各项统计，与已发布的分模型、分题和分维度汇总表逐字段比较。加 `--output reproduced` 可输出新表。后两条分别核对图中 400 个格子及评分复核记录。
+The first command recomputes the statistics from all 400 records and compares them field by field with the published model, task and dimension summaries. Add `--output reproduced` to write fresh tables. The remaining commands verify all 400 cells in the figure and the scoring review records, respectively.
 
-## 数据索引
+## Data index
 
-CSV 均在 `results/` 下，编码为带 BOM 的 UTF-8。题号使用 1 至 40 的整数，按 `question` 和 `model_key` 联查。空白表示缺失或不适用。
+The CSV files in `results/` use UTF-8 with a byte order mark. Task numbers are integers from 1 through 40. Join records on `question` and `model_key`. Blank cells indicate missing or inapplicable values.
 
-| 文件 | 用途 |
+| File | Contents |
 |---|---|
-| tasks.csv、dimensions.csv | 40 题的编号、版本、领域、能力、对象层级和科研技能，以及 22 个分类代码的解释 |
-| models.csv | 模型名、标识、执行框架、版本及配置档位 |
-| trials.csv | 400 条逐次成绩、复核说明、交卷状况、时长和已知用量 |
-| review_30.csv | 第 37、39、40 题共 30 条复核依据，均已包含在 400 条内 |
-| by_model.csv | 各模型及整体的成绩。查看完整题集时选择 `group=all` |
-| by_task.csv | 每道题在 10 个模型上的汇总 |
-| by_dimension.csv | 逐模型和整体的分维度汇总。同一道题在四个维度各出现一次，不能跨维度相加 |
+| tasks.csv, dimensions.csv | The number, version, domain, ability, physical level and research skill for each of the 40 tasks, plus definitions of the 22 classification codes |
+| models.csv | Model names, IDs, harnesses, versions and effort settings |
+| trials.csv | Scores, review notes, submission status, timing and known usage for 400 evaluations |
+| review_30.csv | Decision evidence for 30 records on tasks 37, 39 and 40, already included in the 400 |
+| by_model.csv | Per-model and overall results. Select `group=all` for the full set. |
+| by_task.csv | Each task's results across the ten models |
+| by_dimension.csv | Per-model and overall results by dimension. Each task appears once in each of four dimensions. Do not add counts across dimensions. |
 
-选题与修订参考过模型试做表现，题集偏重较难的研究问题。模型之间的结果还受所用框架和工具影响，不能直接外推到整个光学领域。
+Pilot performance informed task selection and revision, favoring challenging research problems. Differences in harnesses and tools also affect model results. The scores cannot be generalized directly to all of optics.

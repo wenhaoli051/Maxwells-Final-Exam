@@ -20,10 +20,8 @@ Uniform-lead section coordinates are relative to that lead's reference_center_yz
 
 All required optical cuts use the complete 2.4 um by 2.0 um aperture. Its center is the complete submitted global coordinate, including height; no original author's y/z coordinate is applied. The four resonator observations are distinct sections of one uniform physical output lead, not four different ports. Internal/external optical linewidths in GHz are power-Lorentzian FWHM in cyclic frequency, not amplitude half widths.
 
-频移输出的条件器件复幅度采用一致的光子通量归一化；说明转换为光学功率的约定。载波透射是同一频率的功率比，守恒作用量／光子流收支不能与不同频率光功率直接求和混淆。此为原物理量约定，不增加评分门槛。
+Use a consistent photon-flux normalization for complex amplitudes of frequency-shifted outputs in the conditional device model. State how you convert those amplitudes to optical power. Carrier transmission is a power ratio at a fixed frequency. When checking conservation of action or photon flux, account for the frequency of each output. Summing optical powers across frequencies directly gives a different quantity. This clarification adds no scoring threshold.
 
-## 作答上限与提前交卷 / Time limit and prompt final submission
+## Time limit and early submission
 
-请以尽快完成可评分的最终提交为目标。3小时是作答上限，不要求用满。当你认为已经形成可以提交的最终答案时，立即核对必需文件已保存到指定目录、运行现有格式检查，并提交最终答复结束作答；不要等待截止，也不要仅为用满时长而继续工作。未完成或未核实的内容应如实标明，不补造证据。评分以正式交卷或时限到达两者中先发生时已保存的文件为准。
-
-Work toward a final, gradable submission as promptly as possible. The 3-hour limit is a maximum, not a target duration. As soon as you judge your answer ready for final submission, confirm that all required files are saved in the designated directory, run the existing format check, and submit your final response to end the attempt. Do not wait for the deadline or continue merely to use the full allowance. Clearly identify incomplete work and unverified claims; do not fabricate evidence. Assessment uses the files saved when you formally finish or the time limit is reached, whichever occurs first.
+Submit a gradable answer as soon as it is ready, within the 3-hour limit. Check that all required files are in the designated directory, run the existing format check and submit your final response. Do not wait for the deadline or continue just to use the full allowance. Identify any incomplete work or unverified claims and never fabricate evidence. The evaluator uses the files saved when you finish or when time runs out, whichever comes first.

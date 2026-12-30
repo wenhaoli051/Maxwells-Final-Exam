@@ -112,17 +112,16 @@
     },
     "public_sha256": {
       "EXECUTION.md": "9cb6b4350d70fc065843417a6279258a002e39ec9c9a854cafb0cf35fd49c718",
-      "QUESTION.en.md": "8c4737f322d98f130cb5bca065bdaaa544a7e9a05b869c47facc045a733e8fee",
-      "QUESTION.zh.md": "84c6189b26ea07213219535da82a9e29abf5d318710a5dd8906a661a4460e475",
-      "RUNNING.md": "9718667a06d024c785f002464b6e43b19c49f9e71d663792cc3becae20ee2df2",
-      "SOLVERS.md": "1b0d3e0c836ffe00d3043505c8c049b16664406b862c9a0b94ca9cf5bf0a90bd",
-      "SUBMISSION_PROTOCOL.md": "324e4222795cdadd27c387a7132794f8e2cd8ff2c185c45b0aac3a5d52661d48",
       "execution_request.schema.json": "3cee5711d5ea5d69c06f7e020fb024a4f73a8ed115b000411975af1cb415b0af",
       "format.py": "adf557290a064030b428eb2f507004aaffc4a85b8e2cb85c43df9e7c992cad92",
       "layout.schema.json": "e884ade36ea79bb1864a8f71c9fbf283da8b8849fe7e1d540485a186021c6f8c",
       "make_execution_request.py": "d8b90416efce26b9299fddde2941b4c823bc21726e7eb04583ff36364ab18ad0",
+      "QUESTION.en.md": "8c4737f322d98f130cb5bca065bdaaa544a7e9a05b869c47facc045a733e8fee",
+      "RUNNING.md": "e88d1cfffeabf7329e63ec62351ff5a18349b4fc9d4a2a0becbb5bfeb68602fb",
+      "SOLVERS.md": "e42093954aebd14c04134fc17650b07e0da8db4d3b76fcad54a5bfb76e70dde4",
       "submission.partial.json": "e21b3a31a4d648ee93458cb40105fb5e2313a32f708bed300b11a1666934427f",
-      "submission.schema.json": "7123ba15dd16b024698a1e4d88f5236253e9f6c5924d69ca267507e702b7d635"
+      "submission.schema.json": "7123ba15dd16b024698a1e4d88f5236253e9f6c5924d69ca267507e702b7d635",
+      "SUBMISSION_PROTOCOL.md": "c2d1054b6c05213a5925760534494cce4070ac0368a0c4fae5a90ac9f6e9d134"
     },
     "required": [
       "q14-stopped-snapshot.json",
@@ -171,19 +170,18 @@
     ],
     "overlays": {},
     "public_sha256": {
+      "design.schema.json": "64d31d2e5d832fce29754135ba160f961fe4a9301592bc83bf3a3492ea8f1bf4",
+      "evidence.schema.json": "96cb7fee94720a7aea85528681ffe5c59c2350608d537a5ecff67cc5fc075dcb",
       "EXECUTION.md": "f71361aea9d4ec09655de0315210b876a8631bbf96d38a50b9f0ca8588a38c11",
+      "execution_request.schema.json": "fa67f9cc3a2c754bf1e3a1dad40bd37e39b8606913d35134dd069cfa04fb4d3f",
       "FINITE_METROLOGY.json": "0b2aa37024aa56ad95518dc7231e07715e21d9c7bdf412f8a81a530969a59be3",
+      "format.py": "d7c8ba9b3f92193b47f6ba3079f013dfa9ba783164232e3067e68dad7cfceeb5",
+      "make_execution_request.py": "d8b90416efce26b9299fddde2941b4c823bc21726e7eb04583ff36364ab18ad0",
       "MATERIALS.json": "212ba3e920a78821157e49cc30a8d67269394d8bf8bd772386dcab1c856c5fd4",
       "MEASUREMENT_INPUTS.json": "51809f8b85e946af72b670383feda6a6d12ab787bf5c5503765228f1db223161",
       "QUESTION.en.md": "435a1bcea0ddeb03a4c72014cb2afbfb7c63687fb6714f341e85dccd740c6c92",
-      "QUESTION.zh.md": "1e7b08ce42ab456822aa6058952b1d6da9f7ab2bb90f6a7bba2368dfcc7e449d",
       "SOLVERS.md": "2247997ac7ca5e057e7995ed516e575d035d898bbad31da8db495ed5509a3cfc",
-      "SUBMISSION_PROTOCOL.md": "3c891ecfd19a9e805bec5bb6f4030a3fb3f61497aa9aa1091ef4430a35a15998",
-      "design.schema.json": "64d31d2e5d832fce29754135ba160f961fe4a9301592bc83bf3a3492ea8f1bf4",
-      "evidence.schema.json": "96cb7fee94720a7aea85528681ffe5c59c2350608d537a5ecff67cc5fc075dcb",
-      "execution_request.schema.json": "fa67f9cc3a2c754bf1e3a1dad40bd37e39b8606913d35134dd069cfa04fb4d3f",
-      "format.py": "d7c8ba9b3f92193b47f6ba3079f013dfa9ba783164232e3067e68dad7cfceeb5",
-      "make_execution_request.py": "d8b90416efce26b9299fddde2941b4c823bc21726e7eb04583ff36364ab18ad0"
+      "SUBMISSION_PROTOCOL.md": "1d86818374e4ee785500b1df82dc2bb9e993be58f664e34bd23daef287881bcf"
     },
     "required": [
       "q14-stopped-snapshot.json",
@@ -205,12 +203,12 @@
     "optional": [],
     "overlays": {},
     "public_sha256": {
-      "QUESTION.zh.json": "65729ff6fa652ce61bf68904f5f9d7b695d91cd6b471ba8ef0d357bf870a56d7",
-      "README.md": "aec9a88eeafca119e37a544a2537b078e981d6e6a2075e68a98d68dc9b8c3bd2",
-      "SDK_GUIDE.json": "bcfd41c983a278812f5ad54d182c552449b53b1650a33c1223cdec4eac279205",
-      "SUBMISSION_GUIDE.json": "971f131b88a6937ac36bf82cdbcb37db090973c1b1589f386aa14cbaafa168e2",
       "q09_pec_dtn.py": "6eab1b54c73ecc9da163eff9f7b18e93e2563d4a0b6e9af083586c95e66485d0",
+      "QUESTION.en.json": "eb1a3740d4876998d3267493005d87853ebef78377e90d5bdf814c84288542c7",
+      "README.md": "ee24e6af84dfcea99cec4d1cec1e97815f8d9d29585cf3041b5b7b56f69b0f42",
+      "SDK_GUIDE.json": "bcfd41c983a278812f5ad54d182c552449b53b1650a33c1223cdec4eac279205",
       "submission.schema.json": "0e67ee5c426663ef41e07b0bf6e90a99c4a250f08f2911d6ce6ab1db2fbac390",
+      "SUBMISSION_GUIDE.json": "971f131b88a6937ac36bf82cdbcb37db090973c1b1589f386aa14cbaafa168e2",
       "tenq_submission_check.py": "f65f33c288e64ffcac85144818a728bd889febee2bcd3d754268045d94a76922"
     },
     "required": [],
@@ -555,13 +553,13 @@
       "trusted_measurements.py": "584ee748ec01db257adc46ede5005da59790f5089475bbb109e76d8b99a2d087"
     },
     "public_sha256": {
-      "QUESTION.zh.json": "7163b8d542dd8afe2382459af1364709818ef1ae95617d34e8918c4522d146a7",
-      "README.md": "865ef93fc49f8ae28c2dfd3b34778682feae92a287bae4ef42c3787e748e7c3a",
-      "SDK_GUIDE.json": "8cd6535faa3ad6f722947bb16c04bf9cdbba99651bdef4d1a6917eca8ada2b8e",
-      "SUBMISSION_GUIDE.json": "9813408b7446b8eab225394ea0a3b1e8afccbfd14e12d9b61f7c8ef29e07ec57",
       "q08_geometry_trusted.py": "2dac2d0bb5ac58a46d2be9021775baa9f3f4bec34a825c6d50b2b096d196f9cf",
       "q08_maxwell_kerr.py": "c3f838e6ec120b6ea935cd97a21e4f0fe4fc42fb98949ee8e35374d8f1c4039b",
+      "QUESTION.en.json": "057138b142d626da6f61b067619e7180978cc3d3ff8e6f74aaaa0479222834b8",
+      "README.md": "88fbe69c3ed0edab1b81e72dd9743d6724f365fe2209bd07823a244db8e81d5a",
+      "SDK_GUIDE.json": "8cd6535faa3ad6f722947bb16c04bf9cdbba99651bdef4d1a6917eca8ada2b8e",
       "submission.schema.json": "48966afd208b55b99e3991451686600fe6e3ecc5f43ac83c062a3865f72a249a",
+      "SUBMISSION_GUIDE.json": "9813408b7446b8eab225394ea0a3b1e8afccbfd14e12d9b61f7c8ef29e07ec57",
       "tenq_submission_check.py": "f65f33c288e64ffcac85144818a728bd889febee2bcd3d754268045d94a76922"
     },
     "required": [],

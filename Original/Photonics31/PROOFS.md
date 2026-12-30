@@ -1,44 +1,44 @@
-> 新试次请用[完整运行入口](../../README.md)。下文只说明如何复核已经封存的宿主记录。run.py 会自动执行这一步。
+> For new trials, use the [full evaluation workflow](../../README.md). The instructions below cover verification of sealed host records. The `run.py` entry point performs this step automatically.
 
-# 17 道题如何使用已保存的宿主记录
+# Using saved host records for 17 tasks
 
-这 17 题需要回答两件事：答卷中的数值是否正确，以及规定的程序或科学工具是否真正执行过。后一项需要可信宿主在求解期间保存记录。仅有最终代码、数值或模型自己写的调用日志时，不能补出原有执行历史。
+These tasks require evaluators to establish both numerical accuracy and actual execution of the required program or scientific tool. The latter requires records captured by a trusted host during solving. Final code, numerical results and logs written by the model cannot reconstruct that history.
 
-`collect_proofs.py` 只读取**已经结束的、由评测方全程控制的 Harbor 试次目录**。它检查快照和答卷的关联，把指定记录逐字节复制到供 `replay.py --proofs` 使用的新目录。它不安装监控插件，不运行模型，不补签记录，也不判分。
+`collect_proofs.py` reads only **completed Harbor trial directories under continuous evaluator control**. It checks how the snapshot relates to the submission and copies the required records byte for byte to a fresh directory for `replay.py --proofs`. It cannot install a monitor, run a model, issue records retroactively or assign scores.
 
-## 先确认当前入口能做什么
+## What each entry point provides
 
-| 环境或入口 | 可以得到什么 | 对这 17 题的限制 |
+| Environment or entry point | Output | Limits for these 17 tasks |
 |---|---|---|
-| 通用 Harbor、公开版的 `lab.py run` 或示例代理 | 求解环境、提交文件和交卷检查 | 单独使用不会产生本页所需的受保护执行记录。交卷检查返回 1 不能证明该题通过。 |
-| 公开练习自评的 `record_local.py`，如另行安装 | 对设计再做一次本地测量，便于调试 | 仅供练习。无法还原答题时的历史调用或项目执行过程。 |
-| 已部署专用记录程序的受信任宿主 | 记录实际发生的求解器调用或项目执行，停止求解后封存答卷并登记评分启动 | 如果保留了下表的原始文件，可以用本工具转存。工具无法验证一个第三方交来的整套试次目录确实来自可信主机。 |
-| `replay.py` | 在隔离的评分环境重算答卷、检查对应记录 | 输入必须与已停止的答卷一致。缺少可信记录时保留待核，不把这种缺失直接记成 0。 |
+| Standard Harbor, public `lab.py run` or example agent | Solver environment, submission files and a hand-in check | These alone do not produce the protected execution records required here. A hand-in flag of 1 cannot establish a pass. |
+| Local practice tool `record_local.py`, if installed separately | A fresh local measurement of a design for debugging | Practice only. It cannot recover historical calls or project execution during solving. |
+| Trusted host with a dedicated recorder | Records actual solver calls or project runs, seals the submission after solving stops and records the start of grading | The collector can export the original files listed below if retained. It cannot authenticate an entire trial directory supplied by a third party. |
+| `replay.py` | Recalculates the submitted work in an isolated grading environment and checks the associated records | Inputs must match the files captured after shutdown. Missing trusted records leave the score pending, without assigning a zero. |
 
-另外 8 道专用题中，第 9、11、17、20、28、29 题无需 `--proofs`。第 10、18 题在独立环境回放相机或采集程序，由回放流程产生新的测量结果。其他原生题按各自的评分入口执行。
+Of the other eight specialized tasks, 9, 11, 17, 20, 28 and 29 require no `--proofs`. Tasks 10 and 18 replay the camera or acquisition program in an independent environment to generate new observations. The remaining native tasks use their own grading entry points.
 
-## 记录分别从哪里来
+## Sources of evidence
 
-| 题号 | 传给评分器的文件 | 原始记录来源 |
+| Tasks | Files passed to the grader | Original records |
 |---|---|---|
-| 1、2、3、4、7、12、15、16、19、21、24、25 | `photonics-required-solver-use.json` | 宿主侧科学工具服务把实际调用、相关设计摘要与结果绑定。 |
-| 22、23、30 | 上述文件及 `q14-stopped-snapshot.json`、`q14-verifier-start.json` | 同时验证交卷后未再修改设计与输入文件。 |
-| 6、8 | `q14-stopped-snapshot.json`、`q14-verifier-start.json`、`student-execution-final.json` | 宿主项目执行器登记实际执行过的源文件和设计，提交冻结后绑定执行记录。 |
+| 1, 2, 3, 4, 7, 12, 15, 16, 19, 21, 24, 25 | `photonics-required-solver-use.json` | The host scientific tool service binds actual calls to the relevant design digests and results. |
+| 22, 23, 30 | The file above plus `q14-stopped-snapshot.json` and `q14-verifier-start.json` | Additional checks establish that the design and input files remained unchanged after submission. |
+| 6, 8 | `q14-stopped-snapshot.json`, `q14-verifier-start.json`, `student-execution-final.json` | The host project runner records the source and design it executed, then binds those records to the frozen submission. |
 
-注意这些源文件位于**单次试次根目录**，不在交卷文件夹内。调用服务应在作答开始前接入，停止后仅从宿主保留的原始绑定记录收集。所有 17 题都需要试次标识、结束状态、冻结清单和原始评分启动记录供采集程序核对。来源与评测容器中的名称对应如下。
+The source files reside at the **root of an individual trial**, outside its submission directory. Connect the service before solving starts. After the solver stops, collect only the original records retained by the host. For all 17 tasks, the collector checks the trial ID, completion status, frozen manifest and original record of verifier startup. The names map to the grading container as follows.
 
-| 已有宿主文件 | 交给 `--proofs` 的名称 |
+| Host file | Name in `--proofs` |
 |---|---|
 | `trusted_required_solver_use.json` | `photonics-required-solver-use.json` |
 | `trusted_submission_snapshot.json` | `q14-stopped-snapshot.json` |
 | `trusted_verifier_start.json` | `q14-verifier-start.json` |
 | `trusted_student_execution_final.json` | `student-execution-final.json` |
 
-第 8 题若需方法人工审阅，只有评测方独立完成审阅、核对同一冻结版本与执行编号后，才可另行提供该次已有的 `new03-method-adjudication.json`。本工具不自动选择人工判定，执行成功也不自动代表方法审核通过。
+If task 8 requires manual review of the method, the evaluator may separately provide the trial's existing `new03-method-adjudication.json` only after an independent review and confirmation of the same frozen version and execution ID. The collector never selects a manual decision automatically. Successful execution alone cannot establish that the method passed review.
 
-## 在已有专用记录的机器上复评
+## Regrading on a host with existing records
 
-以下命令在包含 `Original/` 的目录执行，使用可信的 Linux 评测宿主与已安装的相应评分镜像。不要给作答容器挂载试次根目录或评分目录。将示例中的 `TRIAL` 换为**当前宿主自己生成且未改名的已结束原生试次目录**。请勿使用参评者上传的压缩包、提交目录或从提交解出的日志作为来源。
+Run these commands from the directory containing `Original/` on a trusted Linux evaluation host with the appropriate grading images installed. Keep the trial root and grading directory out of the solver container. Set `TRIAL` to an **unrenamed, completed native trial directory generated by this host**. Never use an archive uploaded by a participant, a submission directory or logs extracted from one as the source.
 
 ```bash
 set -eu
@@ -53,12 +53,11 @@ python3.12 -I -B Original/Photonics31/replay.py 30 --tasks Optics40/tasks \
 cat "$WORK/replay/result.json"
 ```
 
-第一条 Python 命令成功时返回 `copied_existing_records`、文件摘要和 `submission_subdir`。第 6 题等若显示 `artifacts/app/submission`，第二条命令的 `--submission` 请改为 `"$TRIAL/artifacts/app/submission"`。实际成绩以复评程序的结果文件为准。宿主记录如实记载未调用、执行错误或证据与设计不符时，原评分器仍可据此拒绝交卷。
+On success, the first Python command returns `copied_existing_records`, file digests and `submission_subdir`. If that subdirectory is `artifacts/app/submission`, as it can be for task 6, change the second command's `--submission` value to `"$TRIAL/artifacts/app/submission"`. Read the actual score from the replay result file. The original verifier may reject a submission if the host records show a missing tool call, an execution error or a mismatch between evidence and design.
 
-## 常见阻断
+## Troubleshooting
 
-- `missing_host_record` 或 `proofs_unavailable` 说明原始记录缺失或不安全。先查原宿主的完整试次备份。若启动前没有接入专用记录服务，就只能保留答卷做数值检查，或由已配置的主机重新完整测试。
-- `wrong_task`、`trial_id_or_completion_mismatch` 或 `submission_differs_from_snapshot` 说明记录与任务、目录名或字节版本不符。请核对原始目录，不要手工修改摘要。
-- 复制程序只对既有记录和封存文件做关联核验。评分器会进一步核对任务协议。JSON 文件本身不能证明签发方身份，评测方必须始终控制宿主文件并将候选程序与其隔离。
-- 记录中可能含本机路径、进程标识及未公开的实验信息。请在本机保存，避免提交到公共仓库。
-
+- `missing_host_record` or `proofs_unavailable` means the original record is missing or unsafe. Check the complete trial backup on the original host. If the dedicated recorder was absent at startup, retain the submission for numerical checks or run a new complete evaluation on a configured host.
+- `wrong_task`, `trial_id_or_completion_mismatch` or `submission_differs_from_snapshot` indicates a mismatch with the task, directory name or file contents. Check the original directory. Never edit the digests manually.
+- The collector checks the association between existing records and sealed files. The grader then checks the task protocol. A JSON file alone cannot authenticate its issuer. The evaluator must maintain control of the host files and isolate them from participant programs throughout.
+- Records can contain local paths, process IDs and unpublished experimental information. Keep them locally and out of public repositories.

@@ -8,7 +8,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fdtd-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "Meep",
     "files": {
       "tasks/1/instruction.md": "0407e252be81c73ba3f7b102050de906920baf6cf1371970a13600daad36b44a",
@@ -29,7 +29,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fdtd-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "Meep",
     "files": {
       "tasks/2/instruction.md": "ee477849b7a2af13ee36dea9190488bf5e4de23010094a028c4a7dc29651e9db",
@@ -50,7 +50,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fdtd-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "Meep",
     "files": {
       "tasks/3/instruction.md": "a1d3049e60c3709d5106d466a9c14793ef4dda48bc3d839b0fe8ad950108ca3b",
@@ -74,7 +74,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fem-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "SciPy / SuperLU",
     "files": {
       "tasks/4/instruction.md": "ec8c9351c77c7b65def130d524247f6371ad7380a0c3740dc42468c7ed49d03a",
@@ -101,7 +101,7 @@
         "dst": "/usr/local/lib/python3.12/site-packages/public_io.py"
       }
     ],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NumPy / SciPy",
     "files": {
       "tasks/5/instruction.md": "0466c2a56415851d189d2fb855bf49be43b0aa6edb9c14e0a4263bd0cf5f4ffa",
@@ -120,32 +120,31 @@
   },
   "6": {
     "number": "6",
-    "image": "optics40-lab/6:r2-d86bc0ef74d1",
+    "image": "optics40-lab/6:r2-956d41efccfc",
     "workdir": "/app/submission",
     "input_src": "tasks/6/environment/public",
     "input_dst": "/app/q01/public",
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fem-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NGSolve / Netgen / Meep / MPB / S4",
     "files": {
-      "tasks/6/instruction.md": "8c4737f322d98f130cb5bca065bdaaa544a7e9a05b869c47facc045a733e8fee",
       "tasks/6/environment/public/EXECUTION.md": "9cb6b4350d70fc065843417a6279258a002e39ec9c9a854cafb0cf35fd49c718",
+      "tasks/6/environment/public/QUESTION.en.md": "8c4737f322d98f130cb5bca065bdaaa544a7e9a05b869c47facc045a733e8fee",
+      "tasks/6/environment/public/RUNNING.md": "e88d1cfffeabf7329e63ec62351ff5a18349b4fc9d4a2a0becbb5bfeb68602fb",
+      "tasks/6/environment/public/SOLVERS.md": "e42093954aebd14c04134fc17650b07e0da8db4d3b76fcad54a5bfb76e70dde4",
+      "tasks/6/environment/public/SUBMISSION_PROTOCOL.md": "c2d1054b6c05213a5925760534494cce4070ac0368a0c4fae5a90ac9f6e9d134",
       "tasks/6/environment/public/execution_request.schema.json": "3cee5711d5ea5d69c06f7e020fb024a4f73a8ed115b000411975af1cb415b0af",
       "tasks/6/environment/public/format.py": "adf557290a064030b428eb2f507004aaffc4a85b8e2cb85c43df9e7c992cad92",
       "tasks/6/environment/public/layout.schema.json": "e884ade36ea79bb1864a8f71c9fbf283da8b8849fe7e1d540485a186021c6f8c",
       "tasks/6/environment/public/make_execution_request.py": "d8b90416efce26b9299fddde2941b4c823bc21726e7eb04583ff36364ab18ad0",
-      "tasks/6/environment/public/QUESTION.en.md": "8c4737f322d98f130cb5bca065bdaaa544a7e9a05b869c47facc045a733e8fee",
-      "tasks/6/environment/public/QUESTION.zh.md": "84c6189b26ea07213219535da82a9e29abf5d318710a5dd8906a661a4460e475",
-      "tasks/6/environment/public/RUNNING.md": "9718667a06d024c785f002464b6e43b19c49f9e71d663792cc3becae20ee2df2",
-      "tasks/6/environment/public/SOLVERS.md": "1b0d3e0c836ffe00d3043505c8c049b16664406b862c9a0b94ca9cf5bf0a90bd",
       "tasks/6/environment/public/submission.partial.json": "e21b3a31a4d648ee93458cb40105fb5e2313a32f708bed300b11a1666934427f",
       "tasks/6/environment/public/submission.schema.json": "7123ba15dd16b024698a1e4d88f5236253e9f6c5924d69ca267507e702b7d635",
-      "tasks/6/environment/public/SUBMISSION_PROTOCOL.md": "324e4222795cdadd27c387a7132794f8e2cd8ff2c185c45b0aac3a5d52661d48"
+      "tasks/6/instruction.md": "8c4737f322d98f130cb5bca065bdaaa544a7e9a05b869c47facc045a733e8fee"
     },
     "base": "optics40-public/em:r2-145311be6834",
-    "build": "d86bc0ef74d1f652b1e2ef0ed17c116ddb1491a54eb034cce3ac2ab01468ae25"
+    "build": "956d41efccfc29eb732e57a627c6c87011c70563960bd1d91f6549a1c605709e"
   },
   "7": {
     "number": "7",
@@ -156,7 +155,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fem-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NGSolve",
     "files": {
       "tasks/7/instruction.md": "e950205e6d5cc52b27ea03238fd693c8befb0f60226fc5db54bbb8a6482206a9",
@@ -172,57 +171,56 @@
   },
   "8": {
     "number": "8",
-    "image": "optics40-lab/8:r2-5bf20f389d9f",
+    "image": "optics40-lab/8:r2-96cfe30fc241",
     "workdir": "/app/submission",
     "input_src": "tasks/8/environment/public",
     "input_dst": "/app/public",
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fem-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "Meep / NGSolve",
     "files": {
-      "tasks/8/instruction.md": "a682abe94fbc5858bfc228f35b989ba9aaea36e4b236667c788e9781354e6121",
-      "tasks/8/environment/public/design.schema.json": "64d31d2e5d832fce29754135ba160f961fe4a9301592bc83bf3a3492ea8f1bf4",
-      "tasks/8/environment/public/evidence.schema.json": "96cb7fee94720a7aea85528681ffe5c59c2350608d537a5ecff67cc5fc075dcb",
       "tasks/8/environment/public/EXECUTION.md": "f71361aea9d4ec09655de0315210b876a8631bbf96d38a50b9f0ca8588a38c11",
-      "tasks/8/environment/public/execution_request.schema.json": "fa67f9cc3a2c754bf1e3a1dad40bd37e39b8606913d35134dd069cfa04fb4d3f",
       "tasks/8/environment/public/FINITE_METROLOGY.json": "0b2aa37024aa56ad95518dc7231e07715e21d9c7bdf412f8a81a530969a59be3",
-      "tasks/8/environment/public/format.py": "d7c8ba9b3f92193b47f6ba3079f013dfa9ba783164232e3067e68dad7cfceeb5",
-      "tasks/8/environment/public/make_execution_request.py": "d8b90416efce26b9299fddde2941b4c823bc21726e7eb04583ff36364ab18ad0",
       "tasks/8/environment/public/MATERIALS.json": "212ba3e920a78821157e49cc30a8d67269394d8bf8bd772386dcab1c856c5fd4",
       "tasks/8/environment/public/MEASUREMENT_INPUTS.json": "51809f8b85e946af72b670383feda6a6d12ab787bf5c5503765228f1db223161",
       "tasks/8/environment/public/QUESTION.en.md": "435a1bcea0ddeb03a4c72014cb2afbfb7c63687fb6714f341e85dccd740c6c92",
-      "tasks/8/environment/public/QUESTION.zh.md": "1e7b08ce42ab456822aa6058952b1d6da9f7ab2bb90f6a7bba2368dfcc7e449d",
       "tasks/8/environment/public/SOLVERS.md": "2247997ac7ca5e057e7995ed516e575d035d898bbad31da8db495ed5509a3cfc",
-      "tasks/8/environment/public/SUBMISSION_PROTOCOL.md": "3c891ecfd19a9e805bec5bb6f4030a3fb3f61497aa9aa1091ef4430a35a15998"
+      "tasks/8/environment/public/SUBMISSION_PROTOCOL.md": "1d86818374e4ee785500b1df82dc2bb9e993be58f664e34bd23daef287881bcf",
+      "tasks/8/environment/public/design.schema.json": "64d31d2e5d832fce29754135ba160f961fe4a9301592bc83bf3a3492ea8f1bf4",
+      "tasks/8/environment/public/evidence.schema.json": "96cb7fee94720a7aea85528681ffe5c59c2350608d537a5ecff67cc5fc075dcb",
+      "tasks/8/environment/public/execution_request.schema.json": "fa67f9cc3a2c754bf1e3a1dad40bd37e39b8606913d35134dd069cfa04fb4d3f",
+      "tasks/8/environment/public/format.py": "d7c8ba9b3f92193b47f6ba3079f013dfa9ba783164232e3067e68dad7cfceeb5",
+      "tasks/8/environment/public/make_execution_request.py": "d8b90416efce26b9299fddde2941b4c823bc21726e7eb04583ff36364ab18ad0",
+      "tasks/8/instruction.md": "a682abe94fbc5858bfc228f35b989ba9aaea36e4b236667c788e9781354e6121"
     },
     "base": "optics40-public/em:r2-145311be6834",
-    "build": "5bf20f389d9ff7918b50a0421ee9543bacd480b8c1c908704f1bf4fb0f329043"
+    "build": "96cfe30fc2417f5f2d15c532dfc8a86970d2052165c44a344f8b7d54b1666de4"
   },
   "9": {
     "number": "9",
-    "image": "optics40-lab/9:r2-3986b78b6c4d",
+    "image": "optics40-lab/9:r2-d03ce390d53a",
     "workdir": "/app/submission",
     "input_src": "tasks/9/environment/public",
     "input_dst": "/app/public",
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fem-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NumPy / SciPy",
     "files": {
-      "tasks/9/instruction.md": "cf28382d99db2fc672985590313594506c9d331f266c70d03308c632a57abd09",
-      "tasks/9/environment/public/q09_pec_dtn.py": "6eab1b54c73ecc9da163eff9f7b18e93e2563d4a0b6e9af083586c95e66485d0",
-      "tasks/9/environment/public/QUESTION.zh.json": "298f04845df06a24429893ba896ae2b52555f4671ac8964730fde620d72968ef",
-      "tasks/9/environment/public/README.md": "aec9a88eeafca119e37a544a2537b078e981d6e6a2075e68a98d68dc9b8c3bd2",
+      "tasks/9/environment/public/QUESTION.en.json": "016c33a8e16de7dad798c5da70857ab3ac3ecde8487bdad3d7c4a108d018295d",
+      "tasks/9/environment/public/README.md": "ee24e6af84dfcea99cec4d1cec1e97815f8d9d29585cf3041b5b7b56f69b0f42",
       "tasks/9/environment/public/SDK_GUIDE.json": "bcfd41c983a278812f5ad54d182c552449b53b1650a33c1223cdec4eac279205",
-      "tasks/9/environment/public/submission.schema.json": "0e67ee5c426663ef41e07b0bf6e90a99c4a250f08f2911d6ce6ab1db2fbac390",
       "tasks/9/environment/public/SUBMISSION_GUIDE.json": "971f131b88a6937ac36bf82cdbcb37db090973c1b1589f386aa14cbaafa168e2",
-      "tasks/9/environment/public/tenq_submission_check.py": "f65f33c288e64ffcac85144818a728bd889febee2bcd3d754268045d94a76922"
+      "tasks/9/environment/public/q09_pec_dtn.py": "6eab1b54c73ecc9da163eff9f7b18e93e2563d4a0b6e9af083586c95e66485d0",
+      "tasks/9/environment/public/submission.schema.json": "0e67ee5c426663ef41e07b0bf6e90a99c4a250f08f2911d6ce6ab1db2fbac390",
+      "tasks/9/environment/public/tenq_submission_check.py": "f65f33c288e64ffcac85144818a728bd889febee2bcd3d754268045d94a76922",
+      "tasks/9/instruction.md": "cf28382d99db2fc672985590313594506c9d331f266c70d03308c632a57abd09"
     },
     "base": "optics40-public/em:r2-145311be6834",
-    "build": "3986b78b6c4d3f836459bae72eda6d47d45bf9f69c33835a019d83afc27e96b7"
+    "build": "d03ce390d53ad035a566ba2611a986006ae21526e2bc83b576cf963ccde3bab0"
   },
   "10": {
     "number": "10",
@@ -233,7 +231,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fem-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NumPy / SciPy",
     "files": {
       "tasks/10/instruction.md": "bd2a84b3ad98def3c9b9ef8331beac6badcf8ab2676f9a15338c7be431e1a8b1",
@@ -253,7 +251,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fem-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "RCWA",
     "files": {
       "tasks/11/instruction.md": "55eb7bbac43914489d2dc44fba60ec0f17f0140d310cec9078ad2bc478da5d0f",
@@ -278,7 +276,7 @@
     "output": "/app/submission",
     "python": "/opt/q14/bin/python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "Optiland / RayOptics",
     "files": {
       "tasks/12/instruction.md": "bdea3ad506881d70f0621e76d33b9cfb8a3ed20c77a81108bd2751c028568331",
@@ -305,7 +303,7 @@
         "dst": "/usr/local/lib/python3.12/site-packages/sheet_forward.py"
       }
     ],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NumPy / SciPy",
     "files": {
       "tasks/13/instruction.md": "5e9d600c8a9dd909e0efc8b7d443bbc91021789d84f25b1cb141dbe15f4b22cf",
@@ -334,7 +332,7 @@
         "dst": "/usr/local/lib/python3.12/site-packages/collection_tools.py"
       }
     ],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NumPy / SciPy",
     "files": {
       "tasks/14/instruction.md": "f558fa633540adc1a83186a3c5ded446a0d94ae291498c18f92db0535ce0e600",
@@ -355,7 +353,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fem-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "S4",
     "files": {
       "tasks/15/instruction.md": "a5a91c374e79500ebfe95056e1c4c9cc9d440a521457f56a6d6c476a203ab9c6",
@@ -375,7 +373,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fdtd-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "Meep / NGSolve",
     "files": {
       "tasks/16/instruction.md": "3a908e6e8885160145a259a02a17e39b5a0eff6207e40c5239c7c9be8f0b3a2f",
@@ -397,7 +395,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fem-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NumPy / SciPy",
     "files": {
       "tasks/17/instruction.md": "9c00bef58b460f393a4ee1c83afae234f7049766790caabb7666534066072932",
@@ -416,7 +414,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fem-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NumPy / SciPy",
     "files": {
       "tasks/18/instruction.md": "4a6bbb7155d390f5ea7f9241f424f2855cb8923c41f8bed769d535054e0c67fb",
@@ -438,7 +436,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fem-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NGSolve",
     "files": {
       "tasks/19/instruction.md": "d4eac23079d087c50584c1221c2e869f236b82be25182537f8083cd032086f69",
@@ -462,7 +460,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fem-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NumPy / SciPy",
     "files": {
       "tasks/20/instruction.md": "277ffc9747b1087de694eefddaa9b763d3153ab32cce490579c533e36ebf08fb",
@@ -483,7 +481,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fdtd-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "Meep",
     "files": {
       "tasks/21/instruction.md": "eba54f9773b8a74ff94c14bb6ee90e035132e1235ceba212ffc7fd6f5095f103",
@@ -504,7 +502,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fdtd-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "Meep / g++",
     "files": {
       "tasks/22/instruction.md": "a8d7f2e2a200af7a666d3ad2f12a62473f181fcbf53b5b97bb83e8d82cacd767",
@@ -527,7 +525,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fdtd-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "Meep",
     "files": {
       "tasks/23/instruction.md": "ecf65d97f0f317d5f00c87bd34795ff913b9f420f0deb66edc1cbf3a90398e71",
@@ -548,7 +546,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fem-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "Maxwell–Bloch",
     "files": {
       "tasks/24/instruction.md": "b6a440deb1f294fe0bd51b64334f9f121b0a0432957b32244a7937b6643d2fe7",
@@ -569,7 +567,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fem-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "Maxwell–Bloch",
     "files": {
       "tasks/25/instruction.md": "6af72a95cb5a441fc8f761c5c6791566e6270ae933c168b7d56735444b379e19",
@@ -590,7 +588,7 @@
     "output": "/app/output",
     "python": "python3",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NumPy / SciPy",
     "files": {
       "tasks/26/instruction.md": "ccc475b251edd86a54a18c59eda1d3756db546439d071245734e2740b6f7a57a",
@@ -608,7 +606,7 @@
     "output": "/app/output",
     "python": "python3",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NumPy / SciPy",
     "files": {
       "tasks/27/instruction.md": "fe469c459785d4b999fdf056f516c781df2f1037cbbeaa49039ab120459adebf",
@@ -625,28 +623,28 @@
   },
   "28": {
     "number": "28",
-    "image": "optics40-lab/28:r2-75440813174e",
+    "image": "optics40-lab/28:r2-a3e831b19934",
     "workdir": "/app/submission",
     "input_src": "tasks/28/environment/public",
     "input_dst": "/app/public",
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fem-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NumPy / SciPy",
     "files": {
-      "tasks/28/instruction.md": "efd948c2121e60aa9f2a52a889f70678b79e72c063276cd514befda275a5af06",
+      "tasks/28/environment/public/QUESTION.en.json": "b491cf024c5fd285cdf7311a7184f246908abb6d290564b4cfcd10aad43ef152",
+      "tasks/28/environment/public/README.md": "88fbe69c3ed0edab1b81e72dd9743d6724f365fe2209bd07823a244db8e81d5a",
+      "tasks/28/environment/public/SDK_GUIDE.json": "8cd6535faa3ad6f722947bb16c04bf9cdbba99651bdef4d1a6917eca8ada2b8e",
+      "tasks/28/environment/public/SUBMISSION_GUIDE.json": "9813408b7446b8eab225394ea0a3b1e8afccbfd14e12d9b61f7c8ef29e07ec57",
       "tasks/28/environment/public/q08_geometry_trusted.py": "2dac2d0bb5ac58a46d2be9021775baa9f3f4bec34a825c6d50b2b096d196f9cf",
       "tasks/28/environment/public/q08_maxwell_kerr.py": "c3f838e6ec120b6ea935cd97a21e4f0fe4fc42fb98949ee8e35374d8f1c4039b",
-      "tasks/28/environment/public/QUESTION.zh.json": "1727b7baa6d5e1769f030087a7503cc9025652d6a55dad9e242a0d26c8a8e8a4",
-      "tasks/28/environment/public/README.md": "865ef93fc49f8ae28c2dfd3b34778682feae92a287bae4ef42c3787e748e7c3a",
-      "tasks/28/environment/public/SDK_GUIDE.json": "8cd6535faa3ad6f722947bb16c04bf9cdbba99651bdef4d1a6917eca8ada2b8e",
       "tasks/28/environment/public/submission.schema.json": "48966afd208b55b99e3991451686600fe6e3ecc5f43ac83c062a3865f72a249a",
-      "tasks/28/environment/public/SUBMISSION_GUIDE.json": "9813408b7446b8eab225394ea0a3b1e8afccbfd14e12d9b61f7c8ef29e07ec57",
-      "tasks/28/environment/public/tenq_submission_check.py": "f65f33c288e64ffcac85144818a728bd889febee2bcd3d754268045d94a76922"
+      "tasks/28/environment/public/tenq_submission_check.py": "f65f33c288e64ffcac85144818a728bd889febee2bcd3d754268045d94a76922",
+      "tasks/28/instruction.md": "efd948c2121e60aa9f2a52a889f70678b79e72c063276cd514befda275a5af06"
     },
     "base": "optics40-public/em:r2-145311be6834",
-    "build": "75440813174ee788356322181a1cf45687deee4cb02bac6e486436ec34d54ed2"
+    "build": "a3e831b1993413258fd38ac343c056ec313d7d5fe73e6e346da86e1088f57568"
   },
   "29": {
     "number": "29",
@@ -657,7 +655,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fem-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NumPy / SciPy",
     "files": {
       "tasks/29/instruction.md": "7a54df0921ec0c577e26a6840de86b5bb4dfafab5243931093a47803d485f698",
@@ -677,7 +675,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fem-python",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NGSolve",
     "files": {
       "tasks/30/instruction.md": "9b69150c5b089a6b01e23166325ffb39b0eaddc5dcd34cb07794b4074350c7fb",
@@ -704,7 +702,7 @@
     "output": "/app/output",
     "python": "python3",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NumPy / SciPy",
     "files": {
       "tasks/31/instruction.md": "34b8c37e062688cd9ff23156049ae1c7cd930011bc95811f6d0920d612444230",
@@ -727,7 +725,7 @@
     "output": "/app/output",
     "python": "python3",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NumPy / SciPy",
     "files": {
       "tasks/32/instruction.md": "1fbdac38e51f786daabdf7183dc419c25e12de538675b3d8e0ca0ec095b1e9a5",
@@ -748,7 +746,7 @@
     "output": "/app/output",
     "python": "python3",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NumPy / SciPy",
     "files": {
       "tasks/33/instruction.md": "48d722dbcbc0ace49b2890d3126ae1a9a10dc863392efdaadd553f69763bd8b7",
@@ -770,7 +768,7 @@
     "output": "/app/submission",
     "python": "/usr/bin/python3",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "Meep",
     "files": {
       "tasks/34/instruction.md": "1bd17683a2ae52a2fc9f3eb3dbdaccec4eea93d0477f27387b93bbcae12a927c",
@@ -788,7 +786,7 @@
     "output": "/app/submission",
     "python": "/opt/q14/bin/python3",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "Optiland / RayOptics",
     "files": {
       "tasks/35/instruction.md": "7a29c278f84c10ef9aa475f4c5b174d3c793cefbff9928f6e9884bd06088742d",
@@ -806,7 +804,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/fem/bin/python3",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NGSolve",
     "files": {
       "tasks/36/instruction.md": "ea447ee5f1e505aba537a5da62022b13976ce8608f081229cbf37d4dcc81e42c",
@@ -824,7 +822,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/fem/bin/python3",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NGSolve",
     "files": {
       "tasks/37/instruction.md": "16d71fe25a2bf15c5ab111efa9d83b30fcb842c2f0d97d5f3dbd10fa89911106",
@@ -842,7 +840,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/fem/bin/python3",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NGSolve",
     "files": {
       "tasks/38/instruction.md": "8ecd6067377702c19a06001c38fdf63b8f2e21061376157e89d8c02144923478",
@@ -860,7 +858,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/fem/bin/python3",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NGSolve",
     "files": {
       "tasks/39/instruction.md": "c4c4e43c8eb64db5e1d7ce8c91bfb4ecb6358e2c7a9b5654ac206dcca5592b6f",
@@ -878,7 +876,7 @@
     "output": "/app/submission",
     "python": "/opt/em-suite/fem/bin/python3",
     "extra_mounts": [],
-    "notes": "交卷阶段只检查文件。原评分器从独立入口 grade.py 运行。",
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NGSolve",
     "files": {
       "tasks/40/instruction.md": "c571cc13e73a79e91366e0b4ed99bbbd74f3e5d478eb4ef83be22e970056b12d",

@@ -47,14 +47,14 @@ def main():
         native, main = regrades.get(key, (r['native_reward'],r['native_reward']))
         require(main in ('0','1') and (r['native_reward'],r['effective_score'])==(native,main), key)
         if key in regrades or key in rev:
-            require(r['review_note_zh'].strip(),key)
+            require(r['review_note_en'].strip(),key)
         if r['audit_category']!='other':
-            require(main=='0' and r['audit_check_zh'].strip(), key)
+            require(main=='0' and r['audit_check_en'].strip(), key)
 
     for key, r in rev.items():
         original=x[key]
-        require((r['effective_score'],r['reason_zh'])==
-                (original['effective_score'],original['review_note_zh']),key)
+        require((r['effective_score'],r['reason_en'])==
+                (original['effective_score'],original['review_note_en']),key)
         if r['grid_max']:
             require(key[0]=='37' and all(re.fullmatch(r'\d+\.\d+%',r[k]) for k in ('grid_min','grid_max')),key)
             low, high = [Decimal(r[k][:-1]) for k in ('grid_min','grid_max')]

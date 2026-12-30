@@ -1,12 +1,12 @@
-# 第 6、8 题的现场项目执行记录
+# Recording project execution for tasks 6 and 8
 
-这两题都要求参评者编写并运行科学计算程序。评测方在作答前启动宿主记录服务，参评者在作答容器中运行下列命令。仅在完成记录服务接入的环境里使用。请先从 [套件说明](../README.md) 的入口启动测试。
+Both tasks require participants to write and run scientific software. Before solving begins, the evaluator starts the host recording service. Participants then run the commands below in the solver container. These commands require a working connection to the service. Follow the [suite guide](../README.md) to start the evaluation.
 
-## 参评者怎样操作
+## Participant instructions
 
-把几何、项目源码及必要的模块文件放在 `/app/submission`。按照当前题的 `EXECUTION.md` 注册本次实际执行的文件。以下例子假定自己的主程序为 `driver.py`，它接受几何路径和输出目录这两个参数。模型需要自行完成物理建模和仿真。
+Place the geometry, project source and any required modules in `/app/submission`. Register the files you will actually run as described in the task's `EXECUTION.md`. The examples assume your main program, `driver.py`, accepts a geometry path and an output directory. The agent must develop the physical model and implement the simulation.
 
-**第 6 题** 使用 `/app/q01/public/EXECUTION.md` 的约定。
+**Task 6** follows `/app/q01/public/EXECUTION.md`.
 
 ~~~sh
 cd /app/submission
@@ -16,7 +16,7 @@ q01-python -B /app/q01/public/make_execution_request.py --root /app/submission \
 run_student_code > execution_receipt.json
 ~~~
 
-**第 8 题** 使用 `/app/public/EXECUTION.md` 的约定。这里的主程序还要调用对应的求解器完成弹性与光学计算。
+**Task 8** follows `/app/public/EXECUTION.md`. The main program must also call the appropriate solvers for the elastic and optical calculations.
 
 ~~~sh
 cd /app/submission
@@ -26,19 +26,19 @@ cd /app/submission
 run_student_code > execution_receipt.json
 ~~~
 
-项目有多个源码文件时，对每个额外文件再传一个 `--source` 参数。命令行调用和 MCP 的 `run_student_code` 空参数调用使用同一个宿主服务，二选一即可。请核对回执中的 `exit_code` 和 `output_relative_path`，按题目要求保存相应的输出、源文件、执行索引和说明。如果更改了设计或源码，应重新注册并执行当前版本，保留最后一次真实运行的结果。工具执行时间计入作答时限。
+For a project with multiple source files, add a `--source` argument for each additional file. The command-line tool and the MCP call to `run_student_code` with no arguments use the same host service. Choose either interface. Check `exit_code` and `output_relative_path` in the receipt. Save the outputs, source files, execution index and explanatory material required by the task. Whenever you change the design or source, register and run the updated version and retain the results of the last actual run. Tool execution counts toward the solver time limit.
 
-## 宿主验证什么
+## What the host verifies
 
-- 以评测方指定的容器 ID 和镜像 ID 为准。在执行前检查资源、网络、挂载和运行权限。冻结经过清单核对的源文件与几何，在原作答容器中让普通用户执行。参评者的代码不会在宿主上执行。
-- 宿主单独记录实际命令、进程退出值、输出摘要、源码和几何哈希。原试次目录只由评测方控制。不得把记录目录、评分器或 Docker 控制接口暴露给作答程序。
-- 容器退出、答卷冻结后，将执行记录绑定到停止状态下的文件。没有记录时如实标记，文件被修改时不能视作匹配。最终产物存在也无法证明具体使用了哪个数值算法。
-- 第 6 题的自动科学判据沿用原题。新试次会在临时评分目录中将快照采集程序的摘要绑定到当前套件的 `snapshot.py`，保留原科学代码和容差。历史快照使用以前的绑定。这项更换会记录在评分结果中。
-- 第 8 题的物理检查未达标，仍记 0。若物理项达标且有绑定的项目记录，原评分器还需要专业人员审核 Meep 和 NGSolve 的实际使用情况。此时 `method_review_pending` 表示待审核。执行过程序、导入成功和进程正常退出都不能代替审核。
+- The evaluator specifies the container and image IDs. Before execution, the host checks resources, network access, mounts and permissions. It verifies the source files and geometry against the manifest, freezes them and runs them as an unprivileged user inside the original solver container. Participant code never runs directly on the host.
+- The host independently records the command, process exit status, output summary and hashes of the source and geometry. Only the evaluator controls the original trial directory. Keep the records, verifier and Docker control interface inaccessible to the solver.
+- Once the container stops and the submission is sealed, the host binds the execution records to the files captured at shutdown. Flag missing records and reject matches to modified files. The final artifacts alone cannot establish which numerical algorithm ran.
+- Task 6 retains the original automated scientific criteria. For new trials, the temporary grading directory binds the snapshot collector digest to this suite's `snapshot.py`. Historical snapshots retain their previous binding. The scoring output records this change. The scientific code and tolerances remain unchanged.
+- Task 8 scores 0 if the physics checks fail. If they pass and the project records match, the original verifier still requires expert review of actual Meep and NGSolve use. The status `method_review_pending` indicates an outstanding review. Successful imports, program execution and a clean exit are insufficient to establish compliance.
 
-## 第 8 题的独立方法审阅
+## Independent review of the method for task 8
 
-只有独立评测人员可执行以下操作。设 `TRIAL` 是受控试次目录，直接包含 `trusted_project_open.json`、`trusted_submission_snapshot.json`、`trusted_student_execution_final.json`、`trusted_verifier_start.json` 及 `artifacts/submission/`。将下方路径换成实际目录，保留原始目录名、成绩、答卷和证据。请在套件根目录执行，输出放到试次和套件之外的私有目录。
+Only an independent evaluator may perform these steps. Set `TRIAL` to the controlled trial directory that directly contains `trusted_project_open.json`, `trusted_submission_snapshot.json`, `trusted_student_execution_final.json`, `trusted_verifier_start.json` and `artifacts/submission/`. Substitute the actual path below. Preserve the original directory name, score, submission and evidence. Run from the suite root and write to a private directory outside both the trial and the suite.
 
 ~~~sh
 umask 077
@@ -47,18 +47,18 @@ WORK=$(mktemp -d "$HOME/optics40-review.XXXXXXXX")
 python3.12 -I -B Host/review_8.py --trial "$TRIAL" --draft "$WORK/review.json"
 ~~~
 
-模板默认为待审，无通过判定。核对被冻结的源码、设计、原始物理输出，以及 `trusted_student_execution/执行编号/` 下的运行命令和日志。检查实际执行是否针对最终结构，是否完成题面要求的有限厚度光学仿真和受迫弹性计算，是否包含规定的反向驱动、网格和时间窗复核。仅评估方法是否满足原题，保留独立物理重算的结论。
+The template starts in the pending state, with no passing decision. Inspect the frozen source, design, raw physics outputs, and commands and logs in `trusted_student_execution/<execution-id>/`. Verify that the program ran on the final structure, performed the required finite-thickness optical simulation and forced elastic calculation, and included the specified reverse-drive, mesh and time-window checks. Limit the review to whether the method satisfies the original task. Preserve the independent physics result.
 
-**有明确结论后**，只修改 `review.json` 中的四个字段。
+**Once the evidence supports a decision**, edit only these four fields in `review.json`.
 
-| 字段 | 由评测方填写 |
+| Field | Entry by the evaluator |
 |---|---|
-| `reviewer` | 审核者标识 |
-| `findings` | 非空的字符串数组，分别说明实际证据及判断依据 |
-| `status` | 明确满足为 `pass`，明确不满足为 `fail` |
-| `required_Meep_and_NGSolve_calculations` | 对应的 JSON 布尔值 `true` 或 `false` |
+| `reviewer` | Reviewer identifier |
+| `findings` | Nonempty array of strings describing the evidence and the reasoning behind the decision |
+| `status` | `pass` for demonstrated compliance or `fail` for demonstrated noncompliance |
+| `required_Meep_and_NGSolve_calculations` | Corresponding JSON boolean, `true` or `false` |
 
-证据不足时保持待审。完成审阅后导出完整的评测证据，运行原程序再次独立核算。这个步骤会重新进行物理评分，不调用模型。
+Leave the review pending if the evidence is inconclusive. After review, export the complete evidence and run the original program for a fresh independent calculation. This step repeats the physics scoring without calling a model.
 
 ~~~sh
 python3.12 -I -B Host/review_8.py --trial "$TRIAL" \
@@ -68,5 +68,4 @@ python3.12 -I -B grade.py 8 --submission "$TRIAL/artifacts/submission" \
 cat "$WORK/score/result.json"
 ~~~
 
-程序只核对记录关联与评审文件的一致性。审核责任始终由评测方承担。请勿接收参评者自行打包的宿主记录、已填好的评审结论或外来整个试次目录作为可信输入。
-
+The program checks only the linkage of records and consistency of the review file. The evaluator remains responsible for the judgment. Never treat participant-supplied host records, completed reviews or entire trial directories from external sources as trusted inputs.

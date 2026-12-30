@@ -1,16 +1,16 @@
-> 要获取科学成绩，请从上层目录运行 [setup.py 和 run.py](../README.md)。本页的 lab.py 命令只用于检查求解环境和练习交卷。
+> For scientific scoring, run [setup.py and run.py](../README.md) from the parent directory. The `lab.py` commands on this page check the solver environment and let you practice submitting files.
 
 # Optics40
 
-40 道光学科研任务，覆盖 8 个光学领域。题目要求搭建模型、设计器件、选择实验、执行数值模拟或用新工况检验预测。10 个模型配置各测 40 题，共有 400 条采纳结果。
+These 40 research tasks cover eight areas of optics. Participants build models, design devices, choose experiments, run simulations or test predictions under new conditions. The results cover ten model configurations, each evaluated on all 40 tasks, for 400 accepted records.
 
-[任务目录](CATALOG.md) · [评分要点](SCORING.md) · [统计口径](PROTOCOL.md) · [安装与运行](RUN.md) · [逐次数据](results/trials.csv)
+[Task catalogue](CATALOG.md) · [Scoring guide](SCORING.md) · [Evaluation protocol](PROTOCOL.md) · [Installation and use](RUN.md) · [Trial data](results/trials.csv)
 
-## 从一道题开始
+## Start with one task
 
-以 [第 19 题「模式选择性光子灯笼」](tasks/19/instruction.md) 为例。题目要求同时考虑多个输入模式、相干叠加以及锥段缩短后的变化。用户可在 NGSolve 环境里建立模型，导出自己的答卷。
+[Task 19, the mode-selective photonic lantern](tasks/19/instruction.md), asks how a device handles several input modes, coherent superpositions and a shorter taper. You can build your model in the NGSolve environment and export your submission.
 
-请在已安装 Harbor 的 Linux x86_64 主机上准备配套的公共科学环境附件 `Optics40_Public_Runtime_R2.tar`，放在仓库上一级目录。在 `Optics40/` 目录下执行以下命令。
+On a Linux x86_64 host with Harbor installed, place the matching scientific runtime archive `Optics40_Public_Runtime_R2.tar` one directory above the repository. Run the following commands from `Optics40/`.
 
 ~~~bash
 python3.12 -B install.py ../../Optics40_Public_Runtime_R2.tar
@@ -18,15 +18,15 @@ python3.12 -B lab.py smoke 19
 python3.12 -B lab.py demo 19 --out ../optics40-trials
 ~~~
 
-最后一条命令让 Harbor 在隔离容器内执行一个小型数值算例，保存示例文件并核对归档。三条命令均不调用模型。[运行指南](RUN.md) 还包括批量自检、运行自己的程序和对接已有的 Harbor agent。
+The last command runs a small numerical example inside an isolated Harbor container, saves the sample files and checks the archive. None of these commands calls a model. The [run guide](RUN.md) also covers batch checks, running your own program and connecting an existing Harbor agent.
 
-**如何理解输出**　公开运行器返回的 `submission_present` 只表示是否发现非空交卷文件。即使示例返回 1，也不能推断该题答对。答卷封存后，在独立环境执行 [grade.py](../grade.py) 取得原评分器的结果。部分题还需可信宿主的运行记录。
+**Reading the output.** The public runner sets `submission_present` to indicate whether it found a nonempty submission file. Even if the demonstration returns 1, that alone does not establish a correct answer. After sealing the submission, run [grade.py](../grade.py) in an independent environment for the original verifier's score. Some tasks also require execution records from a trusted host.
 
-## 评测结果
+## Evaluation results
 
-10 个模型分别作答全部 40 道题，每个模型在每道题上只计一次结果。400 次评测共通过 **87 次（21.75%）**。有 11 道题没有模型通过。详见[分模型](results/by_model.csv)、[分任务](results/by_task.csv)和[分维度](results/by_dimension.csv)统计。
+Each model contributes one result per task. The models passed **87 of 400 evaluations (21.75%)**. On 11 tasks, none of the models passed. See the summaries by [model](results/by_model.csv), [task](results/by_task.csv) and [dimension](results/by_dimension.csv).
 
-| 模型 | 通过题数 | 通过率 |
+| Model | Tasks passed | Pass rate |
 |---|---:|---:|
 | GPT-6.2 Astra | 24/40 | 60.0% |
 | Claude Fable 5.2 | 15/40 | 37.5% |
@@ -35,19 +35,19 @@ python3.12 -B lab.py demo 19 --out ../optics40-trials
 | GPT-6.2 Sol | 10/40 | 25.0% |
 | DeepSeek V4.1 Flash | 3/40 | 7.5% |
 | Kimi K3.1 Pro | 3/40 | 7.5% |
-| 混元 Hy4 | 2/40 | 5.0% |
+| Hunyuan Hy4 | 2/40 | 5.0% |
 | Qwen4 Max | 2/40 | 5.0% |
 | MiniMax M3.1 Flash | 1/40 | 2.5% |
 
-![10 个模型在各题上的结果。暗红实心圆表示通过，灰色空心圆表示未通过。](results/matrix.svg)
+![Results by task for ten models. Dark red filled circles denote passes and open gray circles denote failures.](results/matrix.svg)
 
-矩阵按[任务目录](CATALOG.md)中的 1–40 题顺序排列。每行对应一个模型，最下方一行列出每道题有多少个模型通过。
+The matrix follows tasks 1–40 in [catalogue order](CATALOG.md). Each row represents a model. The bottom row counts the models that passed each task.
 
-`effective_score` 是正式计分字段。原生结果和必要的复核说明保存在同一行。选题过程参考过模型表现，各模型使用的工具框架也有差异，结果仅描述这组测试。21 次没有留下答卷文件，另有 3 次文件未交齐。读者可在 [统计口径](PROTOCOL.md) 中核对计分及缺失情况。
+The final score is `effective_score`. The same row preserves the native result and any necessary review notes. Pilot performance informed task selection and the models used different harnesses, so these results describe only the tested configurations. In 21 trials the agent submitted no files and in three it submitted only part of the required work. The [evaluation protocol](PROTOCOL.md) explains scoring and missing data.
 
-## 只复算表格
+## Reproduce the tables offline
 
-Python 3.11 及以上版本即可。此步骤不需要 Docker、环境附件、模型服务或私有文件。
+Use Python 3.11 or later. These checks require no Docker installation, runtime archive, model access or private files.
 
 ~~~bash
 python -B lab.py check
@@ -56,9 +56,8 @@ python -B analysis/plot.py --check
 python -B evaluation/verify_verdicts.py
 ~~~
 
-[环境验收记录](VALIDATION.csv) 收录公开版空提交与示例交卷的检查情况。这些是软件测试，未纳入上述 400 条正式记录。
+The [environment validation records](VALIDATION.csv) cover empty and example submissions for the public edition. These software checks are separate from the 400 evaluations.
 
-## English quick start
+## Running an evaluation
 
-Optics40 contains 40 research tasks and 400 selected evaluations. Use [the catalogue](CATALOG.md) to open an instruction and its inputs. Run the four commands above to reproduce the tables offline. To run a task, use Harbor 0.24.0 and the matching public science runtime archive, then follow [the setup guide](RUN.md). The public lab exports submissions and tests the delivery pipeline. Run the separate verifier via [grade.py](../grade.py). Some tasks require original host-side execution evidence. Only `effective_score` in the published trial table counts toward the reported results.
-
+Use the [catalogue](CATALOG.md) to open each task and its inputs. Follow the [setup guide](RUN.md) with Harbor 0.24.0 and the matching public scientific runtime. The lab exports submissions and tests the delivery pipeline. Use the separate [grader](../grade.py) for scientific scoring and preserve the original host records when required. Only `effective_score` in the published trial table contributes to the reported results.

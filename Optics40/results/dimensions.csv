@@ -1,23 +1,23 @@
-﻿axis,axis_zh,code,name_zh
-domain,光学领域,O1,光场传播与调控
-domain,光学领域,O2,光学材料与微纳光学
-domain,光学领域,O3,集成光子器件与电路
-domain,光学领域,O4,成像、显微与波前校正
-domain,光学领域,O5,光谱、偏振与光学测量
-domain,光学领域,O6,光传输、光通信与光纤传感
-domain,光学领域,O7,激光与经典光源
-domain,光学领域,O8,非线性、超快与动态光学
-ability,任务能力,A,表征与反演
-ability,任务能力,B,物理建模与数值预测
-ability,任务能力,C,器件与波场功能设计
-ability,任务能力,D,诊断校准与可信性控制
-ability,任务能力,E,系统配置与应用优化
-level,对象层级,L1,场与材料响应
-level,对象层级,L2,器件与功能单元
-level,对象层级,L3,组合结构与子系统
-level,对象层级,L4,应用与系统任务
-skill,科研技能,K1,问题形式化与物理建模
-skill,科研技能,K2,工具构建与实验执行
-skill,科研技能,K3,数据解释与假设检验
-skill,科研技能,K4,约束下的设计与优化
-skill,科研技能,K5,数值验证与可复现交付
+﻿axis,axis_en,code,name_en
+domain,Optical domain,O1,Optical field propagation and control
+domain,Optical domain,O2,"Optical materials, micro-optics and nano-optics"
+domain,Optical domain,O3,Integrated photonic devices and circuits
+domain,Optical domain,O4,"Imaging, microscopy and wavefront correction"
+domain,Optical domain,O5,"Spectroscopy, polarization and optical metrology"
+domain,Optical domain,O6,"Optical transmission, communications and fiber sensing"
+domain,Optical domain,O7,Lasers and classical light sources
+domain,Optical domain,O8,"Nonlinear, ultrafast and dynamic optics"
+ability,Scientific objective,A,Characterization and inverse problems
+ability,Scientific objective,B,Physical modeling and numerical prediction
+ability,Scientific objective,C,Device and wavefield design
+ability,Scientific objective,D,"Diagnostics, calibration and reliability assessment"
+ability,Scientific objective,E,System configuration and application optimization
+level,Physical level,L1,Fields and material response
+level,Physical level,L2,Devices and functional units
+level,Physical level,L3,Composite structures and subsystems
+level,Physical level,L4,Applications and systems
+skill,Research skill,K1,Problem formulation and physical modeling
+skill,Research skill,K2,Tool development and experimentation
+skill,Research skill,K3,Data interpretation and hypothesis testing
+skill,Research skill,K4,Design and optimization under constraints
+skill,Research skill,K5,Numerical verification and reproducible results

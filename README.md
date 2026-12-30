@@ -1,7 +1,7 @@
 ![Maxwell's Final Exam — A benchmark for autonomous research in optics and photonics](docs/images/banner.png)
 
 <p align="center">
-  <a href="https://github.com/wenhaoli051/Maxwells-Final-Exam/releases/tag/v5.2"><strong>Download v5.2</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/wenhaoli051/Maxwells-Final-Exam/releases/tag/v5.3"><strong>Download v5.3</strong></a> &nbsp;·&nbsp;
   <a href="Optics40/CATALOG.md">Task catalogue</a> &nbsp;·&nbsp;
   <a href="#historical-results">Results</a> &nbsp;·&nbsp;
   <a href="#run-an-evaluation">Run an evaluation</a> &nbsp;·&nbsp;
@@ -51,7 +51,7 @@ The [trial table](Optics40/results/trials.csv) uses `effective_score` for the fi
 
 ### Reproduce the tables and figure
 
-From the repository root or the extracted `Optics40_R5_2` directory, use Python 3.11 or later. These checks read the bundled records with the standard library. They require no Docker installation, model access or simulations.
+From the repository root or the extracted `Optics40_R5_3` directory, use Python 3.11 or later. These checks read the bundled records with the standard library. They require no Docker installation, model access or simulations.
 
 ```bash
 python -B Optics40/analysis/reproduce.py
@@ -59,7 +59,9 @@ python -B Optics40/analysis/plot.py --check
 python -B Optics40/evaluation/verify_verdicts.py
 ```
 
-The checks compare the [model](Optics40/results/by_model.csv), [task](Optics40/results/by_task.csv) and [dimension](Optics40/results/by_dimension.csv) summaries, all 400 cells in the figure and the recorded scoring decisions. Historical submissions are absent from the release, so these checks cannot rerun the original physics calculations.
+The checks compare the [model](Optics40/results/by_model.csv), [task](Optics40/results/by_task.csv) and [dimension](Optics40/results/by_dimension.csv) summaries, all 400 cells in the figure and the recorded scoring decisions. The tables include trial metadata and selected review measurements, such as the grid-refinement ranges for task 37. The release excludes model submissions, agent transcripts, intermediate files and raw verifier logs. To rerun the physics checks on a new submission, use the evaluation workflow below.
+
+The v5.3 release uses English throughout. Language-specific column names now end in `_en`. Task numbers, model identifiers and all 400 scoring decisions are unchanged.
 
 ## Run an evaluation
 
@@ -69,12 +71,12 @@ Use Linux x86-64, Python 3.12, standard Harbor 0.24.0, local Docker Engine with 
 
 The Git checkout contains the task files, graders and results. The offline ZIP also includes the scientific runtime. If you already have the matching `Optics40_Public_Runtime_R2.tar`, place it beside the checkout or pass its path to `setup.py --runtime`. See the [runtime manifest](Optics40/RUNTIME.md) for the expected checksum.
 
-Download the [offline ZIP](https://github.com/wenhaoli051/Maxwells-Final-Exam/releases/download/v5.2/Optics40_Harbor_Offline_R5_2.zip) and its [SHA-256 checksum](https://github.com/wenhaoli051/Maxwells-Final-Exam/releases/download/v5.2/Optics40_Harbor_Offline_R5_2.zip.sha256) into a fresh directory on a local Linux filesystem. Keep the extracted runtime TAR next to `Optics40_R5_2/`.
+Download the [offline ZIP](https://github.com/wenhaoli051/Maxwells-Final-Exam/releases/download/v5.3/Optics40_Harbor_Offline_R5_3.zip) and its [SHA-256 checksum](https://github.com/wenhaoli051/Maxwells-Final-Exam/releases/download/v5.3/Optics40_Harbor_Offline_R5_3.zip.sha256) into a fresh directory on a local Linux filesystem. Keep the extracted runtime TAR next to `Optics40_R5_3/`.
 
 ```bash
-sha256sum -c Optics40_Harbor_Offline_R5_2.zip.sha256
-python3.12 -I -B -m zipfile -e Optics40_Harbor_Offline_R5_2.zip .
-cd Optics40_R5_2
+sha256sum -c Optics40_Harbor_Offline_R5_3.zip.sha256
+python3.12 -I -B -m zipfile -e Optics40_Harbor_Offline_R5_3.zip .
+cd Optics40_R5_3
 python3.12 -I -B setup.py --all --test-out ../check-12
 cat ../check-12/status.json
 ```

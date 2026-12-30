@@ -1,0 +1,23 @@
+{
+  "title": "Coherent multimode reflectionless scattering in a four-port junction",
+  "source": "https://arxiv.org/pdf/1909.04017",
+  "task": [
+    "Design a lossless reciprocal two-dimensional PEC waveguide junction with strict translational invariance along z. The four straight waveguides have width 1. Order the ports as left, bottom, right and top. Drive the first two ports simultaneously and obtain measurable output power at each of the other two. Choose an operating frequency with exactly one propagating mode per waveguide.",
+    "Construct an effective model of at least two actual overlapping resonances coupled to shared channels. Enforce reciprocity, passivity and power conservation. Specify the direct background and off-diagonal radiative coupling. Derive the zeros of the reflection subblock and explain how they differ from ordinary scattering poles and coherent perfect absorption. An abstract matrix alone cannot replace a Maxwell simulation of the actual junction.",
+    "Identify the model from a limited set of baseline data. Use a justified mapping from geometry to model parameters to predict a new structure excluded from fitting, its real operating frequency and the amplitudes and phases of both inputs. Save this prediction before full-wave validation. Directly verify nearby reflection zeros at complex frequencies and report their residuals and trajectories. Record any subsequent local full-wave corrections separately from the initial prediction.",
+    "Compute the full complex S matrix. Use a separately constructed coherent two-port source to verify the reflected and transmitted fluxes. Hold the final geometry, frequency and input fixed while checking mesh and lead-length dependence. Test variations in frequency, phase and one geometric parameter. Compare against single-port excitation and models with modal or background terms omitted. Demonstrate the participation of at least two modes and explain how the broad and narrow resonances interfere with the background. Do not assume that two isolated Lorentzians necessarily cancel each other."
+  ],
+  "geometry_statement": "Use c=mu=1 and exp(-i omega t) for the full Ez-polarized Maxwell boundary-value problem. See the schema and general geometry checks for cavity dimensions, lead lengths, the 2 to 3 lossless dielectric rods, minimum clearances and other bounds. Normalize input_vector to unit total power. Neither equal output powers nor broadband optimization is required.",
+  "question": "q09",
+  "time_budget_seconds": 10800,
+  "submission_contract": "submission.schema.json",
+  "submission_guide": "SUBMISSION_GUIDE.json",
+  "deliverables": [
+    "Theoretical derivation and assumptions",
+    "Predictions saved in advance and a verifiable record of the procedure",
+    "Reproducible geometry, model and raw complex fields",
+    "Independent validation, controls, errors and resource records",
+    "A declarative submission.json and its supporting evidence"
+  ],
+  "grading_statement": "The automated numerical checks and the independent theory review are reported separately. Missing trusted evidence of the procedure is marked unverified. The absence of a general trajectory parser alone cannot give a numerically correct answer a zero. Errors in the verification framework are classified separately as VerificationFault."
+}

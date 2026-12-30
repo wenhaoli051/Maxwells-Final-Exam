@@ -16,7 +16,7 @@ def records(name):
 
 
 def draw():
-    models = {r['model_key']: r['model_label'].replace('混元 Hy4', 'Hunyuan Hy4')
+    models = {r['model_key']: r['model_label']
               for r in records('models')}
     tasks = records('tasks')
     questions = [r['question'] for r in tasks]

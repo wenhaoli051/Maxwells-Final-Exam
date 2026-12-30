@@ -1,41 +1,41 @@
-﻿number,question,group,title_zh,version,domain,ability,level,skill
-1,1,retained,两段介质中的脉冲时延补偿,31 题报告纳入版（科学版本号未列）,O1,C,L3,K4
-2,2,retained,有限孔径下的三叶光涡旋结,31 题报告纳入版（科学版本号未列）,O1,C,L2,K4
-3,3,retained,无损介电超光栅的反射分束与近场,31 题报告纳入版（科学版本号未列）,O1,C,L2,K4
-4,4,retained,无序波导内的宽带能量沉积,31 题报告纳入版（科学版本号未列）,O1,C,L3,K4
-5,5,retained,χ³ 选择性材料响应与泵浦,5-chi3-selective-material-intervention-v2-20261121,O2,D,L2,K3
-6,6,retained,理想 Weyl 点与拓扑荷,31 题报告纳入版（科学版本号未列）,O2,B,L2,K5
-7,7,retained,形变介质微盘的定向辐射,31 题报告纳入版（科学版本号未列）,O2,B,L2,K3
-8,8,retained,铌酸锂声光隔离器,31 题报告纳入版（科学版本号未列）,O3,C,L2,K4
-9,9,retained,四端口结点的相干无反射,31 题报告纳入版（科学版本号未列）,O3,B,L3,K1
-10,10,retained,单帧三维荧光成像,31 题报告纳入版（科学版本号未列）,O4,A,L3,K3
-11,11,retained,光子晶体拉普拉斯空间滤波,31 题报告纳入版（科学版本号未列）,O4,C,L2,K4
-12,12,retained,三片式宽视场消色差镜头,31 题报告纳入版（科学版本号未列）,O4,C,L3,K4
-13,13,retained,未知双复薄片反演,13-unknown-complex-sheets-v1-20261121,O4,A,L3,K3
-14,14,retained,连续深度应力扭转,14-continuous-depth-twisted-stress-v3-20261121,O5,A,L3,K3
-15,15,retained,介电衍射单元的全 Stokes 测量,31 题报告纳入版（科学版本号未列）,O5,A,L3,K3
-16,16,retained,狄拉克涡旋光纤的单偏振芯模,31 题报告纳入版（科学版本号未列）,O6,C,L2,K4
-17,17,retained,两路数据的非线性光纤传输,31 题报告纳入版（科学版本号未列）,O6,E,L4,K4
-18,18,retained,光纤上的分布式应变测量,31 题报告纳入版（科学版本号未列）,O6,A,L4,K3
-19,19,retained,模式选择性光子灯笼,31 题报告纳入版（科学版本号未列）,O6,C,L2,K4
-20,20,retained,十二模光纤链路的宽带群时延补偿,31 题报告纳入版（科学版本号未列）,O6,E,L4,K4
-21,21,retained,半导体激光阵列的基超模选择,31 题报告纳入版（科学版本号未列）,O7,C,L3,K4
-22,22,retained,跨多个共振的激光锁定,31 题报告纳入版（科学版本号未列）,O7,C,L3,K4
-23,23,retained,一维半导体激光腔的侧带竞争,31 题报告纳入版（科学版本号未列）,O7,C,L2,K4
-24,24,retained,受注入开放微激光器的模式竞争,31 题报告纳入版（科学版本号未列）,O7,B,L2,K1
-25,25,retained,开放双层激光腔的多模相位扩散,31 题报告纳入版（科学版本号未列）,O7,B,L2,K3
-26,26,retained,微激光的干预式切模,干预切模 v3,O7,E,L2,K4
-27,27,retained,固定秩一相干记忆迁移,11 月 23 日作者基线校准版,O8,C,L2,K4
-28,28,retained,介质光栅 BIC 附近的 Kerr 双稳态,31 题报告纳入版（科学版本号未列）,O8,B,L2,K1
-29,29,retained,光子时间晶体动量带隙,31 题报告纳入版（科学版本号未列）,O8,B,L1,K1
-30,30,retained,开放非周期腔的倍频、双共振与相消对照,31 题报告纳入版（科学版本号未列）,O8,C,L2,K4
-31,31,added,浮置电极倍频器调试,v6 · s12,O8,C,L2,K4
-32,32,added,恒星活动与行星信号分离,v7 · s12,O5,D,L4,K3
-33,33,added,双区渐变光电探测器,r2,O2,A,L2,K2
-34,34,added,七芯光纤大角度测向,r206,O6,C,L3,K2
-35,35,added,固定像面的连续变焦显微中继,r284,O4,C,L3,K4
-36,36,added,四模链路的多圈再成像,r402,O6,E,L4,K5
-37,37,added,双通道布里渊放大器,r456,O3,C,L2,K4
-38,38,added,双端锁模与卫星脉冲,r481,O7,C,L3,K5
-39,39,added,单像素拉曼组分共存反演,r801,O5,A,L4,K3
-40,40,added,同向热循环驱动转子反转,r616,O2,C,L1,K1
+﻿number,question,group,title_en,version,domain,ability,level,skill
+1,1,retained,Pulse delay compensation across two media,Version in the 31-task report (scientific revision unspecified),O1,C,L3,K4
+2,2,retained,Optical vortex trefoil formation with a finite aperture,Version in the 31-task report (scientific revision unspecified),O1,C,L2,K4
+3,3,retained,Reflected beam splitting and near fields in a lossless dielectric metagrating,Version in the 31-task report (scientific revision unspecified),O1,C,L2,K4
+4,4,retained,Broadband energy deposition in a disordered waveguide,Version in the 31-task report (scientific revision unspecified),O1,C,L3,K4
+5,5,retained,Material-selective probing and safe pumping in a χ⁽³⁾ device,5-chi3-selective-material-intervention-v2-20261121,O2,D,L2,K3
+6,6,retained,Ideal Weyl points and their topological charges,Version in the 31-task report (scientific revision unspecified),O2,B,L2,K5
+7,7,retained,Directional emission from a deformed dielectric microdisk,Version in the 31-task report (scientific revision unspecified),O2,B,L2,K3
+8,8,retained,Lithium niobate acousto-optic isolator,Version in the 31-task report (scientific revision unspecified),O3,C,L2,K4
+9,9,retained,Coherent reflectionless excitation of a four-port junction,Version in the 31-task report (scientific revision unspecified),O3,B,L3,K1
+10,10,retained,Single-shot 3D fluorescence imaging,Version in the 31-task report (scientific revision unspecified),O4,A,L3,K3
+11,11,retained,Laplacian spatial filtering with a photonic crystal,Version in the 31-task report (scientific revision unspecified),O4,C,L2,K4
+12,12,retained,Wide-field achromatic triplet,Version in the 31-task report (scientific revision unspecified),O4,C,L3,K4
+13,13,retained,Reconstruction of two unknown complex optical sheets,13-unknown-complex-sheets-v1-20261121,O4,A,L3,K3
+14,14,retained,Continuous rotation of stress axes through a coating,14-continuous-depth-twisted-stress-v3-20261121,O5,A,L3,K3
+15,15,retained,Full-Stokes polarimetry with a dielectric diffraction cell,Version in the 31-task report (scientific revision unspecified),O5,A,L3,K3
+16,16,retained,Single-polarization core mode in a Dirac-vortex fiber,Version in the 31-task report (scientific revision unspecified),O6,C,L2,K4
+17,17,retained,Nonlinear fiber transmission of two data streams,Version in the 31-task report (scientific revision unspecified),O6,E,L4,K4
+18,18,retained,Distributed fiber strain sensing,Version in the 31-task report (scientific revision unspecified),O6,A,L4,K3
+19,19,retained,Mode-selective photonic lantern,Version in the 31-task report (scientific revision unspecified),O6,C,L2,K4
+20,20,retained,Broadband group delay compensation in a 12-mode fiber link,Version in the 31-task report (scientific revision unspecified),O6,E,L4,K4
+21,21,retained,Fundamental supermode selection in a semiconductor laser array,Version in the 31-task report (scientific revision unspecified),O7,C,L3,K4
+22,22,retained,Laser locking across multiple microring resonances,Version in the 31-task report (scientific revision unspecified),O7,C,L3,K4
+23,23,retained,Sideband competition in a one-dimensional semiconductor laser cavity,Version in the 31-task report (scientific revision unspecified),O7,C,L2,K4
+24,24,retained,Mode competition in an injection-driven open microlaser,Version in the 31-task report (scientific revision unspecified),O7,B,L2,K1
+25,25,retained,Multimode phase diffusion in an open two-slab laser,Version in the 31-task report (scientific revision unspecified),O7,B,L2,K3
+26,26,retained,Controlled mode switching in a microlaser,Controlled mode switching v3,O7,E,L2,K4
+27,27,retained,Coherent memory transfer with a fixed rank-one operator,November 23 revision calibrated to the authors’ baseline,O8,C,L2,K4
+28,28,retained,Kerr bistability near a bound state in the continuum of a dielectric grating,Version in the 31-task report (scientific revision unspecified),O8,B,L2,K1
+29,29,retained,Momentum bandgap in a photonic time crystal,Version in the 31-task report (scientific revision unspecified),O8,B,L1,K1
+30,30,retained,Second-harmonic generation in an open aperiodic cavity with double resonance and a cancellation control,Version in the 31-task report (scientific revision unspecified),O8,C,L2,K4
+31,31,added,Commissioning a frequency doubler with floating electrodes,v6 · s12,O8,C,L2,K4
+32,32,added,Separating stellar activity from planetary signals,v7 · s12,O5,D,L4,K3
+33,33,added,Graded dual-domain photodetector,r2,O2,A,L2,K2
+34,34,added,Wide-angle direction finding with a seven-core fiber,r206,O6,C,L3,K2
+35,35,added,Continuous zoom microscope relay with a fixed image plane,r284,O4,C,L3,K4
+36,36,added,Multipass self-imaging in a four-mode fiber link,r402,O6,E,L4,K5
+37,37,added,Dual-channel Brillouin amplifier,r456,O3,C,L2,K4
+38,38,added,Dual-ended mode locking and satellite pulse suppression,r481,O7,C,L3,K5
+39,39,added,Detecting constituent coexistence with single-pixel Raman measurements,r801,O5,A,L4,K3
+40,40,added,Reversing a Casimir rotor with two thermal cycles of the same orientation,r616,O2,C,L1,K1

@@ -65,7 +65,7 @@ def integrity(q,tests,public,v):
     need((tests/'test.sh').is_file() and len(list(tests.glob('*.py')))>0,'Verifier not installed')
     mismatch=[k for k,h in v['public_sha256'].items() if not (public/k).is_file() or sha(public/k)!=h]
     # The external public release normalizes several time strings from 1h to 3h.
-    need(not [m for m in mismatch if m not in ('QUESTION.zh.json','SPEC.md') or not (public/m).is_file()],'Public input changed: '+str(mismatch))
+    need(not [m for m in mismatch if m not in ('QUESTION.en.json','SPEC.md') or not (public/m).is_file()],'Public input changed: '+str(mismatch))
     if v['external_runtime']:
         need(os.name=='posix','The original camera/observation capture requires a Linux Docker host')
         need(not mismatch,'Special camera public inputs differ')
