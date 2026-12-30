@@ -1,45 +1,11 @@
-# Task 33 · Recommission a graded dual-domain photodetector
-Only an old bench scan remains from a two-colour detector line. Infer its stack. Each new wafer undergoes a differential process drift. Choose exactly one local spectral exposure, submit one physical model of that wafer, and set a two-plate illuminator that works at both edges. The independent lab will use your single model at locations and angles revealed only after submission.
+# Task 33 · Multimode phase diffusion in an open two-slab laser
 
-## Process
-Synthetic optics. Vacuum nm, degrees, exp(-i omega t), fixed right-handed +z from air to semi-infinite glass G. Planar, reciprocal, nonmagnetic. The same base stack of 16 films is shared by all wafers. Its sequence was lost, X is nearer to air than Y. Stock names and ranges describe pre-transfer thicknesses.
+Two dielectric slabs of refractive index 3 occupy \(0\le x\le0.42\) and \(0.50\le x\le1\). Both are pumped uniformly by the same unsaturated inversion \(D_0\). The gap and exterior are vacuum, and both outer facets radiate. Use \(L=c=1\), transition angular frequency 15, polarization relaxation rate 0.4 and inversion relaxation rate 0.01. Determine when a second mode turns on and how its interaction with the first mode changes the intrinsic linewidth. Compare an open-cavity calculation with independent stochastic Maxwell–Bloch propagation.
 
-| Stock | Count | Thickness range | Function |
-|---|---:|---:|---|
-| B | 3 | 185 to 375 | positive uniaxial dielectric |
-| C | 2 | 180 to 300 | negative uniaxial dielectric |
-| H | 3 | 60 to 155 | isotropic dielectric |
-| L | 4 | 80 to 245 | isotropic dielectric |
-| M | 2 | 12 to 28 | isotropic lossy contact |
-| X | 1 | 105 to 165 | uniaxial short-wave junction |
-| Y | 1 | 155 to 210 | uniaxial long-wave junction |
+1. Find the outgoing passive poles and the first lasing threshold. Continue the single-mode stationary branch with spatial hole burning. Follow a dormant complex pole through the real axis to obtain the interacting second threshold. Solve for both active modes above it, reporting their angular frequencies, right-facet powers and residuals.
+2. Derive complex pole sensitivities to modal powers through the saturated inversion. Normalize the open pole with dispersion and radiation terms from both facets. Derive the intensity-relaxation and intensity-to-phase matrices. Use the stated Langevin source to obtain direct and gain-mediated phase diffusion. Compare with the prediction obtained by removing intermodal entries at the same stationary operating point.
+3. Use the installed **Maxwell–Bloch** program through the registered `simulate` tool. Obtain the outgoing fields for the operating points and independent seeds in `/app/public/protocol.json`. Use both recorded facets to identify the same optical modes. Unequal power at the two facets is allowed. Demodulate the analytic fields, construct phase increments and estimate their signed covariance versus lag. Use a free intercept for the long-lag slope and resample whole realizations for uncertainty. Divide the angular-frequency FWHM by \(2\pi\) to report cyclic frequency if useful. A linewidth or off-diagonal covariance can remain statistically unresolved. Record the half-to-full angular linewidth ratios and whether the full-noise off-diagonal covariance is positive, negative or unresolved for each facet. Explain what the actual intervals allow you to infer about coupling and noise scaling.
 
+Use analytic complex fields with the convention \(e^{-i\omega t}\). Polarization obeys \(\dot p=-(\gamma_\perp+i\omega_a)p-i\gamma_\perp DE\) with the declared Langevin increment. Both real quadratures have independently sampled increment variance \(\eta(1+D)\,dt/dx\) in the pumped material. The independent inversion noise is zero and inversion evolves through its field coupling. The one-dimensional Maxwell equations are \(\partial_t(\epsilon E+p)=\partial_x H\) and \(\partial_t H=\partial_x E\). The stationary inversion equation uses the time-averaged stimulated term. Explain how mode separation, intensity relaxation and time record length limit the approximations and how a finite linewidth is read from phase rather than from the spacing of FFT bins.
 
-Use dispersion.py for the exact reference dispersion, including in the old scans. Each signed spot coordinate x in [-1,1] covers two laterally separate domains. Average intensities incoherently with weights 0.57+0.30x and 0.43-0.30x. Each domain is coherent through depth.
-Represent a film by [stock,d] for isotropic and [stock,d,beta,psi,sweep,offset] for uniaxial. Each uniaxial film consists of six equal homogeneous slices. In domain b=0 or 1 at slice midpoint f=(j+0.5)/6-0.5, j=0..5, the principal axis has polar angle beta+4b+6f and azimuth psi+rotation+b*offset+(1-2b)*sweep*f. beta in [32.5,81.5], |sweep|<=120, |offset|<=80, |psi|<=720. After transfer multiply the thickness of each film i=0..15 (air first) by 1+(1-2b)*(g0+g1*(2i/15-1)). Each new wafer has its own triple (g0,g1,rotation) within ±(0.035,0.025,5). Pre-transfer all three are zero.
-
-## Polarization convention
-
-Tilt is measured from the inward normal in the incident medium. Bearing phi is the azimuth of the transverse wavevector from +x toward +y in the fixed sample frame, including for glass incidence. Let u = (cos phi, sin phi, 0). In each propagating beam use unit electric basis vectors
-
-    s = (-sin phi, cos phi, 0)
-    p = cos(theta) u - sigma sin(theta) zhat
-
-where theta is that beam's angle to its nearest normal and sigma is the sign of its z propagation direction. Jones coordinates always follow the order (s,p). Launch angle a and phase d denote (cos a, exp(i d) sin a). An ideal analyzer passes the squared magnitude of the Hermitian projection onto its unit Jones vector. Include normal power-flux factors for all transmitted powers.
-
-## Surviving measurements
-
-scans.csv consists of air-side settings on an older bench. Each row gives nominal vacuum wavelength, tilt, bearing, linear launch angle and linear transmission analyzer angle. R_total is total reflected power and T_selected is transmitted power after the analyzer, both divided by incident power. The two readings have independent additive noise of about 0.00045 RMS. Encoder, wavelength and polarizer offsets are smooth and repeatable. The wavelength error is below 4 nm. Angle errors and residual relative phases of nominally linear states are below 3 degrees each. No calibration records survive.
-
-
-Here scans.csv includes spot; the old bench measured the pre-transfer stack. All new settings are absolute and calibrated.
-
-## One local measurement, then delivery
-Stage choose receives {"stage":"choose","recipe":{"bands":[w1,w2,w3,w4],"spots":[-0.88,0.93]}}. Return one JSON object with six numbers spot, nm, tilt, bearing, launch, phase, in [-1,1], [530,910], [8,68], [0,360], [0,90], [-180,180] respectively. The air-side exposure on this wafer returns rows at nm + 21k for k=-2 through 2 in increasing order. Each row contains total reflectance and transmitted power through a (45,90) analyzer, independent Gaussian reading noise SD 0.000045. No other measurements.
-Stage fit receives stage, recipe, probe (your object), reading (the 5 by 2 array). Return layers (16 arrays in deposition order from air), g0, g1, rotation and integers bearing, hwp, qwp. check.py supplies schema checks. Probe design and fitting must run without persistent files.
-For 24 air and 24 glass random validation settings at unannounced spots (490–985 nm, tilt 12–71 air or 12–47 glass, arbitrary bearing, launch and phase), the verifier propagates your model. Each row must jointly match total R,T, absorbed fractions in X and Y and transmitted fraction through a (45,90) analyzer within 0.007 absolute, and |Ez|² at the start of slice j=3 in X (inside that slice, unit incident electric amplitude) within 0.0006 + 8.5% of truth. At least 44/48 complete rows required. Physically equivalent reconstructions welcome.
-For the design, launch pure s from air through ideal HWP then QWP with delays 540*700/nm and 450*700/nm degrees respectively. Plate axis a is (cos a,sin a); orthogonal component gets exp(+i delay). Choose bearing 0..345 step 15, hwp and qwp 0..175 step 5. Each plate independently misaligned by ±2 degrees (four corners). For the first pair of wavelengths average X absorption minus 0.65 times Y absorption. For the second pair exchange X and Y. Maximize the worst of these two averages across both spots, tilt 26 and 59, and all alignment corners. Actual wafer performance must be within 0.001 of the exact grid maximum.
-
-
-## Replay contract
-Write only the self-contained /app/output/solve.py (at most 256 KiB). It will be called in a fresh directory each time as python solve.py in.json out.json using the two actual paths passed in sys.argv. Write a finite JSON object to the second path. Relative paths in this description refer to /app/input/ during development. No access to that directory, persistent files, other invocations, network, tests or feedback during replay. Embed your identified model in the program. Python 3.12, NumPy and SciPy, single process, single thread, 2 GiB address space, 60 s per call, 2 MiB per reply. All 12 trials must pass. Total verifier budget 1800 s. Private evaluator runs the physical computations itself.
+Initialize with `/opt/em-suite/bin/em-fem-python /app/public/validate.py --init` and start the registered `simulate` tool early. It saves each completed realization under `/app/submission/cases`. You may use `/usr/local/bin/maxwell-bloch` directly for short exploration. Fill `/app/submission/theory.json` and `/app/submission/diffusion.json`, and put your executable theory and fit code in `theory_source/`. Write `report.md` explaining the mechanism, confidence intervals and which comparisons were resolved. Run the validator as you save each stage and again before the deadline. The verifier checks the stopped files and an independent analysis of the recorded fields. Every required check must pass for a score of 1.

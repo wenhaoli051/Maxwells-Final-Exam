@@ -1,7 +1,8 @@
-FROM q16-stokes-erasure-advanced-agent:r1
+FROM q14-triplet-codex-server2-verifier:r1
 USER root
-ENV OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
-RUN rm -rf /app/public && install -d -m 0755 /app/public
+RUN rm -rf /tests /app/public
 COPY environment/public/ /app/public/
 COPY tests/ /tests/
-RUN chmod -R a+rX,a-w /app/public && chmod 0755 /tests/test.sh
+RUN chmod -R a+rX,a-w /app/public && chmod -R go-w /tests && chmod 755 /tests/test.sh
+ENV OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+WORKDIR /app/submission

@@ -1,8 +1,9 @@
-FROM cc21326-claude50-base-new06:20261201-r1
+FROM em-harbor-science:py312-np1264-scipy1120
 USER root
+ENV OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONPATH=/app/input
 WORKDIR /app
-RUN rm -r /app/public && mkdir -p /app/public /app/submission /opt/h-python && printf '#!/bin/sh\nexec /opt/em-suite/fem/bin/python3 "$@"\n' > /opt/h-python/python3 && chmod 755 /opt/h-python/python3 && ln -s /opt/h-python/python3 /opt/h-python/python && chown 65534:65534 /app/submission
-COPY public/ /app/public/
-RUN chmod -R a=rX /app/public
-ENV PATH="/opt/h-python:${PATH}" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLBACKEND=Agg
-WORKDIR /app/submission
+# Harbor builds this directory only; it contains no author or private inputs.
+COPY public/ /app/input/
+RUN useradd -m -u 1000 -s /bin/bash agent && mkdir -p /app/output && chown agent:agent /app/output && chmod 0755 /app /app/output && chmod -R a-w /app/input
+USER agent
+CMD ["sleep", "infinity"]

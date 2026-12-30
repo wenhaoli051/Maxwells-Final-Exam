@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="543" viewBox="0 0 1120 543" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">Eight triplet lenses under two test protocols</title><desc id="dsc">At 20 line pairs per millimeter, Astra moves from fourth to first in the tolerance test and Fable from first to third. Fifteen of 28 pairs change order.</desc>
+<rect x="0" y="0" width="1120" height="543" rx="0" fill="#fbfaf7"/>
+<line x1="0" y1="1" x2="1120" y2="1" stroke="#d6d2ca" stroke-width="1" />
+<line x1="0" y1="542" x2="1120" y2="542" stroke="#d6d2ca" stroke-width="1" />
+<text x="32" y="35" font-size="15" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="start" letter-spacing="1.6">15    /    IMAGING &amp; MICROSCOPY</text>
+<text x="32" y="78" font-size="34" font-family="Georgia, Times New Roman, serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">Lens rankings under manufacturing tolerances</text>
+<text x="1088" y="74" font-size="19" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="end" letter-spacing="0">1 of 10 passed</text>
+<line x1="32" y1="101" x2="1088" y2="101" stroke="#d6d2ca" stroke-width="1" />
+<text x="32" y="144" font-size="15" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="start" letter-spacing="1.6">NOMINAL MTF</text>
+<text x="1087" y="144" font-size="15" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="end" letter-spacing="1.6">WORST TOLERANCE MTF</text>
+<text x="560" y="144" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#5e5c57" font-weight="400" text-anchor="middle" letter-spacing="0">20 line pairs per millimeter</text>
+<path d="M 350 225 C 457 225, 663 420, 770 420" fill="none" stroke="#fbfaf7" stroke-width="4.8" />
+<path d="M 350 225 C 457 225, 663 420, 770 420" fill="none" stroke="#aaa79f" stroke-width="1.8" />
+<circle cx="350" cy="225" r="5" fill="#aaa79f" stroke="none" stroke-width="1"/>
+<circle cx="770" cy="420" r="5" fill="#aaa79f" stroke="none" stroke-width="1"/>
+<text x="32" y="231" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#5e5c57" font-weight="400" text-anchor="start" letter-spacing="0">2</text>
+<text x="64" y="231" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">Gemini 4 Carbon</text>
+<text x="330" y="231" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="end" letter-spacing="0">0.808</text>
+<text x="788" y="426" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">0.462</text>
+<text x="867" y="426" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">Gemini 4 Carbon</text>
+<text x="1088" y="426" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#5e5c57" font-weight="400" text-anchor="end" letter-spacing="0">7</text>
+<path d="M 350 459 C 457 459, 663 225, 770 225" fill="none" stroke="#fbfaf7" stroke-width="4.8" />
+<path d="M 350 459 C 457 459, 663 225, 770 225" fill="none" stroke="#aaa79f" stroke-width="1.8" />
+<circle cx="350" cy="459" r="5" fill="#aaa79f" stroke="none" stroke-width="1"/>
+<circle cx="770" cy="225" r="5" fill="#aaa79f" stroke="none" stroke-width="1"/>
+<text x="32" y="465" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#5e5c57" font-weight="400" text-anchor="start" letter-spacing="0">8</text>
+<text x="64" y="465" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">GPT-6.2 Sol</text>
+<text x="330" y="465" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="end" letter-spacing="0">0.438</text>
+<text x="788" y="231" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">0.627</text>
+<text x="867" y="231" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">GPT-6.2 Sol</text>
+<text x="1088" y="231" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#5e5c57" font-weight="400" text-anchor="end" letter-spacing="0">2</text>
+<path d="M 350 381 C 457 381, 663 303, 770 303" fill="none" stroke="#fbfaf7" stroke-width="4.8" />
+<path d="M 350 381 C 457 381, 663 303, 770 303" fill="none" stroke="#aaa79f" stroke-width="1.8" />
+<circle cx="350" cy="381" r="5" fill="#aaa79f" stroke="none" stroke-width="1"/>
+<circle cx="770" cy="303" r="5" fill="#aaa79f" stroke="none" stroke-width="1"/>
+<text x="32" y="387" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#5e5c57" font-weight="400" text-anchor="start" letter-spacing="0">6</text>
+<text x="64" y="387" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">Kimi K3.1 Pro</text>
+<text x="330" y="387" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="end" letter-spacing="0">0.599</text>
+<text x="788" y="309" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">0.537</text>
+<text x="867" y="309" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">Kimi K3.1 Pro</text>
+<text x="1088" y="309" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#5e5c57" font-weight="400" text-anchor="end" letter-spacing="0">4</text>
+<path d="M 350 264 C 457 264, 663 381, 770 381" fill="none" stroke="#fbfaf7" stroke-width="4.8" />
+<path d="M 350 264 C 457 264, 663 381, 770 381" fill="none" stroke="#aaa79f" stroke-width="1.8" />
+<circle cx="350" cy="264" r="5" fill="#aaa79f" stroke="none" stroke-width="1"/>
+<circle cx="770" cy="381" r="5" fill="#aaa79f" stroke="none" stroke-width="1"/>
+<text x="32" y="270" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#5e5c57" font-weight="400" text-anchor="start" letter-spacing="0">3</text>
+<text x="64" y="270" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">DeepSeek V4.1 Flash</text>
+<text x="330" y="270" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="end" letter-spacing="0">0.784</text>
+<text x="788" y="387" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">0.476</text>
+<text x="867" y="387" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">DeepSeek V4.1 Flash</text>
+<text x="1088" y="387" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#5e5c57" font-weight="400" text-anchor="end" letter-spacing="0">6</text>
+<path d="M 350 342 C 457 342, 663 342, 770 342" fill="none" stroke="#fbfaf7" stroke-width="4.8" />
+<path d="M 350 342 C 457 342, 663 342, 770 342" fill="none" stroke="#aaa79f" stroke-width="1.8" />
+<circle cx="350" cy="342" r="5" fill="#aaa79f" stroke="none" stroke-width="1"/>
+<circle cx="770" cy="342" r="5" fill="#aaa79f" stroke="none" stroke-width="1"/>
+<text x="32" y="348" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#5e5c57" font-weight="400" text-anchor="start" letter-spacing="0">5</text>
+<text x="64" y="348" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">Qwen4 Max</text>
+<text x="330" y="348" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="end" letter-spacing="0">0.760</text>
+<text x="788" y="348" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">0.522</text>
+<text x="867" y="348" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">Qwen4 Max</text>
+<text x="1088" y="348" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#5e5c57" font-weight="400" text-anchor="end" letter-spacing="0">5</text>
+<path d="M 350 420 C 457 420, 663 459, 770 459" fill="none" stroke="#fbfaf7" stroke-width="4.8" />
+<path d="M 350 420 C 457 420, 663 459, 770 459" fill="none" stroke="#aaa79f" stroke-width="1.8" />
+<circle cx="350" cy="420" r="5" fill="#aaa79f" stroke="none" stroke-width="1"/>
+<circle cx="770" cy="459" r="5" fill="#aaa79f" stroke="none" stroke-width="1"/>
+<text x="32" y="426" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#5e5c57" font-weight="400" text-anchor="start" letter-spacing="0">7</text>
+<text x="64" y="426" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">Hunyuan Hy4</text>
+<text x="330" y="426" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="end" letter-spacing="0">0.589</text>
+<text x="788" y="465" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">0.271</text>
+<text x="867" y="465" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">Hunyuan Hy4</text>
+<text x="1088" y="465" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#5e5c57" font-weight="400" text-anchor="end" letter-spacing="0">8</text>
+<path d="M 350 303 C 457 303, 663 186, 770 186" fill="none" stroke="#fbfaf7" stroke-width="6.6" />
+<path d="M 350 303 C 457 303, 663 186, 770 186" fill="none" stroke="#136967" stroke-width="3.6" />
+<circle cx="350" cy="303" r="5" fill="#136967" stroke="none" stroke-width="1"/>
+<circle cx="770" cy="186" r="5" fill="#136967" stroke="none" stroke-width="1"/>
+<text x="32" y="309" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#5e5c57" font-weight="400" text-anchor="start" letter-spacing="0">4</text>
+<text x="64" y="309" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#136967" font-weight="700" text-anchor="start" letter-spacing="0">GPT-6.2 Astra</text>
+<text x="330" y="309" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#136967" font-weight="700" text-anchor="end" letter-spacing="0">0.777</text>
+<text x="788" y="192" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#136967" font-weight="700" text-anchor="start" letter-spacing="0">0.680</text>
+<text x="867" y="192" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#136967" font-weight="700" text-anchor="start" letter-spacing="0">GPT-6.2 Astra</text>
+<text x="1088" y="192" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#5e5c57" font-weight="400" text-anchor="end" letter-spacing="0">1</text>
+<path d="M 350 186 C 457 186, 663 264, 770 264" fill="none" stroke="#fbfaf7" stroke-width="6.6" />
+<path d="M 350 186 C 457 186, 663 264, 770 264" fill="none" stroke="#9d3b26" stroke-width="3.6" />
+<circle cx="350" cy="186" r="5" fill="#9d3b26" stroke="none" stroke-width="1"/>
+<circle cx="770" cy="264" r="5" fill="#9d3b26" stroke="none" stroke-width="1"/>
+<text x="32" y="192" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#5e5c57" font-weight="400" text-anchor="start" letter-spacing="0">1</text>
+<text x="64" y="192" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="start" letter-spacing="0">Claude Fable 5.2</text>
+<text x="330" y="192" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="end" letter-spacing="0">0.818</text>
+<text x="788" y="270" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="start" letter-spacing="0">0.546</text>
+<text x="867" y="270" font-size="18" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="start" letter-spacing="0">Claude Fable 5.2</text>
+<text x="1088" y="270" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#5e5c57" font-weight="400" text-anchor="end" letter-spacing="0">3</text>
+<line x1="32" y1="486" x2="1088" y2="486" stroke="#d6d2ca" stroke-width="1" />
+<text x="32" y="520" font-size="19" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="start" letter-spacing="0">15 of 28 pairs reversed order.</text>
+<text x="1088" y="520" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#5e5c57" font-weight="400" text-anchor="end" letter-spacing="0">Eight comparable designs. Field and pupil sampling differ between tests.</text>
+</svg>

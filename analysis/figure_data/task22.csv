@@ -1,0 +1,12 @@
+quantity,value,unit
+gap_lower,1.73353,normalized frequency
+gap_upper,1.74134,normalized frequency
+core_mode,1.73782,normalized frequency
+baseline_decay,2.42e-6,abs(Im f)
+design_decay,2.63e-7,abs(Im f)
+coarse_decay_ratio,9.49,baseline/design
+fine_decay_ratio,9.19,baseline/design
+baseline_q,3.6e5,dimensionless
+design_q,3.3e6,dimensionless
+winding_energy,326.70,simulation units
+control_energy,14.666,simulation units

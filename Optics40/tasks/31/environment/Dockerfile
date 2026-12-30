@@ -1,12 +1,12 @@
-FROM optics40-public/wave:r2-3b26d4359d30
+FROM optics40-public/em:r2-145311be6834
 USER root
-ENV PATH="/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin" LANG=C.UTF-8 HOME=/tmp OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg MPLCONFIGDIR=/tmp/mpl PYTHONUNBUFFERED=1 PYTHONPATH=/app/input
-COPY public/ /app/input/
-RUN --network=none install -d -m 0755 -o 65534 -g 65534 /app/output && \
-    find /app/input -type d -exec chmod 0555 {} + && \
-    find /app/input -type f -exec chmod 0444 {} + && \
-    find /app/input -type f -name "*.sh" -exec chmod 0555 {} + && \
-    printf '%s\n' '#!/bin/sh' 'exec /usr/local/bin/python3 "$@"' > /usr/local/bin/optics-python && chmod 755 /usr/local/bin/optics-python
+ENV PATH="/opt/em-suite/bin:/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin" LANG=C.UTF-8 HOME=/tmp OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg MPLCONFIGDIR=/tmp/mpl PYTHONUNBUFFERED=1 PYTHONPATH=/app/public
+COPY public/ /app/public/
+RUN --network=none install -d -m 0755 -o 65534 -g 65534 /app/submission && \
+    find /app/public -type d -exec chmod 0555 {} + && \
+    find /app/public -type f -exec chmod 0444 {} + && \
+    find /app/public -type f -name "*.sh" -exec chmod 0555 {} + && \
+    printf '%s\n' '#!/bin/sh' 'exec /opt/em-suite/bin/em-fdtd-python "$@"' > /usr/local/bin/optics-python && chmod 755 /usr/local/bin/optics-python
 WORKDIR /app
 CMD ["sleep", "infinity"]
-LABEL optics40.build="bd3ab6fe57f284c5095607d47e93a47cd103d6a3374eaf8722a31dae46539103"
+LABEL optics40.build="216a77865c51c0734a01995a752924f057335f163f757d2d266bf73763f9e0d4"

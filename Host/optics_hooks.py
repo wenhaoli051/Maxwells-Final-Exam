@@ -34,7 +34,7 @@ class Scientific(BaseVerifier):
         return VerifierResult(rewards={'reward':int(v['reward'])})
 
 class LensCheck(BaseAgent):
-    """Local-only example of a Harbor agent running a deliberately weak lens design for task 12."""
+    """Local-only example of a Harbor agent running a deliberately weak lens design for task 15."""
     @staticmethod
     def name():return 'optics40-lens-check'
     def version(self):return '5'

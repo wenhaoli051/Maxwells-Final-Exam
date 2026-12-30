@@ -149,7 +149,7 @@ class Trial:
         data=read(result) if result.exists() else {}
         value=data.get('reward') if r.returncode==0 else None
         status=dict(task=q,trial=self.name,calls=self.calls,grader_status=data.get('status'),reward=value,grade_exit=r.returncode)
-        if q=='8':
+        if q=='10':
             diag=out/'score/logs/verifier/diagnostics.json'
             if diag.is_file() and not diag.is_symlink() and read(diag).get('status')=='method_review_pending':
                 status.update(grader_status='method_review_pending',review_instructions='Host/PROJECTS.md')

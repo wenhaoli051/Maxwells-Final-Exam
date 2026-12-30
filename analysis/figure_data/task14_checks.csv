@@ -1,0 +1,11 @@
+model_key,checks_passed,response,gamma_modes,bands,image
+gpt-astra,17,pass,pass,fail,fail
+claude-fable,19,pass,pass,fail,pass
+claude-opus,19,fail,pass,pass,pass
+carbon,16,fail,pass,fail,pass
+gpt-sol,13,fail,pass,fail,fail
+kimi,19,pass,pass,fail,pass
+deepseek,,ungraded,ungraded,ungraded,ungraded
+qwen,18,fail,pass,pass,pass
+hy4,14,fail,fail,fail,pass
+minimax,13,fail,fail,fail,pass

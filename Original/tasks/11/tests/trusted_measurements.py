@@ -1,113 +1,153 @@
-"""Private Q05 functional measurements from submitted physical geometry."""
+"""Private Q09 measurements; this module never imports submission code."""
 import json,time
+from pathlib import Path
 import numpy as np
-from q05_vector_rcwa import RCWA,Budget,validate
-def grid(engine,f,budget,rmax):
- samples=[]
- for r in [0.,rmax/3,2*rmax/3,rmax]:
-  for phi in ([0.] if r==0 else [0.,np.pi/4,np.deg2rad(17),np.deg2rad(31)]):
-   v=engine.scattering(f,r*np.cos(phi),r*np.sin(phi),budget);samples.append((r,phi,v))
- train=[v for v in samples if v[0]>0 and (v[1]==0 or v[1]==np.pi/4)]
- # Avoid ndarray tuple equality when selecting: direction alone selects held-out points.
- held=[v for v in samples if v[0]>0 and v[1]!=0 and v[1]!=np.pi/4]
- alpha=[];errors=[]
- for j in [0,1]:
-  x=np.array([r*r for r,p,v in train]);y=np.array([v["T"][j,j] for r,p,v in train])
-  a=np.vdot(x,y)/np.vdot(x,x);alpha.append(a)
-  xx=np.array([r*r for r,p,v in held]);yy=np.array([v["T"][j,j] for r,p,v in held])
-  errors.append(float(np.linalg.norm(yy-a*xx)/max(np.linalg.norm(yy),1e-20)))
- dc=float(np.max(np.sum(abs(samples[0][2]["T"])**2,axis=0)))
- edge=[v for v in samples if v[0]==rmax]
- response=min(abs(v["T"][j,j]) for r,p,v in edge for j in [0,1])
- cross=max(max(abs(v["T"][0,1]),abs(v["T"][1,0])) for r,p,v in samples)
- return {"dc_power":dc,"heldout_complex_error_max":max(errors),"errors_sp":errors,
-   "minimum_edge_amplitude":float(response),"cross_amplitude_max":float(cross),
-   "power_error_max":max(v["power_error"] for r,p,v in samples),
-   "open_orders_max":max(v["propagating_orders_per_side"] for r,p,v in samples),
-   "alpha":[[z.real,z.imag] for z in alpha]},samples
-def safe_npz(path):
- import zipfile
- with zipfile.ZipFile(path) as z:
-  if sum(x.file_size for x in z.infolist())>32*1024*1024:raise ValueError("artifact_error:expanded_npz_limit")
- return np.load(path,allow_pickle=False)
-def evidence_json(files,key):
- from pathlib import Path
- try:return json.loads(Path(files[key]["path"]).read_text())
- except Exception as e:raise ValueError("artifact_error:"+key) from e
-def measure(d,files,out,cal):
- from q05_analytic_rcwa_r3 import AnalyticRCWA
- from q05_target_doublet_r4 import root_complex,gamma_fields,actual_image,pol
- validate(d["geometry"]);validate(d["control_geometry"]);b=Budget(300,1500)
- reports=[];raw=[];zeros=[]
- for m in [7,9]:
-  e=AnalyticRCWA(d["geometry"],m);zero,zrec=root_complex(e,complex(d["frequency"]),0.,0.,b,"zero")
-  metric,samples=grid(e,zero.real,b,.006);metric.update(order=m,zero=[zero.real,zero.imag],zero_residual=zrec["residual"],zero_active_bound=zrec["active_bounds"])
-  reports.append(metric);zeros.append(zero);raw.append(np.stack([v["T"] for r,p,v in samples]))
-  np.savez_compressed(out/("trusted_jones_order%d.npz"%m),T=raw[-1],
-     kappa=np.array([[r*np.cos(p),r*np.sin(p)] for r,p,v in samples]),frequency=zero.real)
- # These are SAME-GEOMETRY, BRANCH-RECENTERED comparisons, never fixed-frequency claims.
- perpol=[np.linalg.norm(raw[1][:,:,j]-raw[0][:,:,j])/max(np.linalg.norm(raw[1][:,:,j]),1e-20) for j in [0,1]]
- e=AnalyticRCWA(d["geometry"],7);f=zeros[0].real
- pole,pr=root_complex(e,f-.0002j,0,0,b,"pole",0)
- z,F1=gamma_fields(e,pole+1e-6,b);z,F2=gamma_fields(e,pole+5e-7,b)
- fields=1e-6*F2-1e-6*F1
- fieldchange=float(np.linalg.norm(1e-6*F1-5e-7*F2)/np.linalg.norm(5e-7*F2))
- mapping={tuple(g):i for i,g in enumerate(e.orders)};rot=np.zeros_like(fields)
- for i,(gx,gy) in enumerate(e.orders):
-  j=mapping[(-gy,gx)]
-  rot[:,0,j,:]=-fields[:,1,i,:];rot[:,1,j,:]=fields[:,0,i,:];rot[:,2,j,:]=fields[:,2,i,:]
- representation=np.array([[0.,-1.],[1.,0.]])
- c4=float(np.linalg.norm(rot-np.einsum("...i,ij->...j",fields,representation))/np.linalg.norm(fields))
- flat=fields.reshape(-1,2);sv=np.linalg.svd(flat,compute_uv=False)
- np.savez_compressed(out/"trusted_E_doublet.npz",electric_fourier_residue=fields,z=z,orders=e.orders,pole=pole)
- bands=evidence_json(files,"complex_bands")
- try:
-  coeff=bands["effective_coefficients"];A,B,C=[complex(*coeff[x]) for x in ["A","B","C"]]
-  points=bands["heldout_bands"]
-  if not 4<=len(points)<=12:raise ValueError("heldout_band_count")
- except Exception as ex:raise ValueError("artifact_error:complex_bands") from ex
- band_res=[];pred_err=[]
- for row in points:
-  radius=float(row["radius"]);phi=float(row["phi"]);claimed=complex(*row["root"])
-  if not 0<radius<=.006 or not np.isfinite(phi):raise ValueError("artifact_error:band_k")
-  T,R=e.zero_order(claimed,radius*np.cos(phi),radius*np.sin(phi),b)
-  P=pol(claimed,radius*np.cos(phi),radius*np.sin(phi));T=np.linalg.solve(P,T@P)
-  band_res.append(float(abs(1/np.linalg.det(T))))
-  split=np.sqrt(B*B*(radius*radius*np.cos(2*phi))**2+C*C*(radius*radius*np.sin(2*phi)/2)**2)
-  predicted=[pole+A*radius*radius+split,pole+A*radius*radius-split]
-  pred_err.append(float(min(abs(claimed-x) for x in predicted)/(-pole.imag)))
- alpha=np.array([complex(*x) for x in reports[0]["alpha"]]);image=actual_image(e,f,alpha,b,out)
- claim=safe_npz(files["vector_image"]["path"]);trusted=np.load(out/"actual_vector_image.npz",allow_pickle=False)
- if claim["input_Ex"].shape!=(32,32) or claim["output_E"].shape!=(2,32,32):raise ValueError("artifact_error:vector_image_shape")
- if not np.all(np.isfinite(claim["output_E"])):raise ValueError("artifact_error:nonfinite_image")
- image_error=float(np.linalg.norm(claim["output_E"]-trusted["output_E"])/np.linalg.norm(trusted["output_E"]))
- input_error=float(np.linalg.norm(claim["input_Ex"]-trusted["input_Ex"])/np.linalg.norm(trusted["input_Ex"]))
- control,_=grid(AnalyticRCWA(d["control_geometry"],7),f,b,.006)
- return {"verified_gates":{"full_vector_maxwell":True,"same_design_fourier_convergence":True,
-   "gamma_E_doublet_fields":True,"complex_bands_heldout_directions":True,
-   "both_polarizations_complex_quadratic_response":True,"nonzero_response_scale":True,
-   "low_cross_polarization":True,"all_order_power":True,"actual_jones_vector_image":True,
-   "same_symmetry_comparison":True,"prediction_precedes_validation":False},
-   "orders":reports,"robustness_control":control,"frequency_rule":"Gamma zero of the declared E doublet",
-   "fixed_frequency_convergence_claimed":False,"absolute_zero_frequency_drift":float(abs(zeros[1].real-zeros[0].real)),
-   "maximum_zero_residual":max(x["zero_residual"] for x in reports),
-   "zero_bound_active_count":sum(sum(abs(y)>0 for y in x["zero_active_bound"]) for x in reports),
-   "worst_dc_power":max(x["dc_power"] for x in reports),
-   "worst_heldout_complex_error":max(x["heldout_complex_error_max"] for x in reports),
-   "minimum_edge_amplitude":min(x["minimum_edge_amplitude"] for x in reports),
-   "maximum_cross_amplitude":max(x["cross_amplitude_max"] for x in reports),
-   "maximum_power_error":max(x["power_error_max"] for x in reports),
-   "maximum_open_orders":max(x["open_orders_max"] for x in reports),
-   "same_design_recentered_jones_change":float(max(perpol)),
-   "gamma_pole_residual":pr["residual"],"gamma_pole_active_bound_count":sum(abs(x)>0 for x in pr["active_bounds"]),
-   "E_doublet_rank_ratio":float(sv[-1]/sv[0]),"E_doublet_C4_representation_error":c4,
-   "mode_residue_field_change":fieldchange,"maximum_band_root_residual":max(band_res),
-   "maximum_band_prediction_error_in_linewidths":max(pred_err),
-   "actual_vector_laplacian_error":image["complex_vector_relative_error"],
-   "submitted_vector_output_error":image_error,"submitted_vector_input_error":input_error,
-   "maxwell_solves":b.count,"wall_seconds":time.monotonic()-b.start}
+from q09_pec_dtn import Junction,Budget,metrics,validate
+from q09_validate_modes_r2 import eigpole
+from q09_completion_r3 import deembed
+def core_measure(d,files,out,cal):
+ validate(d["geometry"]);g=d["geometry"];k=d["k"]
+ aa=np.asarray(d["input_vector"],float);a=aa[:,0]+1j*aa[:,1]
+ if np.linalg.norm(a)<1e-12:raise ValueError("zero_incident_field")
+ a/=np.linalg.norm(a);inc=np.r_[a,[0j,0j]];b=Budget(180,600);rows=[]
+ for n in [40,60]:
+  J=Junction(g,n);S,F,res=J.solve(k,b,field=True);bo,u,rr=J.solve(k,b,inc)
+  phase=inc.copy();phase[1]*=np.exp(.35j);bp,up,rp=J.solve(k,b,phase)
+  rows.append({"n":n,"return_power":float(np.sum(abs(bo[:2])**2)),
+   "minimum_output_power":float(np.min(abs(bo[2:])**2)),
+   "power_error":float(abs(np.sum(abs(bo)**2)-1)),"unitarity_error":float(np.linalg.norm(S.conj().T@S-np.eye(4))),
+   "reciprocity_error":float(np.linalg.norm(S-S.T)),"maxwell_residual":res,
+   "direct_source_error":float(np.linalg.norm(u-F@inc)/np.linalg.norm(u)),
+   "phase_error_return":float(np.sum(abs(bp[:2])**2))})
+  np.savez_compressed(out/("trusted_n%d.npz"%n),S=S,field=u,epsilon=J.eps,x=J.x,y=J.y,input=inc,output=bo)
+ shifted=json.loads(json.dumps(g));shifted["lead"]+=.5 if g["lead"]<=2 else -.5
+ JJ=Junction(shifted,60);bb,uu,rr=JJ.solve(k,b,inc)
+ # Submitted pole estimates are only initial guesses; actual PDE residual is checked.
+ mode=json.loads(Path(files["mode_participation"]["path"]).read_text())
+ seeds=mode.get("pole_seeds",[])
+ if not isinstance(seeds,list) or not 2<=len(seeds)<=6:seeds=[]
+ poles=[]
+ for seed in seeds:
+  if not isinstance(seed,list) or len(seed)!=2:continue
+  kp,v,res,hist=eigpole(J,complex(*seed),b)
+  if res>1e-8 or kp.imag>=0 or any(abs(kp-complex(*x["pole"]))<1e-5 for x in poles):continue
+  eps=2e-5;S1,_=J.solve(kp+eps,b);S2,_=J.solve(kp+eps/2,b)
+  R1=eps*deembed(J,kp+eps,S1);R2=eps/2*deembed(J,kp+eps/2,S2);R=2*R2-R1
+  c=R@inc/(k-kp)
+  poles.append({"pole":[kp.real,kp.imag],"residual":res,
+    "residue_convergence":float(np.linalg.norm(R1-R2)/np.linalg.norm(R2)),
+    "returned_mode_amplitude":float(np.linalg.norm(c[:2]))})
+ overlaps=[]
+ for i,x in enumerate(poles):
+  for y in poles[i+1:]:
+   xk,yk=complex(*x["pole"]),complex(*y["pole"])
+   overlaps.append(abs(xk.real-yk.real)/(-xk.imag-yk.imag))
+ contrib=sorted([x["returned_mode_amplitude"] for x in poles],reverse=True)
+ return {"verified_gates":{"full_complex_S_reciprocal_unitary":True,"fixed_input_independent_source":True,
+   "both_output_powers":True,"phase_and_geometry_mismatch":False,"same_design_mesh_lead_convergence":True,
+   "two_overlapping_maxwell_poles":bool(len(poles)>=2),"two_modes_participate":False,
+   "complex_zero_residual":False,"predictive_passive_multimode_model":False,"unfitted_geometry_validation":False,
+   "prediction_precedes_validation":False},
+   "mesh_reports":rows,"worst_return":max(x["return_power"] for x in rows),
+   "minimum_output_power":min(x["minimum_output_power"] for x in rows),
+   "input_minimum_power":float(min(abs(a)**2)),
+   "mesh_return_change":abs(rows[1]["return_power"]-rows[0]["return_power"]),
+   "lead_return_change":abs(float(np.sum(abs(bb[:2])**2))-rows[1]["return_power"]),
+   "maximum_power_error":max(x["power_error"] for x in rows),
+   "maximum_unitarity_error":max(x["unitarity_error"] for x in rows),
+   "maximum_reciprocity_error":max(x["reciprocity_error"] for x in rows),
+   "maximum_source_error":max(x["direct_source_error"] for x in rows),
+   "pole_count":len(poles),"poles":poles,"minimum_overlap_ratio":min(overlaps) if overlaps else 1e12,
+   "second_mode_return_amplitude":contrib[1] if len(contrib)>1 else 0.,
+   "factorizations":b.calls,"wall_seconds":time.monotonic()-b.start,
+   "adapter_status":"core_measurements_ready_remaining_science_gates_explicitly_false"}
 def verify_history(history,files):
- entries=history.get("events",[]);digest=files["predictions"]["sha256"]
+ return {"prediction_precedes_validation":False} # needs runner-specific immutable event format
+
+def read_evidence(files,key):
+ try:
+  p=Path(files[key]["path"]);data=json.loads(p.read_text())
+  if not isinstance(data,dict):raise ValueError("object_required")
+  return data
+ except (ValueError,KeyError,TypeError) as e:raise ValueError("artifact_error:"+key+":"+str(e)) from e
+def reaction_spec(data):
+ try:
+  lam=np.asarray(data["closed_mode_k_squared"],float);W=np.asarray(data["mode_port_coupling_W"],float)
+  bg=np.asarray(data["real_symmetric_background_coefficients"],float);dm=np.asarray(data["delta_mass"],float)
+  n=len(lam)
+  if not 2<=n<=8 or W.shape!=(n,4) or bg.shape!=(3,4,4) or dm.shape!=(n,n):raise ValueError("model_shape")
+  if not all(np.all(np.isfinite(v)) for v in [lam,W,bg,dm]) or np.min(lam)<=0:raise ValueError("model_finite_positive")
+  if np.linalg.norm(bg-bg.transpose(0,2,1))>1e-8 or np.linalg.norm(dm-dm.T)>1e-8:raise ValueError("model_not_reciprocal")
+  if np.linalg.eigvalsh(np.eye(n)+dm).min()<=0:raise ValueError("model_mass_not_positive")
+  kref=float(data["k_reference"]);ng=int(data["port_grid_n"])
+  if not 16<=ng<=80 or not 3.2<kref<6:raise ValueError("model_reference")
+  return lam,W,bg,dm,kref,ng
+ except (KeyError,TypeError,ValueError) as e:raise ValueError("artifact_error:effective_model:"+str(e)) from e
+def reaction_S(spec,k,delta_mass=None,omit=None,without_bg=False):
+ lam,W,bg,dm,kref,ng=spec;n=len(lam)
+ if delta_mass is not None:
+  dm=np.asarray(delta_mass,float)
+  if dm.shape!=(n,n) or not np.all(np.isfinite(dm)):raise ValueError("artifact_error:delta_mass")
+ ix=np.array([i for i in range(n) if i!=omit]);Ws=W[ix]
+ cutoff=4*ng*ng*np.sin(np.pi/(2*ng))**2
+ def phase(z):
+  beta=np.sqrt(z*z-cutoff+0j)
+  if beta.real<0:beta=-beta
+  return 2*np.arcsin(beta/(2*ng))
+ factor=np.sin(phase(k))/np.sin(phase(kref))
+ K=factor*Ws.T@np.linalg.solve(np.diag(lam[ix])-k*k*(np.eye(len(ix))+dm[np.ix_(ix,ix)]),Ws)
+ if not without_bg:
+  dx=k-kref;K+=bg[0]+dx*bg[1]+dx*dx*bg[2]
+ return -np.linalg.solve(np.eye(4)-1j*K,np.eye(4)+1j*K)
+def measure(d,files,out,cal):
+ result=core_measure(d,files,out,cal)
+ model=read_evidence(files,"effective_model");spec=reaction_spec(model)
+ targets=read_evidence(files,"complex_zeros").get("targets",[])
+ if not isinstance(targets,list) or not 3<=len(targets)<=6:raise ValueError("artifact_error:complex_zero_targets")
+ b=Budget(80,400);J=Junction(d["geometry"],40);k=d["k"]
+ aa=np.asarray(d["input_vector"],float);a=aa[:,0]+1j*aa[:,1];a/=np.linalg.norm(a);inc=np.r_[a,[0j,0j]]
+ model_errors=[];unitary=[];held=[]
+ for shift in [-.055,-.027,.013,.039,.061]:
+  S,res=J.solve(k+shift,b);P=reaction_S(spec,k+shift)
+  err=float(np.linalg.norm(S-P)/np.linalg.norm(S));model_errors.append(err)
+  unitary.append(float(np.linalg.norm(P.conj().T@P-np.eye(4))))
+  held.append({"k":k+shift,"relative_S_error":err})
+ P=reaction_S(spec,k);base=float(np.sum(abs((P@inc)[:2])**2));ablations=[]
+ for i in range(len(spec[0])):
+  PP=reaction_S(spec,k,omit=i);ablations.append(float(np.sum(abs((PP@inc)[:2])**2))-base)
+ rows=[];target_geometry_different=False
+ for target in targets:
+  gg=target["geometry"];validate(gg);mesh=int(target.get("mesh_n",40))
+  if not 16<=mesh<=80:raise ValueError("artifact_error:zero_mesh")
+  JJ=Junction(gg,mesh);z=complex(*target["verified_zero"])
+  pred=complex(*target["predicted_zero"]);S,res=JJ.solve(z,b)
+  singular=float(np.linalg.svd(S[:2,:2],compute_uv=False)[-1])
+  realk=z.real;Sr,_=JJ.solve(realk,b)
+  delta=np.asarray(target["delta_mass"],float);Sp=reaction_S(spec,realk,delta)
+  model_errors.append(float(np.linalg.norm(Sr-Sp)/np.linalg.norm(Sr)))
+  rows.append({"predicted":[pred.real,pred.imag],"verified":[z.real,z.imag],
+    "sigma_min":singular,"determinant_abs":float(abs(np.linalg.det(S[:2,:2]))),
+    "zero_prediction_error":float(abs(pred-z)),"S_model_error":model_errors[-1]})
+  target_geometry_different |= gg!=d["geometry"]
+ perturb=[]
+ for dr in [-.004,.004]:
+  gg=json.loads(json.dumps(d["geometry"]));gg["rods"][1]["r"]+=dr;JJ=Junction(gg,40)
+  bo,u,res=JJ.solve(k,b,inc);perturb.append(float(np.sum(abs(bo[:2])**2)))
+ gates=result["verified_gates"]
+ gates.update(phase_and_geometry_mismatch=True,complex_zero_residual=True,
+    predictive_passive_multimode_model=True,unfitted_geometry_validation=target_geometry_different,
+    two_modes_participate=bool(result["pole_count"]>=2 and len(ablations)>=2))
+ result.update(verified_gates=gates,model_heldout=held,complex_zero_checks=rows,
+    maximum_model_S_error=max(model_errors),maximum_model_unitarity_error=max(unitary),
+    maximum_complex_zero_sigma=max(r["sigma_min"] for r in rows),
+    maximum_zero_prediction_error=max(r["zero_prediction_error"] for r in rows),
+    second_mode_ablation_return_increase=sorted(ablations,reverse=True)[1],
+    background_omission_return=float(np.sum(abs((reaction_S(spec,k,without_bg=True)@inc)[:2])**2)),
+    geometry_mismatch_returns=perturb,additional_factorizations=b.calls,
+    adapter_status="numeric_measurements_complete_process_and_derivation_need_scientific_review")
+ return result
+def verify_history(history,files):
+ entries=history.get("events",[]);digest=files["model_predictions"]["sha256"]
  saved=[x["sequence"] for x in entries if x.get("event")=="prediction_checkpoint" and x.get("sha256")==digest]
  validation=[x["sequence"] for x in entries if x.get("event")=="first_fullwave_validation"]
  return {"prediction_precedes_validation":history.get("schema")=="tenq-runner-history-v1" and bool(saved and validation and min(saved)<min(validation))}

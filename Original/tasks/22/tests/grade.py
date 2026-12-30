@@ -1,389 +1,347 @@
-"""Judge a stopped laser-feedback submission with independent Meep and rate-equation replay."""
+"""Independent binary verifier for the stopped Dirac-vortex fibre submission."""
 
-import argparse
 from hashlib import sha256
 import json
-import math
+import os
 from pathlib import Path
-import re
-import shutil
 import stat
-import subprocess
 import sys
-from tempfile import TemporaryDirectory
-from zipfile import BadZipFile, ZipFile
+
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+sys.path.insert(0,'/app/public')
 
 import numpy as np
+from scipy.interpolate import RegularGridInterpolator
+
+from bulk_vector import two_cut_study
+from finite_vector import modes
+from format import canonical
+from study import parse_study, sha
+from winding import measure, strongest
 
 
-TESTS = Path(__file__).resolve().parent
-PUBLIC = Path('/app/public')
-ROOT = Path('/app/submission')
-LOGS = Path('/logs/verifier')
-RUNTIME = Path('/run')
-BOOK = TESTS / 'private' / 'acceptance.json'
-BOOK_SHA256 = '415ec4ab6a12d0b7835d777465764e59bad8c5bd381f7cdfa99e8178b690638e'
-sys.path.insert(0, str(PUBLIC))
 
-from new10_physics import NOISE_FREQUENCIES_HZ, build, frequency_readout, initial, noise_readout, read_trace, run_trusted
-from simulate import measure, mp
-from validate import CASES, CHANNELS, check, design
-
-
-EXTENT_GHZ = 6.09
-PREP_NS = 45.0
-RAMP_NS = 1185.8823529411764
-STOP_NS = PREP_NS + RAMP_NS + 30.0
-DIRECTIONS = {'increase': 1, 'decrease': -1}
-SIGNATURE = re.compile('[0-9a-f]{64}')
-VALID_ATTEMPTS = {'not_requested', 'complete', 'failure', 'diagnose_nonzero', 'deadline_limited', 'invalid_candidate'}
-MANDATORY = {'design.json', 'theory.json', 'report.md', 'meep/metadata.json', 'meep/complex_ports.npz',
-             *(f'dynamic/{name}.npz' for name in CASES)}
+PROOF=Path('/run/photonics-required-solver-use.json')
+FILES=('design.json','study.json','theory.json','report.md')
+GATES=('constructive_dirac_model','primitive_valley_doublets','connected_mass_quartet','sampled_common_mass_gap',
+       'physical_mass_winding','actual_open_localized_pole','low_loss_in_bound_window',
+       'three_axial_same_modes','mesh_and_PML','unwound_is_negative',
+       'Meep_measured_same_grid_bracket','open_spatial_corroboration','required_meep')
 
 
 class SubmissionError(ValueError):
-    """The stopped submission does not meet the public artifact protocol."""
+    """A stopped candidate violates a declared input or output requirement."""
+
+    def __init__(self,message,status='invalid_design'):
+        super().__init__(message)
+        self.status=status
 
 
-def exact_json(raw):
-    def object_pairs(pairs):
-        row = {}
-        for k, v in pairs:
-            if k in row:
-                raise ValueError('JSON contains a duplicate key')
-            row[k] = v
-        return row
-
-    def constant(name):
-        raise ValueError(f'Nonfinite JSON number {name}')
-
-    return json.loads(raw, object_pairs_hook=object_pairs, parse_constant=constant)
+class VerificationFault(RuntimeError):
+    """The trusted verifier could not complete; this is not a scientific zero."""
 
 
-def digest(path):
-    h = sha256()
-    with path.open('rb') as stream:
-        for chunk in iter(lambda: stream.read(2**20), b''):
-            h.update(chunk)
-    return h.hexdigest()
+# These explicit geometry/frequency failures arise from the submitted design.
+# Unexpected ValueError/KeyError/etc. in trusted numerical code remain faults.
+CANDIDATE_SCIENCE_ERRORS=frozenset((
+    'Use a rectangular six-copy commensurate cell with the three-copy half translation',
+    'The parent did not tile the actual folded cell',
+    'The smaller modulated cell is not a half translation of the rectangle',
+    'Reported frequency does not identify either physical valley',
+    'Cannot identify holes and connecting silica struts on one triangular basis',
+    'Actual neighboring holes do not define separated silica struts',
+    'The selected annular readout contains too few complete silica triangles',
+))
 
 
-def ordinary(path):
-    info = path.lstat()
-    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
-        raise SubmissionError(f'Expected an ordinary stopped file at {path.name}')
-    return info
+def read(path,limit=1_000_000):
+    if not path.is_file() or path.is_symlink() or path.stat().st_size>limit:
+        raise ValueError(f'Expected a bounded ordinary file: {path.name}')
+    return json.loads(path.read_bytes())
 
 
-def protected_file(path, limit):
-    info = path.lstat()
-    if (not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or stat.S_IMODE(info.st_mode) != 0o600
-            or info.st_nlink != 1 or not 0 < info.st_size <= limit):
-        raise RuntimeError(f'Untrusted native record {path.name}')
-    return path.read_bytes()
+def proof_rows(candidate):
+    a=PROOF.lstat()
+    if not stat.S_ISREG(a.st_mode) or a.st_uid!=0 or stat.S_IMODE(a.st_mode)!=0o600:
+        raise RuntimeError('The isolated verifier lost its host proof')
+    proof=read(PROOF)
+    if proof.get('schema')!='photonics-required-solver-use-v1' or proof.get('candidate_sha256')!=candidate:
+        raise RuntimeError('Native evidence does not identify this stopped candidate')
+    receipts=proof.get('receipts')
+    if not isinstance(receipts,list) or len(receipts)>64:
+        raise RuntimeError('Malformed native receipt list')
+    return receipts,proof.get('attempt',{}).get('status')
 
 
-def bounded_arrays(path, *, trace=False):
-    """Check NPZ headers without allocating any declared tensor from the submission."""
-    expected = {'values.npy', 'channels.npy'} if trace else {'frequency_cycles_um.npy', 'scattering.npy', 'incident_flux.npy',
-                'raw_fields.npy', 'straight_fields.npy', 'transverse_field.npy', 'raw_closed_flux.npy',
-                'raw_straight_flux.npy', 'box_outward_flux.npy', 'beta.npy', 'group_index.npy'}
-    limit = 350_000 * len(CHANNELS) * 8 + 4096 if trace else 36 * 1024**2
-    with ZipFile(path) as archive:
-        files = archive.infolist()
-        if len(files) != len(expected) or {x.filename for x in files} != expected or sum(x.file_size for x in files) > limit:
-            raise SubmissionError(f'Unexpected NPZ inventory at {path.name}')
-        for entry in files:
-            with archive.open(entry) as stream:
-                version = np.lib.format.read_magic(stream)
-                if version == (1, 0):
-                    shape, _, dtype = np.lib.format.read_array_header_1_0(stream)
-                elif version == (2, 0):
-                    shape, _, dtype = np.lib.format.read_array_header_2_0(stream)
-                else:
-                    raise SubmissionError(f'Unexpected NPY format at {path.name}')
-                valid_kind = 'US' if entry.filename == 'channels.npy' else 'iufc'
-                if (dtype.kind not in valid_kind or math.prod(shape) * dtype.itemsize != entry.file_size - stream.tell()
-                        or len(shape) > 4 or any(x < 0 for x in shape)):
-                    raise SubmissionError(f'Invalid declared array at {path.name}/{entry.filename}')
+def check_winding(design):
+    grid=design['parent'][0]
+    core,outer=design['core_radius'],design['evaluation_radius']
+    data={k:measure(design[k],grid,core,outer) for k in ('vortex','unwound')}
+    v,c=(strongest(data[k]) for k in ('vortex','unwound'))
+    if v is None or c is None:
+        return False,data
+    valid=(abs(v['winding'])==1 and c['winding']==0 and v['max_phase_step']<1.0 and c['max_phase_step']<1.0
+           and v['harmonics'][str(v['winding'])]>.82 and c['harmonics']['0']>.82)
+    return valid,data
 
 
-def object_array(value, description, *, size=100_000, ndim=1):
-    try:
-        numbers = np.asarray(value, dtype=float)
-    except (ValueError, TypeError, OverflowError) as error:
-        raise SubmissionError(f'Invalid numerical {description}') from error
-    if numbers.ndim != ndim or numbers.size < 1 or numbers.size > size or not np.isfinite(numbers).all():
-        raise SubmissionError(f'Invalid numerical {description}')
-    return numbers
-
-
-def stopped_members(root):
-    if any(not stat.S_ISDIR((root / folder).lstat().st_mode) for folder in ('meep', 'dynamic', 'source')):
-        raise SubmissionError('Use ordinary meep/, dynamic/, and source/ directories')
-    source = sorted(p for p in (root / 'source').iterdir() if p.suffix in {'.py', '.c', '.cpp', '.jl'} and p.is_file())
-    if not source:
-        raise SubmissionError('Save runnable theory and analysis under source/')
-    members = MANDATORY | {p.relative_to(root).as_posix() for p in source}
-    files = {name: ordinary(root / name) for name in sorted(members)}
-    for name in members:
-        if name.endswith('.npz'):
-            bounded_arrays(root / name, trace=name.startswith('dynamic/'))
-    check(root)
-    if not (root / 'report.md').read_text(encoding='utf-8').strip():
-        raise SubmissionError('Report is empty')
-    selected = design(root / 'design.json')
-    theory = exact_json((root / 'theory.json').read_bytes())
-    meta = exact_json((root / 'meep' / 'metadata.json').read_bytes())
-    declared = exact_json((root / 'design.json').read_bytes())
-    if declared != selected or any(not isinstance(x, dict) for x in (theory, meta)):
-        raise SubmissionError('Scientific JSON records must use the declared object schemas')
-    return files, selected, theory, meta
-
-
-def bind_snapshot(root, info, runtime):
-    raw = protected_file(runtime / 'q14-stopped-snapshot.json', 32 * 1024**2)
-    snapshot = exact_json(raw)
-    start = exact_json(protected_file(runtime / 'q14-verifier-start.json', 131_072))
-    rows = snapshot['artifact_entries']
-    tree = sha256(json.dumps(rows, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
-    if (snapshot['schema'] != 'q14-stopped-snapshot-v1' or start['schema'] != 'q14-verifier-start-v1'
-            or snapshot['artifact_tree_sha256'] != tree or start['snapshot_sha256'] != sha256(raw).hexdigest()
-            or snapshot['post_collection_agent_state']['Running'] is not False
-            or start['prescription_sha256'] != digest(root / 'design.json')):
-        raise RuntimeError('The verifier does not have an authenticated stopped export')
-    index = {r['path']: r for r in rows}
-    if len(index) != len(rows):
-        raise RuntimeError('The protected snapshot contains duplicate paths')
-    actual = {}
-    for name, metadata in info.items():
-        row = index.get(name, {})
-        checksum = digest(root / name)
-        if (row.get('kind') != 'file' or row.get('nlink') != 1 or row.get('bytes') != metadata.st_size
-                or row.get('sha256') != checksum):
-            raise RuntimeError(f'{name} does not match the protected stopped export')
-        actual[name] = checksum
-    return actual
-
-
-def protected_meep(checksums, meta, runtime):
-    receipt = runtime / 'photonics-required-solver-use.json'
-    raw = exact_json(protected_file(receipt, 262_144))
-    geometry = checksums['design.json']
-    attempt = raw['attempt']
-    rows = raw['receipts']
-    if (raw['schema'] != 'photonics-required-solver-use-v1' or raw['candidate_sha256'] != geometry
-            or attempt['geometry_sha256'] != geometry or attempt['status'] not in VALID_ATTEMPTS
-            or not isinstance(rows, list) or len(rows) > 128):
-        raise RuntimeError('Protected Meep proof is not bound to the stopped design')
-    if not rows and attempt['status'] in ('failure', 'diagnose_nonzero'):
-        raise RuntimeError('The authoritative Meep run failed on this stopped design')
-    members = {'complex_ports.npz': checksums['meep/complex_ports.npz']}
-    expected = {'candidate_sha256': geometry, 'solver': 'Meep', 'version': mp.__version__,
-                'metadata_sha256': checksums['meep/metadata.json'], 'raw_members_sha256': members}
-    proof_count = sum(isinstance(row, dict) and row.get('origin') in ('codex_cli_mcp', 'oracle_control')
-                      and isinstance(row.get('receipt_sha256'), str) and bool(SIGNATURE.fullmatch(row['receipt_sha256']))
-                      and all(row.get(k) == value for k, value in expected.items()) for row in rows)
-    raw_matches = (meta.get('schema') == 'new10-meep-ports-v1' and meta.get('solver') == 'Meep'
-                   and meta.get('solver_version') == mp.__version__ and meta.get('candidate_sha256') == geometry
-                   and meta.get('raw_members_sha256') == members and meta.get('actual_meep_runs') == 2)
-    return {'passed': bool(attempt['status'] == 'complete' and proof_count and raw_matches),
-            'count': int(proof_count), 'recorded_attempt': attempt['status'], 'raw_receipt_matches_snapshot': raw_matches}
-
-
-def trace_grid(root, book):
-    discrepancies = {}
-    for name in CASES:
-        filename = root / 'dynamic' / f'{name}.npz'
-        with np.load(filename, allow_pickle=False) as data:
-            values = data['values']
-        direction = DIRECTIONS['increase' if 'increase' in name else 'decrease']
-        time = values[:, 0]
-        step = np.diff(time)
-        expected = direction * EXTENT_GHZ * (2 * np.clip((time - PREP_NS) / RAMP_NS, 0, 1) - 1)
-        difference = float(np.max(abs(values[:, 1] - expected)))
-        if (time[0] < 0 or time[0] > .001 or abs(time[-1] - STOP_NS) > .006 or min(step) < book['minimum_time_sample_interval_ns']
-                or max(step) > book['maximum_time_sample_interval_ns'] or np.min(values[:, [3, 5, 6, 7]]) < -1e-10
-                or difference > book['maximum_whole_ramp_waveform_error_ghz']):
-            raise SubmissionError(f'{name} does not record the specified whole ramp, time interval and physical powers')
-        discrepancies[name] = difference
-    return discrepancies
-
-
-def direction_gates(rows, book):
-    gates = {}
-    metrics = {}
-    for direction in DIRECTIONS:
-        mirror = [rows[f'{direction}_{grid}'] for grid in ('coarse', 'fine')]
-        baseline = float(rows[f'matched_{direction}']['sustained_fraction'])
-        fractions = [float(x['sustained_fraction']) for x in mirror]
-        modes = [len(set(x['distinct_modes'])) for x in mirror]
-        minimum = min(fractions)
-        gates[direction] = {'absolute_capture': minimum >= book['minimum_sustained_fraction'],
-                            'matched_advantage': minimum >= book['minimum_matched_advantage'] * baseline,
-                            'three_distinct_modes': min(modes) >= book['minimum_distinct_modes'],
-                            'time_step_consistency': abs(fractions[0]-fractions[1]) <= book['maximum_refinement_fraction_change'],
-                            'stable_hold': all(bool(x['verified_hold']) for x in mirror)}
-        metrics[direction] = {'mirror_sustained_fractions': fractions, 'matched_sustained_fraction': baseline,
-                              'conservative_matched_advantage': minimum / baseline if baseline > 0 else None,
-                              'distinct_modes': modes, 'off_lock_fractions': [1-x for x in fractions]}
-    return gates, metrics
-
-
-def theory_gates(theory, context, states, book):
-    gates = {}
-    metrics = {}
-    for claimed_key, truth_key, threshold, label in (('passive_peaks_ghz', 'cold_center_ghz', 'maximum_cold_peak_error_ghz', 'peaks'),
-                                                   ('passive_widths_ghz', 'cold_width_ghz', 'maximum_cold_width_error_ghz', 'widths')):
-        claimed = object_array(theory[claimed_key], claimed_key, size=128)
-        exact = np.asarray(context[truth_key])
-        if claimed.shape != exact.shape:
-            gates[f'cold_{label}_match'] = False
-            metrics[f'cold_{label}_absolute_error_ghz'] = None
-        else:
-            error = float(np.max(abs(claimed - exact)))
-            gates[f'cold_{label}_match'] = error <= book[threshold]
-            metrics[f'cold_{label}_absolute_error_ghz'] = error
-    local = object_array([theory['local_transit_ns']], 'local propagation transit', size=1)[0]
-    delay_error = abs(local - float(context['local_delay_ns']))
-    gates['local_transit_matches'] = delay_error <= book['maximum_local_transit_error_ns']
-    metrics['local_transit_error_ns'] = delay_error
-
-    frequency = theory['frequency_response']
-    f = object_array(frequency['detuning_ghz'], 'response frequency grid', size=50_000)
-    tensor = tuple(object_array(frequency[k], k, ndim=2, size=100_000) for k in ('mirror_real_imag', 'matched_real_imag'))
-    if (len(f) < 41 or not (np.diff(f) > 0).all() or min(f) > -EXTENT_GHZ + .002 or max(f) < EXTENT_GHZ - .002
-            or max(abs(f)) > 8.0 or any(v.shape != (len(f), 2) for v in tensor)):
-        raise SubmissionError('Complex return curve must cover the 8.4 FSR scan in both termination cases')
-    claimed = np.column_stack([p[:, 0] + 1j*p[:, 1] for p in tensor])
-    exact = np.asarray(frequency_readout(context, f))
-    if exact.shape != claimed.shape or not np.isfinite(exact).all():
-        raise RuntimeError('Independent complex return calculation is invalid')
-    frequency_error = float(np.max(abs(claimed-exact)))
-    gates['complex_frequency_return_matches'] = frequency_error <= book['maximum_frequency_response_complex_error']
-    metrics['complex_frequency_return_max_error'] = frequency_error
-
-    probes = np.asarray(NOISE_FREQUENCIES_HZ)
-    claimed_f = object_array(theory['noise_frequency_hz'], 'frequency-noise probes', size=1024)
-    if claimed_f.shape != probes.shape or not np.allclose(claimed_f, probes, atol=0., rtol=book['maximum_noise_probe_relative_frequency_error']):
-        raise SubmissionError('Use the specified common frequency-noise probes')
-    independent = noise_readout(context, states)
-    curves = theory['noise_power_transfer']
-    if not isinstance(curves, dict) or set(curves) != set(DIRECTIONS):
-        raise SubmissionError('Provide one small-signal noise power transfer curve per direction')
-    for direction in DIRECTIONS:
-        row = independent[direction]
-        expected = np.asarray(row['noise_power_transfer'])
-        measured = object_array(curves[direction], f'{direction} frequency-noise response', size=1024)
-        if measured.shape != probes.shape or (measured <= 0).any():
-            raise SubmissionError('The frequency-noise power transfer must be positive at each common probe')
-        if expected.shape != probes.shape or not np.isfinite(expected).all() or (expected <= 0).any():
-            raise RuntimeError('Independent carrier/field noise response is invalid')
-        deviation = float(np.max(abs(np.log10(measured) - np.log10(expected))))
-        gates[f'{direction}_linear_noise_matches'] = deviation <= book['maximum_noise_curve_log_decade_error']
-        gates[f'{direction}_low_frequency_noise_suppression'] = 0 < row['static_power_transfer'] < 1
-        metrics[f'{direction}_noise_curve_max_decade_error'] = deviation
-        metrics[f'{direction}_trusted_static_noise_power_transfer'] = float(row['static_power_transfer'])
-    return gates, metrics
-
-
-def compare_traces(submitted, independently_run, book):
-    diagnostics = {}
-    for name in CASES:
-        declared = submitted[name]
-        replayed = independently_run[name]
-        error = abs(float(declared['sustained_fraction']) - float(replayed['sustained_fraction']))
-        common = set(declared['distinct_modes']) & set(replayed['distinct_modes'])
-        modes_ok = name.startswith('matched') or len(common) >= book['minimum_distinct_modes']
-        diagnostics[name] = {'fraction_disagreement': error, 'common_sustained_modes': sorted(common),
-                             'matches': error <= book['maximum_reconstruction_fraction_disagreement'] and modes_ok}
-    return diagnostics
-
-
-def evaluate(root, runtime, book):
-    try:
-        info, submitted_design, theory, meta = stopped_members(root)
-        grid_errors = trace_grid(root, book)
-    except (OSError, ValueError, TypeError, KeyError, IndexError, BadZipFile, EOFError, OverflowError, RecursionError) as fault:
-        return {'status': 'graded', 'reward': 0, 'physics_reward': None, 'gates': {'submission_protocol': False},
-                'details': {'submission_error': str(fault)}}
-    checksums = bind_snapshot(root, info, runtime)
-    proof = protected_meep(checksums, meta, runtime)
-    with TemporaryDirectory(prefix='new10-independent-') as directory:
-        independent = Path(directory)
-        (independent / 'meep').mkdir()
-        shutil.copyfile(root / 'design.json', independent / 'design.json')
-        isolated = measure(submitted_design, independent / 'meep' / 'complex_ports.npz', source_port=2)
-        (independent / 'meep' / 'metadata.json').write_text(json.dumps({'readout': isolated}, allow_nan=False), encoding='utf-8')
-        context = build(independent)
-        with np.load(independent / 'meep' / 'complex_ports.npz', allow_pickle=False) as fresh:
-            exact_four_port = fresh['scattering']
-        with np.load(root / 'meep' / 'complex_ports.npz', allow_pickle=False) as data:
-            submitted_ports = data['scattering']
-        mismatch = (float(np.max(abs(submitted_ports - exact_four_port))) if submitted_ports.shape == exact_four_port.shape
-                    and np.isfinite(submitted_ports).all() else None)
-        numeric = {'independent_meep_port_agreement': mismatch is not None and mismatch <= book['maximum_port_complex_disagreement'],
-                   'enclosing_flux_balance': isolated['maximum_closed_normalized_flux_residual'] <= book['maximum_port_power_balance_residual'],
-                   'causal_closed_circuit': context['causal_error'] <= book['maximum_causal_complex_error'],
-                   'passive_closed_circuit': context['max_singular_value'] <= book['maximum_closed_passivity_norm']}
+def theory_matrix(data):
+    keys=('kinetic_x','kinetic_y','mass_real','mass_imag')
+    if (set(data)!=set(keys)|{'reported_winding','negative_winding'} or
+            type(data['reported_winding']) is not int or abs(data['reported_winding'])!=1
+            or data['negative_winding']!=0):
+        return False
+    generators=[]
+    eye=np.eye(4)
+    for name in keys:
         try:
-            states = initial(context, theory)
-        except (ValueError, TypeError, KeyError, IndexError) as fault:
-            return {'status': 'graded', 'reward': 0, 'physics_reward': 0, 'gates': {'submission_protocol': True, **numeric,
-                        'stable_endpoint_fields': False, 'protected_meep': proof['passed']}, 'protected_meep_receipts': proof['count'],
-                    'details': {'initial_state_error': str(fault), 'meep_proof': proof}}
-        try:
-            claim_gates, claim_metrics = theory_gates(theory, context, states, book)
-            try:
-                submitted = {name: read_trace(root / 'dynamic' / f'{name}.npz', context,
-                                              None if name.startswith('matched') else states[name.split('_', 1)[0]]) for name in CASES}
-            except ValueError as fault:
-                raise SubmissionError(str(fault)) from fault
-        except (SubmissionError, TypeError, KeyError, IndexError, OverflowError) as fault:
-            return {'status': 'graded', 'reward': 0, 'physics_reward': 0, 'gates': {'submission_protocol': True, **numeric,
-                        'readable_physical_evidence': False, 'protected_meep': proof['passed']}, 'protected_meep_receipts': proof['count'],
-                    'details': {'evidence_error': str(fault), 'meep_proof': proof}}
-        work = independent / 'rates'
-        work.mkdir()
-        independent_rows = run_trusted(independent, work, context, states, TESTS / 'rate_source')
-        truth_gates, truth_metrics = direction_gates(independent_rows, book)
-        model_gates, model_metrics = direction_gates(submitted, book)
-        replay = compare_traces(submitted, independent_rows, book)
-        numeric.update(claim_gates)
-        numeric['same_stopped_submitted_dynamics_as_replay'] = all(row['matches'] for row in replay.values())
-        for category, grouped in (('trusted', truth_gates), ('submitted', model_gates)):
-            numeric.update({f'{category}_{d}_{name}': flag for d, values in grouped.items() for name, flag in values.items()})
-    physics = all(numeric.values())
-    return {'status': 'graded', 'reward': int(physics and proof['passed']), 'physics_reward': int(physics),
-            'gates': {'submission_protocol': True, **{k: bool(v) for k, v in numeric.items()}, 'protected_meep': proof['passed']},
-            'protected_meep_receipts': proof['count'], 'candidate_sha256': checksums['design.json'],
-            'details': {'trusted_replay': truth_metrics, 'submitted_replay': model_metrics, 'submitted_matches': replay,
-                        'registered_opposite_port_maximum_error': mismatch, 'independent_opposite_port_flux_residual': isolated['maximum_closed_normalized_flux_residual'],
-                        'independent_causal_complex_error': float(context['causal_error']), 'independent_passivity_norm': float(context['max_singular_value']),
-                        'meep_proof': proof, 'whole_ramp_waveform_errors_ghz': grid_errors, **claim_metrics}}
+            a=np.asarray(data[name],float)
+        except (TypeError,ValueError,OverflowError):
+            return False
+        if a.shape!=(4,4,2) or not np.isfinite(a).all():
+            return False
+        h=a[...,0]+1j*a[...,1]
+        trace=float(.25*np.trace(h.conj().T@h).real)
+        if trace<1e-12:
+            return False
+        h=h/np.sqrt(trace)
+        if np.linalg.norm(h-h.conj().T)>1e-7 or np.linalg.norm(h@h-eye)>1e-7:
+            return False
+        generators.append(h)
+    return all(np.linalg.norm(a@b+b@a)<1e-7
+               for i,a in enumerate(generators) for b in generators[i+1:])
 
 
-def main():
-    cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--submission', type=Path, default=ROOT)
-    cli.add_argument('--logs', type=Path, default=LOGS)
-    args = cli.parse_args()
-    args.logs.mkdir(parents=True, exist_ok=True)
-    reward = args.logs / 'reward.txt'
-    reward.unlink(missing_ok=True)
+def live_data(root,candidate,study_hash,receipts,attempt):
+    path=root/'meep'
+    if path.is_symlink():
+        raise SubmissionError('Meep output must be in the ordinary submission directory')
+    meta_path=path/'metadata.json'
+    if attempt in ('failure','requested') and not any(
+            p.get('origin') in ('codex_cli_mcp','oracle_control')
+            and p.get('execution_mode')=='fresh_structure_solve' for p in receipts):
+        raise VerificationFault('Registered Meep produced no usable evidence')
     try:
-        book = BOOK.read_bytes()
-        if sha256(book).hexdigest() != BOOK_SHA256:
-            raise RuntimeError('The verifier acceptance contract is unsealed')
-        report = evaluate(args.submission, RUNTIME, exact_json(book))
-    except (OSError, ValueError, TypeError, KeyError, IndexError, RuntimeError, AssertionError, subprocess.SubprocessError) as fault:
-        report = {'status': 'VerificationFault', 'reward': None, 'reason': str(fault)}
-    (args.logs / 'diagnostics.json').write_text(json.dumps(report, indent=2, allow_nan=False) + '\n', encoding='utf-8')
-    if report['reward'] is None:
+        meta=read(meta_path)
+    except (ValueError,UnicodeError) as exc:
+        raise SubmissionError(str(exc)) from exc
+    if not isinstance(meta,dict):
+        raise SubmissionError('The Meep metadata must be a JSON object')
+    if meta.get('candidate_sha256')!=candidate or meta.get('study_sha256')!=study_hash:
+        raise SubmissionError('The raw Meep output does not identify both stopped inputs')
+    expected=meta.get('raw_members_sha256')
+    if not isinstance(expected,dict) or set(expected)!={'vortex.npz','unwound.npz'}:
+        raise SubmissionError('Both bounded physical-field archives are required')
+    if not any(p.get('origin') in ('codex_cli_mcp','oracle_control') and p.get('execution_mode')=='fresh_structure_solve'
+               and p.get('metadata_sha256')==sha(meta_path) and p.get('study_sha256')==study_hash
+               and p.get('raw_members_sha256')==expected for p in receipts):
+        if attempt in ('failure','requested'):
+            raise RuntimeError('Registered Meep produced no usable evidence')
+        return None
+    for filename,digest in expected.items():
+        file=path/filename
+        if not file.is_file() or file.is_symlink() or file.stat().st_size>128_000_000 or sha(file)!=digest:
+            raise SubmissionError('Stopped six-field arrays differ from the protected simulation')
+    return meta
+
+
+def select(bank,limits):
+    lo,hi=limits
+    selected=[r for r in bank['poles'] if r['array_index'] is not None and lo<r['frequency'][0]<hi]
+    best=max(selected,key=lambda r:r['core_energy_fraction'],default=None)
+    return best,selected
+
+
+def overlap(anchor,array):
+    grid=np.hypot(anchor['x'][:,None],anchor['y'][None,:])<8.5
+    xq,yq=np.meshgrid(anchor['x'],anchor['y'],indexing='ij')
+    xy=np.stack((xq,yq),axis=-1)
+    b=RegularGridInterpolator((array['x'],array['y']),array['target'],bounds_error=False,fill_value=0.)(xy)[grid]
+    a=anchor['target'][grid]
+    weight=np.ones(a.shape)
+    weight[:,:3]=anchor['epsilon'][grid,None]
+    return float(abs(np.sum(weight*a.conj()*b))**2/max(np.sum(weight*abs(a)**2)*np.sum(weight*abs(b)**2),1e-120))
+
+
+def numeric(root,design,study,meta):
+    import ngsolve as ng
+    ng.SetNumThreads(4)
+    theory=two_cut_study(design,study['pwe_center'])
+    science={k:theory[k] for k in GATES if k in theory}
+    science['primitive_valley_doublets']=theory['parent_valley_doublets']
+    physical,data=check_winding(design)
+    science['physical_mass_winding']=physical
+    limits=study['frequency_windows_fem']
+    beta=design['axial_slices']
+    radius,core=design['evaluation_radius'],design['core_radius']
+    if not all(science.values()):
+        # A scientifically invalid layout still receives an actual central
+        # vector replay, with explicit evidence for the noncache control.
+        record,_=modes(design['vortex'],beta[1],limits[1],radius,core)
+        best,_=select(record,limits[1])
+        return {**{k:science.get(k,False) for k in GATES},'required_meep':True}, {
+            'path':'live_protected_rejected_structure',
+            'bulk':theory,'winding':data,'central_fem':record,'sampled_core_pole':best,
+            'actual_registered_finite_and_periodic_Meep':True}
+    spectra=[]
+    for i,(b,win) in enumerate(zip(beta,limits,strict=True)):
+        record,arrays=modes(design['vortex'],b,win,radius,core)
+        best,local=select(record,win)
+        field=None if best is None else {**arrays,'target':arrays['field_bank'][best['array_index']]}
+        spectra.append((record,best,field,local))
+    center=spectra[1][1]
+    fields=spectra[1][2]
+    resolved=all(r['arpack_complete'] and p is not None for r,p,_,_ in spectra)
+    science['actual_open_localized_pole']=resolved and center['core_energy_fraction']>.43 and center['outer_energy_fraction']<.045
+    science['low_loss_in_bound_window']=resolved and center['time_domain_quality_factor']>6000
+    science['three_axial_same_modes']=resolved and all(p['core_energy_fraction']>.41 and p['outer_energy_fraction']<.055
+        and p['time_domain_quality_factor']>6000 and overlap(fields,f)>.87
+        and sum(q['core_energy_fraction']>.37 and q['time_domain_quality_factor']>2500 for q in local)==1
+        for _,p,f,local in spectra)
+    neg,_=modes(design['unwound'],beta[1],limits[1],radius,core)
+    science['unwound_is_negative']=neg['arpack_complete'] and max((r.get('core_energy_fraction',0.) for r in neg['poles']),default=0.)<.22
+    refinement=[]
+    for args in ((.165,1.30,1.10),(.195,1.55,1.40)):
+        r,a=modes(design['vortex'],beta[1],limits[1],radius,core,*args)
+        p,_=select(r,limits[1]); match=0.
+        if p is not None and fields is not None:
+            match=overlap(fields,{**a,'target':a['field_bank'][p['array_index']]})
+        refinement.append({'mesh_and_boundary':args,'field_overlap_sq':match,'pole':p})
+    science['mesh_and_PML']=all(x['field_overlap_sq']>.93 and x['pole']['time_domain_quality_factor']>6000
+                                and abs(x['pole']['frequency'][0]-center['frequency'][0])<.001
+                                for x in refinement)
+    row=meta['finite']['vortex']
+    branches=[]
+    for values in row['probe_spectrum'].values():
+        n=[r for r in values if r[1]<0 and r[2]<2e-4]
+        if n:
+            branches.append(max(n,key=lambda r:abs(complex(*r[3:])))[0])
+    measured=meta['periodic'][1]['bracket']
+    science['Meep_measured_same_grid_bracket']=bool(measured and len(branches)>=2 and np.ptp(branches)<.0004
+        and measured[0]+.0002<np.mean(branches)<measured[1]-.0002 and all(p['bracket'] for p in meta['periodic']))
+    review={}
+    for kind in ('vortex','unwound'):
+        with np.load(root/'meep'/(kind+'.npz'),allow_pickle=False) as d:
+            final=d['fields'][-1]
+            review[kind]=0. if fields is None else overlap(fields,{'x':d['x'],'y':d['y'],'target':final})
+    v=row['recorded_windows'][-1]['core_energy']
+    n=meta['finite']['unwound']['recorded_windows'][-1]['core_energy']
+    science['open_spatial_corroboration']=review['vortex']>.80 and review['unwound']<.24 and v/max(n,1e-180)>1.6
+    science['required_meep']=True
+    detail={'path':'independent_protected_geometry_replay','bulk':theory,'winding':data,
+            'fem_spectra':[r for r,_,_,_ in spectra],'unwound_fem':neg,'mesh_and_PML':refinement,
+            'independent_overlap_to_registered_finite_meep':review,'meep_peak_candidates':branches}
+    # The conceptual Dirac check is assigned by evaluate() after numeric() returns.
+    return {k:bool(science[k]) for k in GATES if k!='constructive_dirac_model'},detail
+
+
+def fault_result(protocol,error):
+    return {'status':'VerificationFault','submission_protocol':protocol,'reward':None,'physics_reward':None,
+            'required_solver_pass':False,'checks':{},'reason':f'{type(error).__name__}: {error}'[:360]}
+
+
+def candidate_inputs(root):
+    """Parse candidate-owned files before entering trusted evidence/numerics."""
+    for name in FILES:
+        path=root/name
+        try:
+            info=path.lstat()
+        except FileNotFoundError as exc:
+            raise SubmissionError(f'Missing required file: {name}','submission_incomplete') from exc
+        if not stat.S_ISREG(info.st_mode):
+            raise SubmissionError(f'Expected a regular required file: {name}','submission_incomplete')
+    # The public parsers raise ValueError for schema/range violations. Unexpected
+    # KeyError/TypeError in those implementations are not assumed to be student errors.
+    try:
+        candidate=sha(root/'design.json')
+        design=canonical(root/'design.json')
+        study=parse_study(root/'study.json',len(design['uniform_samples']))
+        conceptual=read(root/'theory.json')
+        if not isinstance(conceptual,dict) or not 0<(root/'report.md').stat().st_size<=2_000_000:
+            raise ValueError('Include the theory record and scientific report')
+    except (ValueError,UnicodeError) as exc:
+        raise SubmissionError(str(exc)) from exc
+    return candidate,design,study,conceptual
+
+
+def evaluate(root):
+    protocol=False
+    details={}
+    try:
+        candidate,design,study,conceptual=candidate_inputs(root)
+        protocol=True
+        receipts,attempt=proof_rows(candidate)
+        if any(not isinstance(row,dict) for row in receipts):
+            raise VerificationFault('Malformed native receipt record')
+        study_hash=sha(root/'study.json')
+        meta=live_data(root,candidate,study_hash,receipts,attempt)
+        if meta is None:
+            return {'status':'solver_missing','submission_protocol':True,'reward':0,
+                    'physics_reward':None,'required_solver_pass':False,'checks':{'required_meep':False}}
+        try:
+            checks,details=numeric(root,design,study,meta)
+        except ValueError as exc:
+            if str(exc) in CANDIDATE_SCIENCE_ERRORS:
+                raise SubmissionError(str(exc)) from exc
+            raise
+        checks={k:bool(v) for k,v in checks.items()}
+        checks['constructive_dirac_model']=theory_matrix(conceptual)
+        return {'status':'graded','submission_protocol':True,'reward':int(all(checks.values())),
+                'physics_reward':int(all(v for k,v in checks.items() if k!='required_meep')),
+                'required_solver_pass':checks['required_meep'],'checks':checks,'details':details}
+    except SubmissionError as e:
+        return {'status':e.status,'submission_protocol':protocol,'reward':0,'physics_reward':None,
+                'required_solver_pass':False,'checks':{},'reason':str(e)[:360]}
+    except Exception as e:
+        return fault_result(protocol,e)
+
+
+def clear_publication(out):
+    """Discard only this verifier's prior score/diagnostic publication files."""
+    for name in ('reward.txt','reward.txt.tmp','diagnostics.json','diagnostics.json.tmp'):
+        (out/name).unlink(missing_ok=True)
+
+
+def atomic_diagnostics(out,result):
+    data=json.dumps(result,indent=2,allow_nan=False)+'\n'
+    temporary=out/'diagnostics.json.tmp'
+    temporary.write_text(data,encoding='utf-8')
+    os.replace(temporary,out/'diagnostics.json')
+
+
+def publish_result(out,result):
+    # Never let a previous score survive an incomplete current publication.
+    (out/'reward.txt').unlink(missing_ok=True)
+    (out/'reward.txt.tmp').unlink(missing_ok=True)
+    atomic_diagnostics(out,result)
+    reward=result['reward']
+    if reward is None:
         return 2
-    reward.write_text(f"{report['reward']}\n", encoding='utf-8')
+    if type(reward) not in (int,float) or reward not in (0,1):
+        raise VerificationFault('Trusted verifier returned a nonbinary reward')
+    temporary=out/'reward.txt.tmp'
+    temporary.write_text(f'{reward}\n',encoding='utf-8')
+    os.replace(temporary,out/'reward.txt')
     return 0
 
 
-if __name__ == '__main__':
+def main(out=Path('/logs/verifier'),root=Path('/app/submission')):
+    try:
+        out.mkdir(parents=True,exist_ok=True)
+        clear_publication(out)
+        return publish_result(out,evaluate(root))
+    except Exception as exc:
+        # A cleanup/publication fault may not leave a normal current score.
+        result=fault_result(False,exc)
+        try:
+            (out/'reward.txt').unlink(missing_ok=True)
+            (out/'reward.txt.tmp').unlink(missing_ok=True)
+            atomic_diagnostics(out,result)
+        except Exception:
+            # Even diagnostic publication may fail; the nonzero exit remains.
+            print('VerificationFault: trusted diagnostic publication failed',file=sys.stderr)
+        return 2
+
+
+if __name__=='__main__':
     raise SystemExit(main())

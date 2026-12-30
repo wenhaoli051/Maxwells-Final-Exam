@@ -59,14 +59,14 @@ def calculate():
         check(r['number'] == t['number'], 'Task number')
         check(all(r[k] == v for k, v in models[m].items()), 'Model metadata')
         check(all(dims[t[k]]['axis'] == k for k in AXES), 'Axis')
-        check(t['group'] == ('retained' if int(t['number']) <= 30 else 'added'), 'Group')
+        check(t['group'] == ('added' if int(t['number']) in (8, 9, 12, 17, 20, 21, 27, 28, 35, 40) else 'retained'), 'Group')
         check(r['effective_score'] in ('0', '1'), 'Binary score')
         check(int(r['known_total_tokens']) == int(r['input_tokens']) + int(r['output_tokens']), 'Token count')
         check(r['audit_category'] in NON_SUBMITTED + ('review', 'other'), 'Audit code')
         check((r['audit_category'] in NON_SUBMITTED[:3]) == (int(r['artifact_files']) == 0), 'Attachment count')
         check((r['audit_category'] == 'review') == (int(r['verifier_files']) == 0), 'Verifier count')
     review_pairs = {(r['question'], r['model_key']) for r in reviews}
-    check(len(reviews) == 30 and review_pairs == {(q, m) for q in ('37', '39', '40') for m in models}, 'Review sample')
+    check(len(reviews) == 30 and review_pairs == {(q, m) for q in ('9', '12', '21') for m in models}, 'Review sample')
     for row in reviews:
         src = pairs[row['question'], row['model_key']]
         check(row['effective_score'] == src['effective_score'] and row['reason_en'] == src['review_note_en'], 'Review match')

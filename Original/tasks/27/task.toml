@@ -1,54 +1,23 @@
 schema_version = "1.4"
-artifacts = ["/app/output/solve.py"]
+artifacts = [{ source = "/app/submission", destination = "submission" }]
 
 [task]
 name = "optics40-original/27"
-description = "Design one shared passive-memory readout implementing a fixed nonzero coherent rank1 transfer"
-authors = []
-keywords = ["optics", "temporal scattering", "Lorentz dispersion", "time interfaces"]
-
-[metadata]
-status = "author-calibrated-functional-error-local-qualified-native-pending"
-scientific_version = "B201-fixed-rank1-memory-transfer-draft-20261121"
-feasibility_status = "four-local-author-witnesses-qualified-native-qualification-pending"
-native_status = "not-run-calibrated-functional-error"
-reference_complete = false
-scoring_version = "B201-author-witness-error-calibration-v1-20261123"
-calibration_scope = "four original calibration instances; no independent-instance generalization"
-public_cold_reference_complete = false
-domain = "physical-sciences"
-field = "physics"
-subfield = "classical-optics"
-tags = ["optics", "temporal-scattering", "dispersive-media", "inverse-design"]
-expert_time_status = "pending-human-estimate"
-author_name = ""
-author_email = ""
-author_organization = ""
-author_profile = ""
-relevant_experience = ""
-conflicts_of_interest = ""
+version = "r206"
 
 [agent]
-timeout_sec = 10800.0
-user = "agent"
+timeout_sec = 10800
+user = "65534"
 
 [environment]
-build_timeout_sec = 1200.0
-network_mode = "no-network"
+docker_image = "optics-h40-h08:r206"
 cpus = 8
 memory_mb = 16384
-storage_mb = 4096
 gpus = 0
+network_mode = "no-network"
+workdir = "/app/submission"
 
 [verifier]
-timeout_sec = 1200.0
 environment_mode = "separate"
+timeout_sec = 12600
 user = "root"
-
-[verifier.environment]
-build_timeout_sec = 1200.0
-network_mode = "no-network"
-cpus = 1
-memory_mb = 4096
-storage_mb = 1024
-gpus = 0

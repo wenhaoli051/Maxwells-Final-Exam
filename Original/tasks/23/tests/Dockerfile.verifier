@@ -1,4 +1,4 @@
-FROM new11-open-semiconductor-agent:draft-r1
+FROM new07-joint-scattering-agent:r1
 USER root
 COPY tests/ /tests/
 RUN chmod 0755 /tests/test.sh

@@ -1,4 +1,4 @@
-FROM q34-multimode-linewidth-agent:r2
-USER root
-COPY tests/ /tests/
-RUN chmod 0755 /tests/test.sh
+ARG AGENT_IMAGE=q30-ngsolve-agent:lantern-r1
+FROM ${AGENT_IMAGE}
+COPY environment/public/lantern_geometry.py environment/public/cross_sections.py environment/public/file_format.py tests/beam_propagation.py tests/grade.py tests/grading_policy.json tests/require_structure_solver.py /tests/
+COPY --chmod=0755 tests/test.sh /tests/test.sh

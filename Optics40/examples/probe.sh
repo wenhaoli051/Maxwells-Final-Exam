@@ -1,5 +1,5 @@
 #!/bin/bash
-# Public exercise sample only. Run with lab.py run 19 or another task.
+# Public exercise sample only. Run with lab.py run 25 or another task.
 set -euo pipefail
 output=/app/submission
 if [ -d /app/output ]; then output=/app/output; fi

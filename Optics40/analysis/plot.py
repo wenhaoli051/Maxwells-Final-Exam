@@ -47,6 +47,9 @@ def draw():
     summary = f'Overall, {total} of 400 evaluations passed ({total / 4:.2f}%). {labels}'
     slot = '<!-- Passes by task: ' + ' '.join(map(str, columns)) + ' -->'
     ids = re.findall(r'id="Task_([0-9]+)"', frame)
+    printed = re.findall(r'id="Count_([0-9]+)_([0-9]+)"', frame)
+    if printed != list(zip(questions, map(str, columns))):
+        raise ValueError('The count glyphs differ from the task totals.')
     if frame.count(slot) != 1 or summary not in frame or ids != questions:
         raise ValueError('The printed labels or totals differ from the data. Refresh the layout.')
 

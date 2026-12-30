@@ -1,76 +1,34 @@
-# Task 13 · Reconstruct two unknown complex optical sheets from intensity measurements
+# Task 13 · Single-exposure 3D fluorescence imaging with a multifocal pupil mask
 
-Infer a physical model of two thin optical sheets from raw photon counts, then
-use that model to predict dark-field intensities for illumination conditions
-that were not measured. Both two-dimensional complex transmission maps and both
-sheet depths are unknown.
+Design a phase relief in the pupil of the given microscope and a reconstruction program for an incoherent specimen. A single camera exposure must localize fluorescent emitters over the specified field and depth. Resolve lateral and axial pairs and retain accurate depth near the field edge. Design the optical encoding and the inverse method together.
 
-Use the controlled scalar Fresnel model in `/app/input/SPEC.md`. The optional
-`sheet_forward` module provides forward predictions for candidate parameters.
-It contains no specimen data or inverse solver. Any method that satisfies the
-stated physical and functional requirements is accepted.
+The constants and fabrication constraints are in `/app/public/optics.json`. The objective is specified in object-space angular pupil coordinates \((u,v)\) with \(r^2=u^2+v^2\le1\). Each allowed microlens occupies its Voronoi region inside the pupil. For lenslet center \((c_x,c_y)\), its relief height in micrometers, before an irrelevant global height offset, is
 
-## Submission
+\[
+h=q_x(u-c_x)^2+q_y(v-c_y)^2+q_{xy}(u-c_x)(v-c_y)+b_x(u-c_x)+b_y(v-c_y).
+\]
 
-Save one Python program at `/app/output/solve.py`. The verifier invokes it as:
+Submit `mask.json` containing a `lenslets` array whose members have exactly the seven finite values `cx, cy, qx, qy, qxy, bx, by`. Use centers strictly inside the unit pupil and polynomial coefficient magnitudes at most 50 µm. Design the moldable surface using these freedoms. A common height offset can place the lowest point at zero. Apply the fabrication constraints including physical slope within a lenslet and the permitted height step across a seam.
 
-```text
-python solve.py --input INPUT.json --output OUTPUT.json
-```
+Derive the pupil phase from relief, axial defocus, lateral phase ramp, and off-axis aberration. The object-space pupil propagation adds, in waves,
 
-Each of eight specimens is processed in a fresh invocation. The input JSON has
-`stage: "reconstruct"` and contains:
+\[
+\frac{\mathrm{NA}}{\lambda}(x u+y v)
++\frac{z}{\lambda}\left(\sqrt{1-\mathrm{NA}^{2}r^{2}}-1\right)
++c_{\mathrm{coma}}(x u+y v)(3r^2-2)
++c_{\mathrm{ast}}\left[(x u+y v)^2-(x v-y u)^2\right].
+\]
 
-- `scout_counts`: three specular photon counts;
-- `active_counts`: six rows of 101 photon counts;
-- `detector_frequency_pixels`: the 101 detector coordinates, in the same order
-  as each row of `active_counts`;
-- `calibration`: the geometry, illumination modes, phase steps and photon budgets;
-- `held_requests`: three conditions whose intensities must be predicted;
-- `case_label`: a bookkeeping identifier, with no encoded physical prior or seed.
+The pupil amplitude is multiplied by \(\exp[-c_{\rm vig}(x u+y v)^2]\). Use the ordinary forward Fourier transform of this complex pupil function. Integrate intensity over detector pixels and crop to the stated sensor field. Incident photon counts are defined at the unaberrated clear pupil. Retain the physical pupil and detector losses. Sum the integrated intensities of distinct emitters, add the given background, and apply Poisson counting statistics. Positions lie on the specified 3D grid for scoring. Photon counts and the number of emitters in a particular frame are unknown.
 
-Return a JSON object with `parameters`, a list of 100 finite real numbers. The
-coefficient ordering, map bounds and depth constraints are defined in the SPEC.
-Extra JSON metadata are ignored. No separate report is required.
+Submit runnable `reconstruct.py` with the interface
 
-## Measurements and prediction target
+    /opt/em-suite/bin/em-fem-python reconstruct.py --mask mask.json --image frame.npy --output answer.json
 
-The six active frames use three coherent pairs: normal incidence combined with
-modes `(4, 1)`, `(1, 3)` and `(-1, 2)`. Each pair is measured at input phases
-`0` and `pi/2`. Every active frame has a nominal incident budget of 1,500,000
-photons. The three single-mode scouts each have 250,000 incident photons and
-record only their direct, specular pixel. The total nominal budget is 9,750,000
-photons. The supplied counts follow the Poisson model specified in the SPEC.
+The JSON answer must contain `emitters`, a list of `[x_um,y_um,z_um,incident_photons]`. Include the camera-plane prediction as `prediction`, a two-dimensional expected-count array with the same shape as the frame. Save a reproducible mask-optimization script as `design.py` and a short `report.md`. Submit the forward model with this interface:
 
-The detector uses the declared angular acceptance parameter `NA = 0.25`. In this
-instrument, that legacy parameter means `sin(theta_max)` inside the background
-medium. Its conventional optical numerical aperture is therefore
-`n * sin(theta_max) = 0.3325`. Use the exact aperture formula in the SPEC.
+    /opt/em-suite/bin/em-fem-python forward.py --mask mask.json --points points.npy --output psfs.npy
 
-For each held condition, the verifier excludes the direct input pixel or pixels
-and compares the remaining absolute intensity probabilities. Every held vector
-must have relative L2 error at most `0.03`, using the public denominator floor.
-All three conditions must pass for all eight specimens. Images are not
-renormalized to equal total power.
+The input point array has columns x, y, z. The output is a numeric NumPy `.npy` array of shape (npoints, 56, 56) and contains expected detected photons per incident photon. Analyze depth PSF correlations after lateral translations, the effect of a field-invariant approximation, and the resolution and errors seen on public calibration. Use numerical pupil refinement and compare different depths under the same exposure budget. The sensor has 56 × 56 pixels at its specified object-space pitch. This fixes the collection field. Quantify absolute detected photons at the field edge and across depth before any PSF normalization. Run `/app/public/validate.py` to check deliverables before the deadline. The scored propagation uses the supplied Fourier optics convention in the installed NumPy/SciPy Python stack. Meep is optional.
 
-There is no comparison against secret coefficient maps or depths. Gauge-equivalent
-representations are accepted when their functional predictions agree. The saved
-program is executed and its returned model is recomputed by the verifier;
-self-reported metrics do not affect the score.
-
-## Resources
-
-You have 10,800 seconds of development time with 8 CPUs, 16 GiB of memory and no
-GPU. Only `solve.py` is transferred to verification; its maximum size is 256 KiB
-(262,144 bytes).
-
-Each graded invocation has 120 seconds of wall time and CPU time, a 2 GiB address
-space limit, one BLAS thread and 32 MiB of temporary storage. Its JSON reply must
-not exceed 2 MiB. NumPy, SciPy and the read-only public helper are available.
-The process has no network, subprocess or IPC access, and receives no files from
-development or previous cases.
-
-Independent verification has 1 CPU, 4 GiB and a separate 1,800-second budget.
-That covers eight allowed 120-second invocations, plus 840 seconds for trusted
-measurement generation, scoring and overhead. Verification time is separate
-from the 10,800-second development budget.
+Use at most 16 top-level Python files with ASCII importable names, including the three requested programs. Limit `mask.json` to 24,000 bytes, other source files to 2,000,000 bytes each and the total submission source to 4,000,000 bytes. Each blind call has one CPU, 4 GiB RAM and 50 seconds, and can write temporary files under `/tmp`. Saved code can read only the public calibration and the one input passed to that call. Save a complete executable candidate early and keep the output from a public calibration run.

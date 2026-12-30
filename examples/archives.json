@@ -1,0 +1,104 @@
+[
+  {
+    "task": 14,
+    "models": {
+      "gpt-astra": 0
+    },
+    "file": "MFE-Task-14.zip",
+    "bytes": 465066,
+    "sha256": "3a7458935a6266ced4ba6d6ba3aafe4d890beaeb69d39fa599fc55b8031dd72a",
+    "members": {
+      "14/gpt-astra/check_convergence.py": "a1167106308fa71d5bf5f7d465e987312e5139e4141b871927af4f7ea838202b",
+      "14/gpt-astra/measurements.json": "eacb82d90038086be95626afe4899c70f48b341255f919bee7c2722a25cc3113",
+      "14/gpt-astra/submission/additional.py": "f35b9422fb9ec5352bdbd6807aaeb4669581527090893cc69724021447b67ab4",
+      "14/gpt-astra/submission/designs/final.json": "82010dad4fb5885d17f8261b9846548323e5bd6bbafd61b797d2f5c67f22264f",
+      "14/gpt-astra/submission/evidence.py": "fd4c5f8e0a2a4e1396b1ef1b47d3e7141748aae629c61703133069c97d416546",
+      "14/gpt-astra/submission/explore.py": "1dbe8b1baefe1f1466752c082300f8a4a6d7402b66d6dd3d6b00f4a21acce17c",
+      "14/gpt-astra/submission/model.py": "6650d2215581929c11f11ae8f6673eb991837290edc765d02b76fbae725d1bc1",
+      "14/gpt-astra/submission/optimize.py": "c9bc720f920fac371cefbd37d7a80f8dffd5bb48e5d6decff50423f4a6eed505",
+      "14/gpt-astra/submission/physics.py": "37295d3168aea678815bbaa4359c2c1afd8d77f466b1612d9a6bd32b588aff1c",
+      "14/gpt-astra/submission/reduced.py": "e5ae0c5671ebf5ff985cb403c49633932a67cd0b083171a922efab28374989c1",
+      "14/gpt-astra/submission/report.md": "145c698ea99c56c9971b5f2ecf5ca732c4be0c42fb92fa51cf87dbc6272ff021",
+      "14/gpt-astra/submission/reproduce.py": "f7fbde48c47db62a0515ec70747c28867ec340bf452367a86a7e53d44facc8aa",
+      "14/gpt-astra/submission/runs/final/actual_vector_image.npz": "8ea20cd5cb75abd4621e42e267706cc9ee2077a7b3a88d1d0fb3ceec8f653421",
+      "14/gpt-astra/submission/runs/final/bands.json": "bf7496bc801e3fc3ab9089391071daa9ee677cd3a65ace8271da60c72f1d3f34",
+      "14/gpt-astra/submission/runs/final/control.json": "c3059652c4c4ef2c8428020df445ff6bafc586c1afc16e3f7a97b737bdc22ec5",
+      "14/gpt-astra/submission/runs/final/convergence.json": "0cc15495e608e7de479d935ef180e135aa69cc1ad902fd6fdf553659122c7bc7",
+      "14/gpt-astra/submission/runs/final/doublet.svg": "780c586c2a4a1d130d6b00f5bdffb2559ebf99b3e785e8579c94eb022ae6e413",
+      "14/gpt-astra/submission/runs/final/gamma_modes.npz": "7dc6979b9b0c893944cc717b6a652f66739c462dff9e5912f8d922c5b41518cd",
+      "14/gpt-astra/submission/runs/final/gamma_spectrum.svg": "04f3d0909aadbb0ea0c0b3e8594ad5526645e996d7aed080f7f359feea6a3503",
+      "14/gpt-astra/submission/runs/final/image_comparison.svg": "ea31fd84049086ac0a490da9811f869e996056ab6020edb06d168f23c9989206",
+      "14/gpt-astra/submission/runs/final/jones.npz": "cdf1229db2dbe971c8ebd3805ee9233b93a8fc6eb7bc748272e879f204db6b4d",
+      "14/gpt-astra/submission/runs/final/m1/convergence_samples.npz": "f878dbfac3d6f6ca5071e59692d485d2a59d71a836b8c0f99e8c2363ab2f9142",
+      "14/gpt-astra/submission/runs/final/m2/convergence_samples.npz": "b768db01ee23ed625bce38b68c97e4e853071ae1a9985ff52f920e738c12ae6b",
+      "14/gpt-astra/submission/runs/final/m3/convergence_samples.npz": "9f1215694a0520d8aec80cdbd72a88132e282024595727188915e5e210050ba0",
+      "14/gpt-astra/submission/runs/final/m4/convergence_samples.npz": "94234b819ce5214c931f201625a3a58e3018b9cad902e1d407242693d138de19",
+      "14/gpt-astra/submission/runs/final/m5/convergence_samples.npz": "598f77757a3ec4f3620f00fddb2644b38876fcc438e1a6ed4aeae5ebe4013222",
+      "14/gpt-astra/submission/runs/final/m6/convergence_samples.npz": "59009630d6a6f889fdf5b3a30b12a5edd71e41e27c7701aa4f46de1c52572491",
+      "14/gpt-astra/submission/runs/final/m7/convergence_samples.npz": "30fe8e2d98ac1773d6277d73cd57dfe23c33bd8a1712ed9ca03032b104431a07",
+      "14/gpt-astra/submission/runs/final/m8/convergence_samples.npz": "0241597ba1fc640f6380d40709a78a5a57e9e204a85c63c466854963eba472ec",
+      "14/gpt-astra/submission/runs/final/predictions.json": "ff988ee499a833a469f70705ceed2bc816aa52e8792cb64307960ae82268b9e5",
+      "14/gpt-astra/submission/search.py": "f9e67be7ca9a8acae21f1a35c99789e46742734a2cad67a1665f0def0a2bd161",
+      "14/gpt-astra/submission/submission.json": "a4613a3c4b438a3d07d79e9e2a6d52a093a78959f948cb9813850a9c36148448",
+      "14/README.md": "4b9b3ef43947603ffb9735d65afeec5c1a3d4df7d67d308a1a536b41aec89457",
+      "14/SHA256SUMS": "28ba8c71416c88a1c9defcb5ca0cae21c38a79d628bc4c4a4bc93001d06c25ff"
+    }
+  },
+  {
+    "task": 15,
+    "models": {
+      "gpt-astra": 1,
+      "claude-fable": 0
+    },
+    "file": "MFE-Task-15.zip",
+    "bytes": 13350,
+    "sha256": "83a6e2c30fbef61ba667ab6848471dd3622988f0d236d57b7add113d7b752fd7",
+    "members": {
+      "15/check_lenses.py": "1d336009d6b9ca82d31a8abaa809f4c457c66288340882946d4fbb35c1daf095",
+      "15/claude-fable/measurements.json": "16a7e56e46b5cd3c4b43d421cd35b8098dd6824d78d4f8d8a7e54728f8a791d5",
+      "15/claude-fable/proofs/photonics-required-solver-use.json": "f59dd4fbf7dd1fce888afe38f08943357910a00a8145ab6a707d70d8249cdf48",
+      "15/claude-fable/submission/prescription.json": "aa9af6a85b8630b699319e68dca5d1985203dc8294b547cdf2d90063b469c9e9",
+      "15/claude-fable/submission/report.md": "c59d2d5d14c38020583b6fc21cd7834a103063c1f73b63ef2b94cd0dc4bbfdc6",
+      "15/gpt-astra/measurements.json": "f10fb36a18d55d6399a068744a15ac5d4fcb57e0c6ccf3c73ff33ad6be2fd939",
+      "15/gpt-astra/proofs/photonics-required-solver-use.json": "0eff49980af41fc6fc5bd8ef1d7449f91ed3f72d0b641e7dd9a1fa986cb3dc26",
+      "15/gpt-astra/submission/prescription.json": "863b0776fd2ef49fc3cf7434749d17674481df9b266f24e767b1ec907d16074d",
+      "15/gpt-astra/submission/report.md": "4659eb3754ecf991f9eb3721bb77676fed040341c6898c3e14f202dba25f7389",
+      "15/README.md": "4f9ca0954a3416a0c77dfc6c9b7e887c02c0d20db00be6bcba402c046d235285",
+      "15/SHA256SUMS": "e8f7527c14eb9d25e255b76fe4ec6f3c0c84cc239a0760f5fcb97f74e2d85519"
+    }
+  },
+  {
+    "task": 22,
+    "models": {
+      "gpt-astra": 1
+    },
+    "file": "MFE-Task-22.zip",
+    "bytes": 149212951,
+    "sha256": "8d1d84cfdde022202f9a60fbd56263f072c1776a1bd04ec228460856120961ce",
+    "members": {
+      "22/gpt-astra/compare_decay.py": "0c30de7a2e0627a8cebfeaa944c70d508bce973ae846552d5e4af00010c6f0d5",
+      "22/gpt-astra/measurements.json": "40041ef8d45574cbc065b18ed5e9ffb335d9ba924566d1e954b251357f88f17b",
+      "22/gpt-astra/proofs/photonics-required-solver-use.json": "e86be2e8c6bed73f287c1c3ef48549d9d9f9a6aa0f6c603af22a57ceacaaa875",
+      "22/gpt-astra/README.md": "11f56905383c34da7373c3ff89dea2ec53e6ba1fc1f1c8a2ad5347558866a621",
+      "22/gpt-astra/reanalysis/fem/vortex/fine-b1/poles.json": "bf7a7e5fd69dcfb7a1c2d0580ff7a7ae845a66dd48c180dc9846d774851ec30d",
+      "22/gpt-astra/reanalysis/fem/vortex/reference-b1/poles.json": "01ad7e1dea19ab739a5b4083a9b892ff810421dff12c7cdd16c2a931cebd3ae5",
+      "22/gpt-astra/reanalysis/solver/field_metrics.py": "cdff5c46f486943162780feaa4e8a3cfccb9e731b5d60bab46f6d484d7840795",
+      "22/gpt-astra/reanalysis/solver/geometry.py": "a27641dfc92abd7fe19692bd6003255be7b451f442f07c19574951eda4cdcb99",
+      "22/gpt-astra/reanalysis/solver/mode_run.py": "d140bb574fe6f0c8e60ea3fbe75751cfb457d4f21852bcbbfbadd75b0b61bd18",
+      "22/gpt-astra/reanalysis/solver/recipe.json": "96905b4dc5077a38ba87e29291d990c33c0c9eab3ab51efcbd249da806f6df36",
+      "22/gpt-astra/reanalysis/solver/vector_fem.py": "5655d993a3216e4e456baef5f05687f8972ffe4190f55885b21e566d8e656a98",
+      "22/gpt-astra/SHA256SUMS": "416fbb029b37a500cb43d998183f8cbeb7bb621583b54033426810c7743da6ae",
+      "22/gpt-astra/submission/design.json": "b72467b9290f53466720e016db9411c2e8035319a1eff86f08f189058a558f1f",
+      "22/gpt-astra/submission/figures/bands.png": "5851f02ddf755dbfc46afefb535f9ac910ef6e8a4b69ae0df1e30e1ee5dbd8de",
+      "22/gpt-astra/submission/figures/mass.png": "e2d36400d5838f90c93cae35a0d56061ff6d32833ba6774be20f120d8e4868b7",
+      "22/gpt-astra/submission/figures/measurement.png": "f8223a68445239f9a0d925e58f9386c44195dcaaa5bd97d1ba7de01ac3682aa4",
+      "22/gpt-astra/submission/meep/metadata.json": "2cf087f5b5b65e726d64afe154c905406163e2714aba5b7289b588ba3b8f3325",
+      "22/gpt-astra/submission/meep/unwound.npz": "4c35a05761b515142482e10880cb99dd23631fddd5182ef1d94b900487acbb59",
+      "22/gpt-astra/submission/meep/vortex.npz": "c81856f1cec791cf69933ec081fce48a85108ad4292fe6b907ae6586328a69f1",
+      "22/gpt-astra/submission/report.md": "f64b293fca802fdf6cbc2c03883a1eff38d7be9e68218a7447459c159d132100",
+      "22/gpt-astra/submission/study.json": "4a72759a6473a5eb05b0da5ff2a890c441da5041ccfa180562c6a773787c595e",
+      "22/gpt-astra/submission/theory.json": "3f0f9c8bfcfdd036dffa780b218c219cc09f440c00f782190399a09d7e65822b",
+      "22/gpt-astra/verification.py": "b18e507f10e6f29e3c0b5efdb67542b4a87b64773adfe223462f1bbc4671b898"
+    }
+  }
+]

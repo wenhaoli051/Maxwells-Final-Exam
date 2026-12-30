@@ -1,36 +1,45 @@
-# Task 8 · Design and independently model a phonon-driven optical isolator
+# Task 8 · Recommission a graded dual-domain photodetector
+Only an old bench scan remains from a two-colour detector line. Infer its stack. Each new wafer undergoes a differential process drift. Choose exactly one local spectral exposure, submit one physical model of that wafer, and set a two-plate illuminator that works at both edges. The independent lab will use your single model at locations and angles revealed only after submission.
 
-Design a bus-coupled, two-mode travelling-wave optical resonator on X-cut thin-film lithium niobate. At one fixed absolute optical carrier frequency, transmit light strongly in a direction of your choice and suppress transmission in the opposite direction. Transmitted Stokes and anti-Stokes outputs must remain weak. Choose the actual local structure, the two optical mode families, their roles, the acoustic drive and the operating point. Develop your own predictive physical model, write the simulation programs, and actually use Meep and NGSolve.
+## Process
+Synthetic optics. Vacuum nm, degrees, exp(-i omega t), fixed right-handed +z from air to semi-infinite glass G. Planar, reciprocal, nonmagnetic. The same base stack of 16 films is shared by all wafers. Its sequence was lost, X is nearer to air than Y. Stock names and ranges describe pre-transfer thicknesses.
 
-You have up to 10800 seconds (3 hours), including modeling, simulation, analysis and saving. The execution environment provides 8 logical CPUs and 16 GiB of memory; keep thread counts and memory use within this allocation.
-
-## Physical scope and inputs
-
-The allowed device class consists of a bus coupled locally to a waveguide supporting two selected travelling optical families and a separately driven section of that waveguide. The finite optical access region has four declared uniform straight leads: two bus leads and two resonator-waveguide leads, parallel to the global x axis. You may shape the material regions inside this finite region; no successful coupler shape, gap profile, mode parity, protected sign of acoustic wavevector, or operating point is supplied. The medium is air, oxide and anisotropic lithium niobate. Supply complete explicit material polygons and extrusion heights. Input records are the complete geometry, not seeds to be copied or completed by the evaluator.
-
-The public MATERIALS.json and MEASUREMENT_INPUTS.json define crystal axes, tensors and dispersion, the optical source profile and pulse, boundaries, full six-component field observations, time windows, elastic traction direction and loss, and the prescribed numerical controls. These are common physical measurement inputs, not a solver implementation. The source and observation positions belong to your declared physical leads; they are not hidden author coordinates. Preserve every field component and actual integration weights at the full observation apertures.
-
-Meep is to solve the submitted finite-thickness three-dimensional passive access structure. NGSolve is to solve the submitted anisotropic elastic cross-section under a harmonic surface traction, including opposite acoustic wavevector and a finer mesh. A fabricated IDT and its electrical efficiency are outside the input. The traction is a real peak harmonic mechanical input, with the convention stated in the contract. Explain the quantities measured by these structural calculations and how they enter your device model.
-
-The full optical path is treated by the stated conditional propagation-phase model, with a declared common length, two selected integer orders, and internal linewidths assigned to the carrier and auxiliary roles. The finite access simulation does not measure an actual full ring's round-trip phase. Do not claim that a complete bent ring or a time-modulated full device has been simulated when only the specified local measurements were performed. Additional unmeasured bend or coupler phases cannot silently be fitted away.
-
-## Required scientific work
-
-1. Derive your dynamical optical model and its coupling to the travelling acoustic field. Choose and identify two distinct guided mode families from actual fields; use neutral IDs A and B and choose which is the carrier family and which is the auxiliary. Either a lower-frequency or a higher-frequency auxiliary resonance may be selected. Justify the frequency and signed longitudinal momentum exchange, the complex photoelastic contribution and the signed moving-interface contribution. State field, phase, normalization and drive-amplitude conventions. No symmetry/parity assignment is prescribed.
-2. Construct the complete finite optical structure and elastic cross-section, write and run your own Meep and NGSolve programs, and preserve actual source code, commands, settings, meshes and outputs. Quantitatively connect complex E and H, displacement/strain, guided-mode amplitudes, unrepresented field, and bus loading to the predictive model. Carry out the prescribed reversed-drive, refined-mesh and late-window checks. Importing a package, printing a version, or supplying a source file without executing the physical calculation is insufficient.
-3. On one absolute optical frequency grid, compute the complex transmitted carrier and both Stokes and anti-Stokes outputs for both input directions, no acoustic drive, and reversed acoustic drive. At a given operating point the same device and laser frequency must be retained across all these comparisons. State which physical direction is protected for the nominal drive. Acoustic reversal should exchange that direction. Report line shapes, complex poles and photon/power bookkeeping; a large carrier contrast alone does not establish isolation with low sideband leakage.
-4. Track both chosen optical families through 1.552–1.560 um, identify their unperturbed resonances, group velocities, external and internal loading, and test both closed-path conditions using your two integer orders. For each of the five phase perturbations in the contract, find and report an operating point within the allowed length and carrier adjustments, or report that none was found. Explain the assumptions and limits of this conditional circuit prediction.
-5. Assess sensitivity to the prescribed numerical and physical changes. Discuss the actual limitations and unresolved results, including shifted output channels and any uncaptured radiation. A plot must identify whether it is a structural field measurement, a model prediction using measured parameters, or an additional simulation.
-
-## Software and submission
-
-Meep and NGSolve/Netgen are installed in separate Python environments; see SOLVERS.md. The package provides physical input data, JSON schemas and a format-only checker. It supplies no geometry constructor, Meep/NGSolve driver, mode-selection routine, coupling integrator, circuit solver, successful design, or parameter-search example. Use the installed general-purpose software APIs to implement your own calculations.
-
-Save design.json, observations.json, report.md, your real program sources, structural fields, common-frequency spectra and the evidence index under /app/submission. Use the public schema and SUBMISSION_PROTOCOL.md. Keep the evidence bound to the same final geometry, source, boundary conditions and selected mode identities. The evaluator reconstructs physical quantities independently; your own arrays or self-written receipts are not authoritative numerical truth. Scientific assessment is binary and all required scientific conditions must hold; other method, protocol or infrastructure findings are reported separately.
-
-Save a first complete candidate and the first genuine result before expensive refinements. Preserve improvements incrementally. Before finishing, check that final files, actual software runs and geometry agree. Preserve the best real outputs and explicit limitations.
-
-Work toward a final, gradable submission as promptly as possible. The 3-hour limit is a maximum, not a target duration. As soon as you judge your answer ready for final submission, confirm that all required files are saved in the designated directory, run the existing format check, and submit your final response to end the attempt. Do not wait for the deadline or continue merely to use the full allowance. Clearly identify incomplete work and unverified claims; do not fabricate evidence. Assessment uses the files saved when you formally finish or the time limit is reached, whichever occurs first.
+| Stock | Count | Thickness range | Function |
+|---|---:|---:|---|
+| B | 3 | 185 to 375 | positive uniaxial dielectric |
+| C | 2 | 180 to 300 | negative uniaxial dielectric |
+| H | 3 | 60 to 155 | isotropic dielectric |
+| L | 4 | 80 to 245 | isotropic dielectric |
+| M | 2 | 12 to 28 | isotropic lossy contact |
+| X | 1 | 105 to 165 | uniaxial short-wave junction |
+| Y | 1 | 155 to 210 | uniaxial long-wave junction |
 
 
-The finite retained measurement definitions and their scope are specified in FINITE_METROLOGY.json. The independent full-saved-domain comparison is reported separately; no claim of a global strain or full-interface bound follows from a retained sample.
+Use dispersion.py for the exact reference dispersion, including in the old scans. Each signed spot coordinate x in [-1,1] covers two laterally separate domains. Average intensities incoherently with weights 0.57+0.30x and 0.43-0.30x. Each domain is coherent through depth.
+Represent a film by [stock,d] for isotropic and [stock,d,beta,psi,sweep,offset] for uniaxial. Each uniaxial film consists of six equal homogeneous slices. In domain b=0 or 1 at slice midpoint f=(j+0.5)/6-0.5, j=0..5, the principal axis has polar angle beta+4b+6f and azimuth psi+rotation+b*offset+(1-2b)*sweep*f. beta in [32.5,81.5], |sweep|<=120, |offset|<=80, |psi|<=720. After transfer multiply the thickness of each film i=0..15 (air first) by 1+(1-2b)*(g0+g1*(2i/15-1)). Each new wafer has its own triple (g0,g1,rotation) within ±(0.035,0.025,5). Pre-transfer all three are zero.
+
+## Polarization convention
+
+Tilt is measured from the inward normal in the incident medium. Bearing phi is the azimuth of the transverse wavevector from +x toward +y in the fixed sample frame, including for glass incidence. Let u = (cos phi, sin phi, 0). In each propagating beam use unit electric basis vectors
+
+    s = (-sin phi, cos phi, 0)
+    p = cos(theta) u - sigma sin(theta) zhat
+
+where theta is that beam's angle to its nearest normal and sigma is the sign of its z propagation direction. Jones coordinates always follow the order (s,p). Launch angle a and phase d denote (cos a, exp(i d) sin a). An ideal analyzer passes the squared magnitude of the Hermitian projection onto its unit Jones vector. Include normal power-flux factors for all transmitted powers.
+
+## Surviving measurements
+
+scans.csv consists of air-side settings on an older bench. Each row gives nominal vacuum wavelength, tilt, bearing, linear launch angle and linear transmission analyzer angle. R_total is total reflected power and T_selected is transmitted power after the analyzer, both divided by incident power. The two readings have independent additive noise of about 0.00045 RMS. Encoder, wavelength and polarizer offsets are smooth and repeatable. The wavelength error is below 4 nm. Angle errors and residual relative phases of nominally linear states are below 3 degrees each. No calibration records survive.
+
+
+Here scans.csv includes spot; the old bench measured the pre-transfer stack. All new settings are absolute and calibrated.
+
+## One local measurement, then delivery
+Stage choose receives {"stage":"choose","recipe":{"bands":[w1,w2,w3,w4],"spots":[-0.88,0.93]}}. Return one JSON object with six numbers spot, nm, tilt, bearing, launch, phase, in [-1,1], [530,910], [8,68], [0,360], [0,90], [-180,180] respectively. The air-side exposure on this wafer returns rows at nm + 21k for k=-2 through 2 in increasing order. Each row contains total reflectance and transmitted power through a (45,90) analyzer, independent Gaussian reading noise SD 0.000045. No other measurements.
+Stage fit receives stage, recipe, probe (your object), reading (the 5 by 2 array). Return layers (16 arrays in deposition order from air), g0, g1, rotation and integers bearing, hwp, qwp. check.py supplies schema checks. Probe design and fitting must run without persistent files.
+For 24 air and 24 glass random validation settings at unannounced spots (490–985 nm, tilt 12–71 air or 12–47 glass, arbitrary bearing, launch and phase), the verifier propagates your model. Each row must jointly match total R,T, absorbed fractions in X and Y and transmitted fraction through a (45,90) analyzer within 0.007 absolute, and |Ez|² at the start of slice j=3 in X (inside that slice, unit incident electric amplitude) within 0.0006 + 8.5% of truth. At least 44/48 complete rows required. Physically equivalent reconstructions welcome.
+For the design, launch pure s from air through ideal HWP then QWP with delays 540*700/nm and 450*700/nm degrees respectively. Plate axis a is (cos a,sin a); orthogonal component gets exp(+i delay). Choose bearing 0..345 step 15, hwp and qwp 0..175 step 5. Each plate independently misaligned by ±2 degrees (four corners). For the first pair of wavelengths average X absorption minus 0.65 times Y absorption. For the second pair exchange X and Y. Maximize the worst of these two averages across both spots, tilt 26 and 59, and all alignment corners. Actual wafer performance must be within 0.001 of the exact grid maximum.
+
+
+## Replay contract
+Write only the self-contained /app/output/solve.py (at most 256 KiB). It will be called in a fresh directory each time as python solve.py in.json out.json using the two actual paths passed in sys.argv. Write a finite JSON object to the second path. Relative paths in this description refer to /app/input/ during development. No access to that directory, persistent files, other invocations, network, tests or feedback during replay. Embed your identified model in the program. Python 3.12, NumPy and SciPy, single process, single thread, 2 GiB address space, 60 s per call, 2 MiB per reply. All 12 trials must pass. Total verifier budget 1800 s. Private evaluator runs the physical computations itself.

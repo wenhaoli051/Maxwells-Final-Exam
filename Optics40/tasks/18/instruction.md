@@ -1,15 +1,114 @@
-# Task 18 · Recover local fibre strain from frequency-comb I/Q data
+# Task 18 · Design two measurements of a coating with depth-dependent stress
 
-Configure a receiver for a frequency-comb reflectometer. Recover the signed strain as a function of distance and time, separate two nearby weak sources, and identify where deep fading makes the estimate unreliable. The I/Q observations are synthetic data generated from independent realizations of complex Rayleigh scattering. Temperature is constant during acquisition.
+A coating contains a lateral process stripe. The two sides of the stripe have
+different thickness steps and anisotropic stresses. Within each side, the
+stress axes rotate continuously through the film thickness. You must construct
+a physical forward model, choose two measurements, and infer a specimen model
+that predicts independent optical conditions.
 
-Read `/app/public/protocol.json` and the public calibration frame and truth. Fast-time samples have round-trip delay \(t_\mathrm{fast}\) corresponding to distance \(v_g t_\mathrm{fast}/2\). Subcomb \(s\in\{0,1,2,3\}\) uses the unsigned tone indices `comb_bins[s::4]`. These indices are positive on sideband 0 and negative on sideband 1. `phase[s,side,j]` is the complex excitation coefficient of the j-th tooth in that subcomb. Within a slow frame the subcombs are separated by 8 µs. Form a single signed frequency-shift convention across the sidebands and convert it to microstrain with the calibrated coefficient. The zero-reference blocks measure the same fibre realization with no applied strain.
+Save one program at `/app/output/solve.py`. It is executed as
+`python solve.py --input INPUT.json --output OUTPUT.json` in two fresh processes
+per specimen. Implement stages `choose` and `infer`. There are eight specimens;
+all must meet the four functional criteria below. Equivalent models are accepted.
 
-Explain how the optical comb, Gaussian probe pulse, receiver IF sampling and subcomb offsets constrain frequency and spatial resolution. Use the calibration to tune the receiver bandwidth, correlation/interpolation or equivalent estimator, and its confidence rule. Describe how you distinguish actual signed shifts from periodic correlation sidelobes. Use the supplied one-sideband control to compare against your main receiver at the same total probe energy, acquisition time, digitizer and noise. Report changes in bias, source separation and low-confidence or false-alarm rates. Either control may perform well. State which combination of temperature and strain would remain identifiable if the constant-temperature condition were removed.
+Read `/app/input/SPEC.md` for the complete material, Maxwell, phase, collection
+and noise conventions. `optics_math` provides generic homogeneous Maxwell and
+polarization algebra. `collection_tools` applies the known factory collector
+to Jones arrays supplied by your program. Neither module solves the unknown
+depth-dependent film or fits its parameters. NumPy and SciPy are available.
 
-Save `recover.py`, `design.json` and `report.md` under `/app/submission`. The receiver must run with the installed Python standard library, NumPy and SciPy. Only top-level Python source files with importable ASCII names are included in replay. You can submit up to 12 including `recover.py`, each at most 200,000 bytes, with up to 1,500,000 bytes in total. The replay has one CPU and 2 GiB RAM, and your receiver has 50 seconds per acquisition. Use `/tmp` for temporary writes. Accept this interface:
+## The specimen model
 
-    /opt/em-suite/bin/em-fem-python recover.py --input observation.npz --plan design.json --output result.npz
+Return `parameters` in this order:
 
-For each blind acquisition, the evaluator runs that saved receiver in an offline container with the stopped code, the physical protocol, and the synthetic observation. It supplies no source locations, waveform phases, fade location or truth. Output exactly the arrays defined in the protocol. `confidence` is boolean per distance and time. The other arrays are real, with `source_m` in ascending order. Use an empty `source_m` and shape (0,48) for `source_waveforms_ue` when no source is detected. The spatial and slow-time axes are taken directly from the input. Keep the signed lag and strain consistent in reliable samples. The report should include a runnable calibration check and a comparison of the matched-budget control. Use `/app/public/check_submission.py` to validate the file interface and save your receiver early.
+`[d0,d1,d2,dn,b1,b2,tau,step_left,a_left,b_left,step_right,a_right,b_right]`.
 
-In `design.json` put short text descriptions under the four keys `demultiplexing`, `signed_lag`, `confidence_rule` and `matched_budget_control`. You may also record stage parameters and include small top-level Python helper files. The replay has no access to other files you used during development.
+- Outside the stripe, thickness is `d0+d1*x+d2*x*x` nm, with bounds
+  `d0:[375,675]`, `d1:[-92,92]`, `d2:[-28,28]`.
+- Each stripe half adds its own thickness step in `[-52,52]` nm.
+- The mean film index is `n=1.72+0.095*((600/lambda_nm)^2-1)+dn+0.010i`,
+  with `dn:[-0.045,0.045]`. Air has index1. The semi-infinite substrate has
+  index `1.53+0.018*((600/lambda_nm)^2-1)`.
+- Let `S(a,b)=[[a,b],[b,-a]]` and let `R(t)` be the real two-dimensional
+  rotation through angle `t`. The background in-plane permittivity is
+  `n*n*I+S(b1,b2)`, with `b1,b2:[-0.078,0.078]`.
+- Within stripe half `j`, at normalized depth `u` from air to substrate,
+  the in-plane relative permittivity is
+  `n*n*I+S(b1,b2)+R(tau*u)*S(a_j,b_j)*R(tau*u).T`.
+  `a_j,b_j:[-0.19,0.19]`, and the shared `tau:[-pi/2,pi/2]` is in radians.
+  There is no discrete stressed-layer label or unknown layer fraction.
+- Everywhere `epsilon_zz=n*n`, other normal tensor couplings are zero,
+  and relative permeability is1. The added tensor is real symmetric;
+  this is a passive reciprocal local material, not optical gain.
+- Return `stripe:[center,half_width]`, with center in `[-0.73,0.73]` and
+  half-width in `[0.052,0.12]`. The center divides the two process domains.
+
+Only observable predictions are scored. For example, if stress vanishes,
+`tau` can be unobservable. No unique hidden parameter value is required.
+
+## Stage choose
+
+Input contains `stage:"choose"`, `initial`, `locator`, `fixture_center` and
+`relay`. The initial calibration has12 outside-stripe settings,8 normalized
+Mueller entries and absolute total reflectance per setting, with their
+independent Gaussian standard deviations. Settings have the form
+`[wavelength_nm,incidence_deg,azimuth_deg,slit_center,slit_half_width]`.
+The locator reports a coarse stripe scan, its footprint radius and sigma;
+its mean is `offset+contrast*stripe_overlap_fraction`, with offset in
+`[0.03,0.08]` and contrast in `[0.65,1]`.
+
+Return `exposures` (two settings), `budget_share_first`, and `polarizations`
+(two objects, each with `input:[alpha,delta]` and `analyzer:[beta,epsilon]`).
+The unit Jones state represented by `(a,d)` is `[cos(a),exp(i*d)*sin(a)]`.
+The analyzer transmits its rank-one projector, rejecting the orthogonal port.
+
+Exposure limits are central wavelength `[490,674]` nm, incidence `[46,76]`
+degrees, azimuth `[0,180]` degrees, center `[-0.86,0.86]`, half-width
+`[0.100,0.145]`, `abs(center)+half_width<=1` and
+`abs(center-fixture_center)<=0.040`. The first share is in `[0.26,0.74]`;
+the second is its complement. Jones amplitudes `alpha,beta` are in `[0,pi/2]`
+and phases `delta,epsilon` in `[-pi,pi]`, all in radians.
+
+Every exposure returns seven simultaneous channels at center wavelength plus
+`[-64,-41,-21,0,21,41,64]` nm. With `v=offset/64`, the calibrated actual slit
+center is command center plus
+`cos((azimuth-relay[0])*pi/180)*(relay[1]*v+relay[2]*v*v)`.
+Initial and held settings already give actual centers; do not apply this twice.
+
+## Stage infer
+
+Input repeats the original information, your `chosen_plan`, and two `shots`.
+Each shot supplies its exposure, fraction, Jones polarization controls,
+seven source phases, seven known reference throughputs, seven calibrated
+scalar intensities and their sigma. Only14 active intensities are measured.
+No additional specimen Jones, Mueller, M00 or total-reflectance channel is
+supplied. First/second source phases are known0 andpi/2, respectively.
+
+Return `parameters:[13 numbers]` and `stripe:[2 numbers]`. Additional JSON
+metadata are ignored. The saved program is actually executed and its returned
+model is independently recomputed; a written report is not a substitute.
+
+## Functional verification and resources
+
+Twelve new incoherent calibrated settings at462–765nm test left/right domains,
+background, mixed apertures and two wide-minus-narrow aperture pairs. Angles
+are within46–76degrees and azimuths within0–180degrees. All criteria must hold:
+
+- normalized Mueller maximum absolute error at most0.050 and RMS at most0.012;
+- maximum error of wide-minus-narrow depolarization-index difference at most0.016,
+  with index `sqrt(clip((sum(Mij^2)-1)/3,0,1))`;
+- maximum total unpolarized reflectance error at most0.0026 of incident power.
+
+These are different observables: normalized polarimetry does not normalize
+away the absolute-reflectance requirement. Parameter differences never add
+another hidden acceptance criterion.
+
+The solve limit is 3 hours, 8 CPUs, 16 GiB, 0 GPUs. Each fresh CLI stage has120seconds wall
+and CPU,2GiB address space,one BLAS thread and32MiB ephemeral scratch. Program
+size is at most256KiB and output JSON at most2MiB. Previous-stage files, other
+development files, network, subprocesses and IPC are unavailable in grading.
+The separate verifier has2400seconds,1CPU and4GiB. A trusted instrument fault
+is an infrastructure error rather than a fabricated scientific zero.
+
+Physical limits are closed. Arithmetic roundoff at inclusive bounds is handled
+by the documented four-operand-ULP rule in SPEC; this is not physical slack.

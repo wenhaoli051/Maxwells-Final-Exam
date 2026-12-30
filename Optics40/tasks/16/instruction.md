@@ -1,30 +1,76 @@
-# Task 16 · Design a single-polarization fibre mode bound to a topological defect
+# Task 16 · Reconstruct two unknown complex optical sheets from intensity measurements
 
-Design an axially invariant silica–air microstructured fibre. In the prescribed operating window, one core-localized mode should provide the intended polarization and confinement. Identify the topological mechanism from the symmetry of the parent lattice and connect it to the Maxwell spectrum of your submitted structure.
+Infer a physical model of two thin optical sheets from raw photon counts, then
+use that model to predict dark-field intensities for illumination conditions
+that were not measured. Both two-dimensional complex transmission maps and both
+sheet depths are unknown.
 
-## Physical work
+Use the controlled scalar Fresnel model in `/app/input/SPEC.md`. The optional
+`sheet_forward` module provides forward predictions for candidate parameters.
+It contains no specimen data or inverse solver. Any method that satisfies the
+stated physical and functional requirements is accepted.
 
-1. Construct an effective theory for your candidate parent cladding. Identify the states involved, their degeneracies, and their labels in the primitive Brillouin zone. Predict which perturbations produce the relevant bulk gap. If using a folded supercell, track the physical parent subspaces through folding and turn on the perturbation continuously. State what distinguishes the relevant gap from a gap between unrelated folded bands.
-2. Design the real silica–air unit cells and finite fibre cross-section. Establish an interval that is common to the relevant cladding patterns and demonstrate convergence of the band assignment. Relate the confinement length predicted by the model to the actual cladding size. Explain the origin of the defect mode, including the relation between the order parameter or invariant and the number of core modes expected.
-3. Use Meep on the submitted cladding and finite cross-section, with the prescribed fixed axial Bloch wavevector and correct polarization convention. Measure both the target response and competing resonances in matched windows. Use a separate vector eigenmode calculation to identify candidate poles, both polarizations, their axial Poynting flux, and their sensitivity to discretization and absorbing boundaries. Report the kind of loss that your numerical formulation actually measures.
-4. Repeat the calculation for a structural control that removes the topological defect while preserving the relevant material and finite-size features. Use the same port, axes, flux convention and scaling for the candidate and control. Explain how your evidence distinguishes the proposed confinement from ordinary dielectric concentration, outer-boundary modes, or the initial excitation pattern.
+## Submission
 
-## Evidence
+Save one Python program at `/app/output/solve.py`. The verifier invokes it as:
 
-- Save a `design.json` from which all cladding cells, the candidate finite section, and the control section can be reconstructed. Define the physical coordinate frame and material law explicitly. The registered periodic and finite Meep calculations must bind this design.
-- Save `observations.json` with tracked bands and modes, eigenvalue residuals, propagation constants, polarization and confinement diagnostics, and the correspondence between output arrays and solver runs.
-- Save the complex electromagnetic fields and spectral data, your numerical analysis code, and `report.md`. Use common units and a common window for the target and control. Preserve the first complete candidate before conducting expensive refinement.
+```text
+python solve.py --input INPUT.json --output OUTPUT.json
+```
 
-The score is binary. It uses verified solver calls, spectral and modal consistency, confinement, polarization, and the physical discrimination of the control.
+Each of eight specimens is processed in a fresh invocation. The input JSON has
+`stage: "reconstruct"` and contains:
 
-## Files and available solvers
+- `scout_counts`: three specular photon counts;
+- `active_counts`: six rows of 101 photon counts;
+- `detector_frequency_pixels`: the 101 detector coordinates, in the same order
+  as each row of `active_counts`;
+- `calibration`: the geometry, illumination modes, phase steps and photon budgets;
+- `held_requests`: three conditions whose intensities must be predicted;
+- `case_label`: a bookkeeping identifier, with no encoded physical prior or seed.
 
-Begin by saving your current geometry and study in `/app/submission`. Every length uses the primitive lattice constant and `beta` means `beta*a/(2*pi)`. The dimensionless optical frequency is `f*a/c`.
+Return a JSON object with `parameters`, a list of 100 finite real numbers. The
+coefficient ordering, map bounds and depth constraints are defined in the SPEC.
+Extra JSON metadata are ignored. No separate report is required.
 
-- `design.json` uses schema `new06-fibre-design-v1`, relative silica permittivity 2.10 and three ordered forward `axial_slices`. A cell contains its two Cartesian `vectors` and its `air_polygons`. Enter every convex air polygon in counterclockwise order. Keep the polygon centers inside the centered representative cell. The `parent` is the positively oriented triangular primitive cell, based on unit-length translations forming a 60 degree angle. The common rectangular cell in the 5 to 8 records of `uniform_samples` contains six primitive cells and preserves the physical half translation. Each record has `mass_phase_rad` and `cell`. The finite winding and unwound records each contain `air_polygons` of the same count. Set `core_radius` and `evaluation_radius` so the entire structure fits within the observation radius 11.70. Supply both physical structures explicitly.
-- `study.json` uses schema `new06-fibre-study-v1`. Supply `mass_family_index`, the zero-based index of the uniform cladding tested in the protected time-domain run, and `reduced_k`, its two reduced transverse Bloch coordinates. Give `pwe_center` for your parent Dirac frequency estimate, `source_frequency` for the common finite-structure excitation, and three pairs of `frequency_windows_fem` and `frequency_windows_meep`. These are your lower and upper frequency estimates in each axial slice. The Meep grids use 60, 22 and 60 points per lattice constant, so the central Meep window uses the same grid as the finite measurement. Numeric offset between solvers should be tracked using the projected band edges.
-- `theory.json` has the keys `kinetic_x`, `kinetic_y`, `mass_real`, and `mass_imag` as Hermitian 4 by 4 matrices. Each matrix entry is a pair `[real, imaginary]`. Matrices may be given in any common physical basis. Record the `reported_winding` of the candidate as +1 or -1 and the `negative_winding` of the matched control as zero. Explain the connection between your basis and the primitive valleys and test the perturbation that opens the band in `report.md`.
-- Run the registered structural tool after saving a candidate. It uses Meep and takes both inputs and both physical layouts. It saves `meep/metadata.json` and the two finite cross-section six-field arrays. The ordinary command for inspecting the public code and developing locally is `/opt/em-suite/bin/em-fdtd-python -I -B /app/public/simulate.py`. During the scored run use the registered simulation tool so its receipt is linked to the stopped files. NGSolve is available at `/opt/em-suite/bin/em-fem-python` for independent complex-vector modes. Supplementary analysis and figures can be saved separately.
-- Reports should distinguish the physical forward core mode from extended states and from a transient hotspot. Document the effect of an independent mesh change and an independent absorber change, and compare against the matched no-winding geometry. The verifier checks the submitted Hamiltonian, the primitive-to-folded modal assignment and sampled cladding gap, the winding measured on the actual structure, a narrow core mode on three axial slices, the signed-vector field against the Meep data, and the unwound control. All checks must pass for 1.
+## Measurements and prediction target
 
-The answer window is three hours. The actual compact time-domain calculation can use a substantial part of this time. Save the theory, study, geometry and draft interpretation before starting it, then retain the solver evidence and finalize the report when it completes. 
+The six active frames use three coherent pairs: normal incidence combined with
+modes `(4, 1)`, `(1, 3)` and `(-1, 2)`. Each pair is measured at input phases
+`0` and `pi/2`. Every active frame has a nominal incident budget of 1,500,000
+photons. The three single-mode scouts each have 250,000 incident photons and
+record only their direct, specular pixel. The total nominal budget is 9,750,000
+photons. The supplied counts follow the Poisson model specified in the SPEC.
+
+The detector uses the declared angular acceptance parameter `NA = 0.25`. In this
+instrument, that legacy parameter means `sin(theta_max)` inside the background
+medium. Its conventional optical numerical aperture is therefore
+`n * sin(theta_max) = 0.3325`. Use the exact aperture formula in the SPEC.
+
+For each held condition, the verifier excludes the direct input pixel or pixels
+and compares the remaining absolute intensity probabilities. Every held vector
+must have relative L2 error at most `0.03`, using the public denominator floor.
+All three conditions must pass for all eight specimens. Images are not
+renormalized to equal total power.
+
+There is no comparison against secret coefficient maps or depths. Gauge-equivalent
+representations are accepted when their functional predictions agree. The saved
+program is executed and its returned model is recomputed by the verifier;
+self-reported metrics do not affect the score.
+
+## Resources
+
+You have 10,800 seconds of development time with 8 CPUs, 16 GiB of memory and no
+GPU. Only `solve.py` is transferred to verification; its maximum size is 256 KiB
+(262,144 bytes).
+
+Each graded invocation has 120 seconds of wall time and CPU time, a 2 GiB address
+space limit, one BLAS thread and 32 MiB of temporary storage. Its JSON reply must
+not exceed 2 MiB. NumPy, SciPy and the read-only public helper are available.
+The process has no network, subprocess or IPC access, and receives no files from
+development or previous cases.
+
+Independent verification has 1 CPU, 4 GiB and a separate 1,800-second budget.
+That covers eight allowed 120-second invocations, plus 840 seconds for trusted
+measurement generation, scoring and overhead. Verification time is separate
+from the 10,800-second development budget.

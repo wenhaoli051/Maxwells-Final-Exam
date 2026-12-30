@@ -1,3 +1,8 @@
 #!/bin/sh
 set -eu
-exec /opt/em-suite/bin/em-fem-python -B /tests/verify.py --mpi 8
+umask 077
+mkdir -p /logs/verifier
+chmod 0700 /logs/verifier
+python -I -B /tests/replay.py
+chmod 0644 /logs/verifier/reward.txt /logs/verifier/report.json
+chmod 0755 /logs/verifier

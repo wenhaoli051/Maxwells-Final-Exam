@@ -11,12 +11,12 @@ timeout_sec = 10800
 user = "65534"
 
 [environment]
-docker_image = "optics40-lab/21:r2-d1871c633f2f"
+docker_image = "optics40-lab/21:r2-89e85b8a0704"
 cpus = 8
 memory_mb = 16384
 gpus = 0
 network_mode = "no-network"
-workdir = "/app"
+workdir = "/app/submission"
 
 [verifier]
 environment_mode = "shared"

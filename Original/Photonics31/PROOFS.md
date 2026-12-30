@@ -15,15 +15,15 @@ These tasks require evaluators to establish both numerical accuracy and actual e
 | Trusted host with a dedicated recorder | Records actual solver calls or project runs, seals the submission after solving stops and records the start of grading | The collector can export the original files listed below if retained. It cannot authenticate an entire trial directory supplied by a third party. |
 | `replay.py` | Recalculates the submitted work in an isolated grading environment and checks the associated records | Inputs must match the files captured after shutdown. Missing trusted records leave the score pending, without assigning a zero. |
 
-Of the other eight specialized tasks, 9, 11, 17, 20, 28 and 29 require no `--proofs`. Tasks 10 and 18 replay the camera or acquisition program in an independent environment to generate new observations. The remaining native tasks use their own grading entry points.
+Of the other eight specialized tasks, 11, 14, 23, 26, 37 and 38 require no `--proofs`. Tasks 13 and 24 replay the camera or acquisition program in an independent environment to generate new observations. The remaining native tasks use their own grading entry points.
 
 ## Sources of evidence
 
 | Tasks | Files passed to the grader | Original records |
 |---|---|---|
-| 1, 2, 3, 4, 7, 12, 15, 16, 19, 21, 24, 25 | `photonics-required-solver-use.json` | The host scientific tool service binds actual calls to the relevant design digests and results. |
-| 22, 23, 30 | The file above plus `q14-stopped-snapshot.json` and `q14-verifier-start.json` | Additional checks establish that the design and input files remained unchanged after submission. |
-| 6, 8 | `q14-stopped-snapshot.json`, `q14-verifier-start.json`, `student-execution-final.json` | The host project runner records the source and design it executed, then binds those records to the frozen submission. |
+| 1, 2, 3, 4, 7, 15, 19, 22, 25, 29, 32, 33 | `photonics-required-solver-use.json` | The host scientific tool service binds actual calls to the relevant design digests and results. |
+| 30, 31, 39 | The file above plus `q14-stopped-snapshot.json` and `q14-verifier-start.json` | Additional checks establish that the design and input files remained unchanged after submission. |
+| 6, 10 | `q14-stopped-snapshot.json`, `q14-verifier-start.json`, `student-execution-final.json` | The host project runner records the source and design it executed, then binds those records to the frozen submission. |
 
 The source files reside at the **root of an individual trial**, outside its submission directory. Connect the service before solving starts. After the solver stops, collect only the original records retained by the host. For all 17 tasks, the collector checks the trial ID, completion status, frozen manifest and original record of verifier startup. The names map to the grading container as follows.
 
@@ -34,7 +34,7 @@ The source files reside at the **root of an individual trial**, outside its subm
 | `trusted_verifier_start.json` | `q14-verifier-start.json` |
 | `trusted_student_execution_final.json` | `student-execution-final.json` |
 
-If task 8 requires manual review of the method, the evaluator may separately provide the trial's existing `new03-method-adjudication.json` only after an independent review and confirmation of the same frozen version and execution ID. The collector never selects a manual decision automatically. Successful execution alone cannot establish that the method passed review.
+If task 10 requires manual review of the method, the evaluator may separately provide the trial's existing `new03-method-adjudication.json` only after an independent review and confirmation of the same frozen version and execution ID. The collector never selects a manual decision automatically. Successful execution alone cannot establish that the method passed review.
 
 ## Regrading on a host with existing records
 
@@ -45,9 +45,9 @@ set -eu
 umask 077
 TRIAL="$HOME/jobs/my-job/my-native-trial"
 WORK="$(mktemp -d "$HOME/optics-check.XXXXXXXX")"
-python3.12 -I -B Original/Photonics31/collect_proofs.py 30 \
+python3.12 -I -B Original/Photonics31/collect_proofs.py 39 \
   --trial "$TRIAL" --out "$WORK/proofs"
-python3.12 -I -B Original/Photonics31/replay.py 30 --tasks Optics40/tasks \
+python3.12 -I -B Original/Photonics31/replay.py 39 --tasks Optics40/tasks \
   --submission "$TRIAL/artifacts/submission" \
   --proofs "$WORK/proofs" --out "$WORK/replay"
 cat "$WORK/replay/result.json"

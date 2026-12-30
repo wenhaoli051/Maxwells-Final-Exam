@@ -171,9 +171,49 @@
   },
   "8": {
     "number": "8",
-    "image": "optics40-lab/8:r2-96cfe30fc241",
-    "workdir": "/app/submission",
+    "image": "optics40-lab/8:r2-6292ea09ea0b",
+    "workdir": "/app",
     "input_src": "tasks/8/environment/public",
+    "input_dst": "/app/input",
+    "output": "/app/output",
+    "python": "python3",
+    "extra_mounts": [],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "NumPy / SciPy",
+    "files": {
+      "tasks/8/instruction.md": "aacbe27c9df013abbdb6865f65b190f4e4b59b8bf23e02ee484a99fa82fead9f",
+      "tasks/8/environment/public/check.py": "03c432dbab109bd6409569b8c41d16537cfd778054a35e8e40c0b7c4948fdfdf",
+      "tasks/8/environment/public/dispersion.py": "42af4939f61da0cbb683fb0f3e05ad6459629f785028db6b1f06bdfc0953ed08",
+      "tasks/8/environment/public/example_input.json": "d864bd70a4b4d5d2176971e595617f9acc255b742fe13456f8ed845857c61832",
+      "tasks/8/environment/public/scans.csv": "abce7733914c18a63dd5e69620c3862737397daebc4dafb2111c7dd58d4cd13c",
+      "tasks/8/environment/public/witness.csv": "24a2fe280fec7eae7d1f6726e69084db5bf08eae721d8a80c16da28efab28dce"
+    },
+    "base": "optics40-public/wave:r2-3b26d4359d30",
+    "build": "6292ea09ea0bb8a53a0831b94ecccaee26bcf4fd1080d103b2fbd37abd431d78"
+  },
+  "9": {
+    "number": "9",
+    "image": "optics40-lab/9:r2-6a739d8c2984",
+    "workdir": "/app/submission",
+    "input_src": "tasks/9/environment/public",
+    "input_dst": "/app/public",
+    "output": "/app/submission",
+    "python": "/opt/em-suite/fem/bin/python3",
+    "extra_mounts": [],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "NGSolve",
+    "files": {
+      "tasks/9/instruction.md": "5ca530827a61fac0835906e9a1743ea89d986358e562901a746736dfab296fa4",
+      "tasks/9/environment/public/README.md": "7973f73ccfbd4eb351d1dc8ac00b3a192b5b3dd0854a63963d63767eb4a99030"
+    },
+    "base": "optics40-public/em:r2-145311be6834",
+    "build": "6a739d8c2984043fa9ad9c7074f8395096a99f994878fe0bc0468971afe03f5c"
+  },
+  "10": {
+    "number": "10",
+    "image": "optics40-lab/10:r2-96cfe30fc241",
+    "workdir": "/app/submission",
+    "input_src": "tasks/10/environment/public",
     "input_dst": "/app/public",
     "output": "/app/submission",
     "python": "/opt/em-suite/bin/em-fem-python",
@@ -181,70 +221,26 @@
     "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "Meep / NGSolve",
     "files": {
-      "tasks/8/environment/public/EXECUTION.md": "f71361aea9d4ec09655de0315210b876a8631bbf96d38a50b9f0ca8588a38c11",
-      "tasks/8/environment/public/FINITE_METROLOGY.json": "0b2aa37024aa56ad95518dc7231e07715e21d9c7bdf412f8a81a530969a59be3",
-      "tasks/8/environment/public/MATERIALS.json": "212ba3e920a78821157e49cc30a8d67269394d8bf8bd772386dcab1c856c5fd4",
-      "tasks/8/environment/public/MEASUREMENT_INPUTS.json": "51809f8b85e946af72b670383feda6a6d12ab787bf5c5503765228f1db223161",
-      "tasks/8/environment/public/QUESTION.en.md": "435a1bcea0ddeb03a4c72014cb2afbfb7c63687fb6714f341e85dccd740c6c92",
-      "tasks/8/environment/public/SOLVERS.md": "2247997ac7ca5e057e7995ed516e575d035d898bbad31da8db495ed5509a3cfc",
-      "tasks/8/environment/public/SUBMISSION_PROTOCOL.md": "1d86818374e4ee785500b1df82dc2bb9e993be58f664e34bd23daef287881bcf",
-      "tasks/8/environment/public/design.schema.json": "64d31d2e5d832fce29754135ba160f961fe4a9301592bc83bf3a3492ea8f1bf4",
-      "tasks/8/environment/public/evidence.schema.json": "96cb7fee94720a7aea85528681ffe5c59c2350608d537a5ecff67cc5fc075dcb",
-      "tasks/8/environment/public/execution_request.schema.json": "fa67f9cc3a2c754bf1e3a1dad40bd37e39b8606913d35134dd069cfa04fb4d3f",
-      "tasks/8/environment/public/format.py": "d7c8ba9b3f92193b47f6ba3079f013dfa9ba783164232e3067e68dad7cfceeb5",
-      "tasks/8/environment/public/make_execution_request.py": "d8b90416efce26b9299fddde2941b4c823bc21726e7eb04583ff36364ab18ad0",
-      "tasks/8/instruction.md": "a682abe94fbc5858bfc228f35b989ba9aaea36e4b236667c788e9781354e6121"
+      "tasks/10/environment/public/EXECUTION.md": "f71361aea9d4ec09655de0315210b876a8631bbf96d38a50b9f0ca8588a38c11",
+      "tasks/10/environment/public/FINITE_METROLOGY.json": "0b2aa37024aa56ad95518dc7231e07715e21d9c7bdf412f8a81a530969a59be3",
+      "tasks/10/environment/public/MATERIALS.json": "212ba3e920a78821157e49cc30a8d67269394d8bf8bd772386dcab1c856c5fd4",
+      "tasks/10/environment/public/MEASUREMENT_INPUTS.json": "51809f8b85e946af72b670383feda6a6d12ab787bf5c5503765228f1db223161",
+      "tasks/10/environment/public/QUESTION.en.md": "435a1bcea0ddeb03a4c72014cb2afbfb7c63687fb6714f341e85dccd740c6c92",
+      "tasks/10/environment/public/SOLVERS.md": "2247997ac7ca5e057e7995ed516e575d035d898bbad31da8db495ed5509a3cfc",
+      "tasks/10/environment/public/SUBMISSION_PROTOCOL.md": "1d86818374e4ee785500b1df82dc2bb9e993be58f664e34bd23daef287881bcf",
+      "tasks/10/environment/public/design.schema.json": "64d31d2e5d832fce29754135ba160f961fe4a9301592bc83bf3a3492ea8f1bf4",
+      "tasks/10/environment/public/evidence.schema.json": "96cb7fee94720a7aea85528681ffe5c59c2350608d537a5ecff67cc5fc075dcb",
+      "tasks/10/environment/public/execution_request.schema.json": "fa67f9cc3a2c754bf1e3a1dad40bd37e39b8606913d35134dd069cfa04fb4d3f",
+      "tasks/10/environment/public/format.py": "d7c8ba9b3f92193b47f6ba3079f013dfa9ba783164232e3067e68dad7cfceeb5",
+      "tasks/10/environment/public/make_execution_request.py": "d8b90416efce26b9299fddde2941b4c823bc21726e7eb04583ff36364ab18ad0",
+      "tasks/10/instruction.md": "b54cb0adbc476a452da285041002dc85a287a1ad6f349df5fc479c0ab1c62c16"
     },
     "base": "optics40-public/em:r2-145311be6834",
     "build": "96cfe30fc2417f5f2d15c532dfc8a86970d2052165c44a344f8b7d54b1666de4"
   },
-  "9": {
-    "number": "9",
-    "image": "optics40-lab/9:r2-d03ce390d53a",
-    "workdir": "/app/submission",
-    "input_src": "tasks/9/environment/public",
-    "input_dst": "/app/public",
-    "output": "/app/submission",
-    "python": "/opt/em-suite/bin/em-fem-python",
-    "extra_mounts": [],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "NumPy / SciPy",
-    "files": {
-      "tasks/9/environment/public/QUESTION.en.json": "016c33a8e16de7dad798c5da70857ab3ac3ecde8487bdad3d7c4a108d018295d",
-      "tasks/9/environment/public/README.md": "ee24e6af84dfcea99cec4d1cec1e97815f8d9d29585cf3041b5b7b56f69b0f42",
-      "tasks/9/environment/public/SDK_GUIDE.json": "bcfd41c983a278812f5ad54d182c552449b53b1650a33c1223cdec4eac279205",
-      "tasks/9/environment/public/SUBMISSION_GUIDE.json": "971f131b88a6937ac36bf82cdbcb37db090973c1b1589f386aa14cbaafa168e2",
-      "tasks/9/environment/public/q09_pec_dtn.py": "6eab1b54c73ecc9da163eff9f7b18e93e2563d4a0b6e9af083586c95e66485d0",
-      "tasks/9/environment/public/submission.schema.json": "0e67ee5c426663ef41e07b0bf6e90a99c4a250f08f2911d6ce6ab1db2fbac390",
-      "tasks/9/environment/public/tenq_submission_check.py": "f65f33c288e64ffcac85144818a728bd889febee2bcd3d754268045d94a76922",
-      "tasks/9/instruction.md": "cf28382d99db2fc672985590313594506c9d331f266c70d03308c632a57abd09"
-    },
-    "base": "optics40-public/em:r2-145311be6834",
-    "build": "d03ce390d53ad035a566ba2611a986006ae21526e2bc83b576cf963ccde3bab0"
-  },
-  "10": {
-    "number": "10",
-    "image": "optics40-lab/10:r2-4913ff1387e8",
-    "workdir": "/app",
-    "input_src": "tasks/10/environment/public",
-    "input_dst": "/app/public",
-    "output": "/app/submission",
-    "python": "/opt/em-suite/bin/em-fem-python",
-    "extra_mounts": [],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "NumPy / SciPy",
-    "files": {
-      "tasks/10/instruction.md": "bd2a84b3ad98def3c9b9ef8331beac6badcf8ab2676f9a15338c7be431e1a8b1",
-      "tasks/10/environment/public/calibration.json": "431e682526bca1d749513badf71c3ce9868ba36d668ddfd740b81ec008995e73",
-      "tasks/10/environment/public/optics.json": "201b5af30e359279e21d8211b6bed841cc1c64c8ff313cab3f67ebae1c204f70",
-      "tasks/10/environment/public/validate.py": "88586cf1aa6e1307c9762be6ab2b301811365d2651d68196daaa21d1cc13c63e"
-    },
-    "base": "optics40-public/em:r2-145311be6834",
-    "build": "4913ff1387e8f2035fd24c3063f419f5960d04a466039de905717c9d566ee45a"
-  },
   "11": {
     "number": "11",
-    "image": "optics40-lab/11:r2-a8add6a73c99",
+    "image": "optics40-lab/11:r2-d03ce390d53a",
     "workdir": "/app/submission",
     "input_src": "tasks/11/environment/public",
     "input_dst": "/app/public",
@@ -252,26 +248,88 @@
     "python": "/opt/em-suite/bin/em-fem-python",
     "extra_mounts": [],
     "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "RCWA",
+    "tools": "NumPy / SciPy",
     "files": {
-      "tasks/11/instruction.md": "55eb7bbac43914489d2dc44fba60ec0f17f0140d310cec9078ad2bc478da5d0f",
-      "tasks/11/environment/public/PUBLIC_SUBMISSION_GUIDE.json": "cb420b353aff00ecafbb9b89d57ef3660f460a4873e72eb3dddf49e2656a8adb",
-      "tasks/11/environment/public/q05_analytic_rcwa_r3.py": "74b0046be9a775267a1d8872e20f3c3d6215e4f15b8f319091e18d2490c7e3eb",
-      "tasks/11/environment/public/q05_maxwell_helpers.py": "3d7f1ab593a2926d3dd9693786a2e68b8f1b8186a6d3fc21edd4c8a88e9b4e3d",
-      "tasks/11/environment/public/q05_vector_rcwa.py": "283b89912410f0c14edd5645d033a5f63b45ac8dbe377a99932b8aeb5dd1fd96",
-      "tasks/11/environment/public/RUNNING.md": "40928ab3b239842de98ca6301f9248dbeec36cc834c71469781972174c1bca7c",
-      "tasks/11/environment/public/SDK_GUIDE.json": "d4004ee960cf760dad0a7223f43b466698d1b6b13b351d81dd9b95b0f1bc2ae9",
-      "tasks/11/environment/public/submission.schema.json": "9d72a00a9d6b7219ec11b27a562c77f1724cfcb5d2e5893c481209e81ca60d4e",
-      "tasks/11/environment/public/tenq_submission_check.py": "f65f33c288e64ffcac85144818a728bd889febee2bcd3d754268045d94a76922"
+      "tasks/11/environment/public/QUESTION.en.json": "016c33a8e16de7dad798c5da70857ab3ac3ecde8487bdad3d7c4a108d018295d",
+      "tasks/11/environment/public/README.md": "ee24e6af84dfcea99cec4d1cec1e97815f8d9d29585cf3041b5b7b56f69b0f42",
+      "tasks/11/environment/public/SDK_GUIDE.json": "bcfd41c983a278812f5ad54d182c552449b53b1650a33c1223cdec4eac279205",
+      "tasks/11/environment/public/SUBMISSION_GUIDE.json": "971f131b88a6937ac36bf82cdbcb37db090973c1b1589f386aa14cbaafa168e2",
+      "tasks/11/environment/public/q09_pec_dtn.py": "6eab1b54c73ecc9da163eff9f7b18e93e2563d4a0b6e9af083586c95e66485d0",
+      "tasks/11/environment/public/submission.schema.json": "0e67ee5c426663ef41e07b0bf6e90a99c4a250f08f2911d6ce6ab1db2fbac390",
+      "tasks/11/environment/public/tenq_submission_check.py": "f65f33c288e64ffcac85144818a728bd889febee2bcd3d754268045d94a76922",
+      "tasks/11/instruction.md": "197c2185185e81fe13bc22536b6bf8c37c09bb7488526a21af3aa8c6b35a7082"
     },
     "base": "optics40-public/em:r2-145311be6834",
-    "build": "a8add6a73c99cadaeb89363163d3e59dbaabdcc8db70dafe2f90278bccad79e2"
+    "build": "d03ce390d53ad035a566ba2611a986006ae21526e2bc83b576cf963ccde3bab0"
   },
   "12": {
     "number": "12",
-    "image": "optics40-lab/12:r2-97c4923d6955",
+    "image": "optics40-lab/12:r2-96535825d772",
     "workdir": "/app/submission",
     "input_src": "tasks/12/environment/public",
+    "input_dst": "/app/public",
+    "output": "/app/submission",
+    "python": "/opt/em-suite/fem/bin/python3",
+    "extra_mounts": [],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "NGSolve",
+    "files": {
+      "tasks/12/instruction.md": "8c773bfef2f3aecbb04834049dc464a54e1ed458ebe32308f831339ca3a07334",
+      "tasks/12/environment/public/README.md": "7973f73ccfbd4eb351d1dc8ac00b3a192b5b3dd0854a63963d63767eb4a99030"
+    },
+    "base": "optics40-public/em:r2-145311be6834",
+    "build": "96535825d772414c06e872e71130fdc02a81e721ddc174f8e371f3866d9c6f01"
+  },
+  "13": {
+    "number": "13",
+    "image": "optics40-lab/13:r2-4913ff1387e8",
+    "workdir": "/app",
+    "input_src": "tasks/13/environment/public",
+    "input_dst": "/app/public",
+    "output": "/app/submission",
+    "python": "/opt/em-suite/bin/em-fem-python",
+    "extra_mounts": [],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "NumPy / SciPy",
+    "files": {
+      "tasks/13/instruction.md": "09cd19198b0c7f70ae6c4fc1e9742f789e870296111a9ad5de0dc6bc8be2da18",
+      "tasks/13/environment/public/calibration.json": "431e682526bca1d749513badf71c3ce9868ba36d668ddfd740b81ec008995e73",
+      "tasks/13/environment/public/optics.json": "201b5af30e359279e21d8211b6bed841cc1c64c8ff313cab3f67ebae1c204f70",
+      "tasks/13/environment/public/validate.py": "88586cf1aa6e1307c9762be6ab2b301811365d2651d68196daaa21d1cc13c63e"
+    },
+    "base": "optics40-public/em:r2-145311be6834",
+    "build": "4913ff1387e8f2035fd24c3063f419f5960d04a466039de905717c9d566ee45a"
+  },
+  "14": {
+    "number": "14",
+    "image": "optics40-lab/14:r2-cfe416c8eaa7",
+    "workdir": "/app/submission",
+    "input_src": "tasks/14/environment/public",
+    "input_dst": "/app/public",
+    "output": "/app/submission",
+    "python": "/opt/em-suite/bin/em-fem-python",
+    "extra_mounts": [],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "RCWA",
+    "files": {
+      "tasks/14/instruction.md": "b239be636522e20652d6727830422c3f70740aa54589a331680143945a60d26d",
+      "tasks/14/environment/public/PUBLIC_SUBMISSION_GUIDE.json": "cb420b353aff00ecafbb9b89d57ef3660f460a4873e72eb3dddf49e2656a8adb",
+      "tasks/14/environment/public/q05_analytic_rcwa_r3.py": "74b0046be9a775267a1d8872e20f3c3d6215e4f15b8f319091e18d2490c7e3eb",
+      "tasks/14/environment/public/q05_maxwell_helpers.py": "3d7f1ab593a2926d3dd9693786a2e68b8f1b8186a6d3fc21edd4c8a88e9b4e3d",
+      "tasks/14/environment/public/q05_vector_rcwa.py": "283b89912410f0c14edd5645d033a5f63b45ac8dbe377a99932b8aeb5dd1fd96",
+      "tasks/14/environment/public/RUNNING.md": "63f313285711ba31c7528d4a7243f0116bc4542da03350804fd1a9ce88929eb3",
+      "tasks/14/environment/public/SDK_GUIDE.json": "d4004ee960cf760dad0a7223f43b466698d1b6b13b351d81dd9b95b0f1bc2ae9",
+      "tasks/14/environment/public/submission.schema.json": "9d72a00a9d6b7219ec11b27a562c77f1724cfcb5d2e5893c481209e81ca60d4e",
+      "tasks/14/environment/public/tenq_submission_check.py": "f65f33c288e64ffcac85144818a728bd889febee2bcd3d754268045d94a76922"
+    },
+    "base": "optics40-public/em:r2-145311be6834",
+    "build": "cfe416c8eaa77f3d4d39f4d857f6c12ff251cad5fe5b2f2611c34c9693141f4f"
+  },
+  "15": {
+    "number": "15",
+    "image": "optics40-lab/15:r2-877268ae210d",
+    "workdir": "/app/submission",
+    "input_src": "tasks/15/environment/public",
     "input_dst": "/app/public",
     "output": "/app/submission",
     "python": "/opt/q14/bin/python",
@@ -279,509 +337,46 @@
     "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "Optiland / RayOptics",
     "files": {
-      "tasks/12/instruction.md": "bdea3ad506881d70f0621e76d33b9cfb8a3ed20c77a81108bd2751c028568331",
-      "tasks/12/environment/public/prescription.schema.json": "861de6d9c7a4968a927fcd7b22db740c7605a125b8fb0f1947f2965bde131d4f",
-      "tasks/12/environment/public/RUNNING.md": "f952c7bb1de626e8064b55779958800d066e89ef0601d18f28cbbd5cb188e014",
-      "tasks/12/environment/public/simulate_design.py": "475b3afda31b69311015c2f51c29c8924592c6508f1d4142973fd3c6133d74d3",
-      "tasks/12/environment/public/spec.json": "11b9e0d2c979e4b547d4eff2107b3a0765b27f02aae76d72506df1de1b2e270a",
-      "tasks/12/environment/public/validate_prescription.py": "cf1cbf8183af9731053d9166ae30c2db514f71b08a37959a40b0a1c9dd9f5f2c"
+      "tasks/15/instruction.md": "45317b52eaedd5fabe43af233791f1cffb00a3cd9b40fa8df7aee3f382208bb1",
+      "tasks/15/environment/public/prescription.schema.json": "861de6d9c7a4968a927fcd7b22db740c7605a125b8fb0f1947f2965bde131d4f",
+      "tasks/15/environment/public/RUNNING.md": "3699261c43601107ec4d288b2fba021b710f60d8401f808e9e84a922f86686aa",
+      "tasks/15/environment/public/simulate_design.py": "475b3afda31b69311015c2f51c29c8924592c6508f1d4142973fd3c6133d74d3",
+      "tasks/15/environment/public/spec.json": "11b9e0d2c979e4b547d4eff2107b3a0765b27f02aae76d72506df1de1b2e270a",
+      "tasks/15/environment/public/validate_prescription.py": "cf1cbf8183af9731053d9166ae30c2db514f71b08a37959a40b0a1c9dd9f5f2c"
     },
     "base": "optics40-public/lens:r2-a9a456795281",
-    "build": "97c4923d6955fdeb4878d5ce11b2d0a60515ebffdaf8027fe6df466b8ad0148d"
+    "build": "877268ae210dd9433149eb1caba535b0f9f5643597ccab8fa51c56a72fed7900"
   },
-  "13": {
-    "number": "13",
-    "image": "optics40-lab/13:r2-894305b8fabc",
+  "16": {
+    "number": "16",
+    "image": "optics40-lab/16:r2-894305b8fabc",
     "workdir": "/app",
-    "input_src": "tasks/13/environment/public",
+    "input_src": "tasks/16/environment/public",
     "input_dst": "/app/input",
     "output": "/app/output",
     "python": "python3",
     "extra_mounts": [
       {
-        "src": "tasks/13/environment/public/sheet_forward.py",
+        "src": "tasks/16/environment/public/sheet_forward.py",
         "dst": "/usr/local/lib/python3.12/site-packages/sheet_forward.py"
       }
     ],
     "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NumPy / SciPy",
     "files": {
-      "tasks/13/instruction.md": "5e9d600c8a9dd909e0efc8b7d443bbc91021789d84f25b1cb141dbe15f4b22cf",
-      "tasks/13/environment/public/sheet_forward.py": "09d99d9a90eff6090f6fe15b8d18ed14f377d64fb63dfe789d849f004bd5eb7e",
-      "tasks/13/environment/public/SPEC.md": "a064fedb9fad57ad1504f0e41d358e865b9ecef0770df2fb79eaf6ad89ff2f8a",
-      "tasks/13/environment/public/stage_schema.json": "68c56c572d0d8d7d5cc205dc66a37fea28bc1f8efbd7066582204aa7972ee898"
+      "tasks/16/instruction.md": "a5390328399589d9a5f950c55cf15d98188b73e31ff9a57e298aee7acf4df62b",
+      "tasks/16/environment/public/sheet_forward.py": "09d99d9a90eff6090f6fe15b8d18ed14f377d64fb63dfe789d849f004bd5eb7e",
+      "tasks/16/environment/public/SPEC.md": "a064fedb9fad57ad1504f0e41d358e865b9ecef0770df2fb79eaf6ad89ff2f8a",
+      "tasks/16/environment/public/stage_schema.json": "68c56c572d0d8d7d5cc205dc66a37fea28bc1f8efbd7066582204aa7972ee898"
     },
     "base": "optics40-public/numerics:r2-281d1ed8fea7",
     "build": "894305b8fabc3e79ec6e1be6eb9d691da8d66389409726dce5c34c8f5e8f3644"
   },
-  "14": {
-    "number": "14",
-    "image": "optics40-lab/14:r2-a28b6059fdee",
-    "workdir": "/app",
-    "input_src": "tasks/14/environment/public",
-    "input_dst": "/app/input",
-    "output": "/app/output",
-    "python": "python3",
-    "extra_mounts": [
-      {
-        "src": "tasks/14/environment/public/optics_math.py",
-        "dst": "/usr/local/lib/python3.12/site-packages/optics_math.py"
-      },
-      {
-        "src": "tasks/14/environment/public/collection_tools.py",
-        "dst": "/usr/local/lib/python3.12/site-packages/collection_tools.py"
-      }
-    ],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "NumPy / SciPy",
-    "files": {
-      "tasks/14/instruction.md": "f558fa633540adc1a83186a3c5ded446a0d94ae291498c18f92db0535ce0e600",
-      "tasks/14/environment/public/collection_tools.py": "46f296d6af31d865c19c1cb7524bf4750694364faf2f661bc59592f758350835",
-      "tasks/14/environment/public/optics_math.py": "68fad43aeb2443648f3a09f2c6570c2b3e9f249bd169074b4420e99bbd5eaf27",
-      "tasks/14/environment/public/SPEC.md": "84b61c7d0a95d6b9956c1840b97ea6e04788333c3b6e81133aeca9b903f4cfe1",
-      "tasks/14/environment/public/stage_schema.json": "55f71dc308a75436f499ef7256fa8dfbce4fdbc428b95cfbea886eb219ee2aef"
-    },
-    "base": "optics40-public/numerics:r2-281d1ed8fea7",
-    "build": "a28b6059fdeeaa3659126ad1e96662d54921a4ddee539e1e0ac5dc3529404986"
-  },
-  "15": {
-    "number": "15",
-    "image": "optics40-lab/15:r2-8f6e9551a1cd",
-    "workdir": "/app/submission",
-    "input_src": "tasks/15/environment/public",
-    "input_dst": "/app/public",
-    "output": "/app/submission",
-    "python": "/opt/em-suite/bin/em-fem-python",
-    "extra_mounts": [],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "S4",
-    "files": {
-      "tasks/15/instruction.md": "a5a91c374e79500ebfe95056e1c4c9cc9d440a521457f56a6d6c476a203ab9c6",
-      "tasks/15/environment/public/raw_s4.py": "6a946e62b8f790bc980f56e74ce55798ddd8f9f215100afc78af431b81f6fb05",
-      "tasks/15/environment/public/shape_check.py": "7da9136b2ac1e1791709425de743637be40665c3737cb4065d93b71d229956df",
-      "tasks/15/environment/public/simulate_design.py": "eae07912d57f104e6ebd7a028a398836abf84f501e712fd2539973495a1164d7"
-    },
-    "base": "optics40-public/em:r2-145311be6834",
-    "build": "8f6e9551a1cd4a8e1d451125b5f3ce9e98ee1c01ca007920e5e5e16f60d7470d"
-  },
-  "16": {
-    "number": "16",
-    "image": "optics40-lab/16:r2-c2c57fc7f5a8",
-    "workdir": "/app",
-    "input_src": "tasks/16/environment/public",
-    "input_dst": "/app/public",
-    "output": "/app/submission",
-    "python": "/opt/em-suite/bin/em-fdtd-python",
-    "extra_mounts": [],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "Meep / NGSolve",
-    "files": {
-      "tasks/16/instruction.md": "3a908e6e8885160145a259a02a17e39b5a0eff6207e40c5239c7c9be8f0b3a2f",
-      "tasks/16/environment/public/format.py": "9ee66a81d849031c8536b7a173c25357b6b4bad919d5e987f3da2143b67dc73d",
-      "tasks/16/environment/public/open_field.py": "37cea91c2857f9df4a4acca62948dd42911eda72ecefbd10784f18c2e088b910",
-      "tasks/16/environment/public/periodic_field.py": "ba0922bd2d3cfe958c01b9f3af09617613aab5db173f387b2bf67276d6f3b212",
-      "tasks/16/environment/public/simulate.py": "71d4b5e679f15939efb050b865ec83e743331a708b0f48252d3ca6b2eb2fdad2",
-      "tasks/16/environment/public/study.py": "b4da705071d9ca3190c164ed1f131eb88613ccaf5bf36944bea55fa9b7f25ae9"
-    },
-    "base": "optics40-public/em:r2-145311be6834",
-    "build": "c2c57fc7f5a881dedc5b4a9d25fb7e661c6c02cebffb285908e3f515ac442b88"
-  },
   "17": {
     "number": "17",
-    "image": "optics40-lab/17:r2-69f79f81f986",
-    "workdir": "/app",
+    "image": "optics40-lab/17:r2-a9e93ea713bd",
+    "workdir": "/app/submission",
     "input_src": "tasks/17/environment/public",
-    "input_dst": "/app/public",
-    "output": "/app/submission",
-    "python": "/opt/em-suite/bin/em-fem-python",
-    "extra_mounts": [],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "NumPy / SciPy",
-    "files": {
-      "tasks/17/instruction.md": "9c00bef58b460f393a4ee1c83afae234f7049766790caabb7666534066072932",
-      "tasks/17/environment/public/check_submission.py": "9deda609833f04f273df5d50a932e6d6a8dd30d325d2a805659351ac116e5882",
-      "tasks/17/environment/public/protocol.json": "e7c95ba617864f43a4c836b0b62b18dd3e699ee57898677df2583fbaf403e19c"
-    },
-    "base": "optics40-public/em:r2-145311be6834",
-    "build": "69f79f81f986b5da88d5ee314d0fed86803baefb64b4bfac14788496db5b48a5"
-  },
-  "18": {
-    "number": "18",
-    "image": "optics40-lab/18:r2-d05afd38321e",
-    "workdir": "/app",
-    "input_src": "tasks/18/environment/public",
-    "input_dst": "/app/public",
-    "output": "/app/submission",
-    "python": "/opt/em-suite/bin/em-fem-python",
-    "extra_mounts": [],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "NumPy / SciPy",
-    "files": {
-      "tasks/18/instruction.md": "4a6bbb7155d390f5ea7f9241f424f2855cb8923c41f8bed769d535054e0c67fb",
-      "tasks/18/environment/public/calibration_iq.npz": "1eb65b91266caada3d633b82e4a60cbdcb83b4c6f1a759c5c97c5aaf65f808a1",
-      "tasks/18/environment/public/calibration_one_side_iq.npz": "01d8f5dc8d228302e011b37de9f52834740b8f20f0e1b3253656ddfdc6e0073f",
-      "tasks/18/environment/public/calibration_truth.json": "9524ba5d64832a1e15c3067c351273540afc7f26370ba38c2f434502db2349e4",
-      "tasks/18/environment/public/check_submission.py": "79612c4530510a86948253ffcfa50f9e16844164a111a2fcefccda97527e9c97",
-      "tasks/18/environment/public/protocol.json": "7470c71c47dffd1dab173be99da9e70d4d7dcaccb0e6134998990f6893950adc"
-    },
-    "base": "optics40-public/em:r2-145311be6834",
-    "build": "d05afd38321e3f357ab0a98c20b1162ca50f5599933534bd81f0c7876c5c0188"
-  },
-  "19": {
-    "number": "19",
-    "image": "optics40-lab/19:r2-dff0d066441a",
-    "workdir": "/app",
-    "input_src": "tasks/19/environment/public",
-    "input_dst": "/app/public",
-    "output": "/app/submission",
-    "python": "/opt/em-suite/bin/em-fem-python",
-    "extra_mounts": [],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "NGSolve",
-    "files": {
-      "tasks/19/instruction.md": "d4eac23079d087c50584c1221c2e869f236b82be25182537f8083cd032086f69",
-      "tasks/19/environment/public/ACCEPTANCE.json": "187c3e4219a8b3e29833731ff0114d400fc3b9c753e73d7daf94bbdf3b808ad8",
-      "tasks/19/environment/public/check_submission.sh": "4f929073913a92aeb41a44138c1ad4dec011dbf4d6847f97cb7075163ed4a33f",
-      "tasks/19/environment/public/cross_sections.py": "0be3aea218dd4f8317c391e88eacfa36f5b9c6609eb1dd7a52cf1e4f7cfead34",
-      "tasks/19/environment/public/file_format.py": "8647d77f9f9cea3cf33236b17b7bd893e74c2fda99d2ebb798ac23d4bcfca6e9",
-      "tasks/19/environment/public/lantern_geometry.py": "fff3e6e3321a50e571c96210d903830234592c27b126f0b8b292949f4470d5b4",
-      "tasks/19/environment/public/simulate.py": "148e0d1710cd475e10bfa0fe4cfdbde04bec432cfdb1ded3360a7e142f47dc96",
-      "tasks/19/environment/public/simulate.sh": "205bb16e17cc1523baf7665eb88981b7f22c81c21da2fc46c67de072bd13afde"
-    },
-    "base": "optics40-public/em:r2-145311be6834",
-    "build": "dff0d066441a4ba7d3865d544a5879789f772b353f90de111ad7875f0bc29f0a"
-  },
-  "20": {
-    "number": "20",
-    "image": "optics40-lab/20:r2-43b506dccef3",
-    "workdir": "/app",
-    "input_src": "tasks/20/environment/public",
-    "input_dst": "/app/public",
-    "output": "/app/submission",
-    "python": "/opt/em-suite/bin/em-fem-python",
-    "extra_mounts": [],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "NumPy / SciPy",
-    "files": {
-      "tasks/20/instruction.md": "277ffc9747b1087de694eefddaa9b763d3153ab32cce490579c533e36ebf08fb",
-      "tasks/20/environment/public/CONVENTIONS.md": "26fb2512702591b6e868dfd153fe1f3300eab4f53c38c9ee3c23b5c9875b5370",
-      "tasks/20/environment/public/link_spec.json": "28ca78f0a3f50d8aedd78774cebdf32cf408801dcf449994102c331862599498",
-      "tasks/20/environment/public/random_inputs.py": "c1d0aa00cb7fbd332ac45041286d74daee12f835276bea5250af0dd79da908cf",
-      "tasks/20/environment/public/validate.py": "858725407e8499c60482e4d6f9ef74693d346e9d5a15c4fb128a98e58c454ea4"
-    },
-    "base": "optics40-public/em:r2-145311be6834",
-    "build": "43b506dccef3a4434818f236a764da56d1045ab7d851254207485fe9f2b8635f"
-  },
-  "21": {
-    "number": "21",
-    "image": "optics40-lab/21:r2-d1871c633f2f",
-    "workdir": "/app",
-    "input_src": "tasks/21/environment/public",
-    "input_dst": "/app/public",
-    "output": "/app/submission",
-    "python": "/opt/em-suite/bin/em-fdtd-python",
-    "extra_mounts": [],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "Meep",
-    "files": {
-      "tasks/21/instruction.md": "eba54f9773b8a74ff94c14bb6ee90e035132e1235ceba212ffc7fd6f5095f103",
-      "tasks/21/environment/public/pole_assignment.py": "061b672d6ac209e60cdfeea825298c171eaa7258d7b74fee3c481a0be99bb9b1",
-      "tasks/21/environment/public/ridge_calibration.py": "77b185732c0a1a0899e1cf698d3f13a7b7fc8d4e61af633d76845b752c6b552d",
-      "tasks/21/environment/public/simulate.py": "5134e6a3372d8316c0ec6395b332fdb2e78e9a2f81100ffaede8b8299daf8224",
-      "tasks/21/environment/public/validate.py": "163d1304cb874a1963c78ac04b49048961f472a8c7ca71412e67f1446fcd3efe"
-    },
-    "base": "optics40-public/em:r2-145311be6834",
-    "build": "d1871c633f2f1ad03d723b4df3fa92ea390aeccf59659210970b9b45288b3a94"
-  },
-  "22": {
-    "number": "22",
-    "image": "optics40-lab/22:r2-3894b15a4038",
-    "workdir": "/app",
-    "input_src": "tasks/22/environment/public",
-    "input_dst": "/app/public",
-    "output": "/app/submission",
-    "python": "/opt/em-suite/bin/em-fdtd-python",
-    "extra_mounts": [],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "Meep / g++",
-    "files": {
-      "tasks/22/instruction.md": "a8d7f2e2a200af7a666d3ad2f12a62473f181fcbf53b5b97bb83e8d82cacd767",
-      "tasks/22/environment/public/ACCEPTANCE.json": "1401eb19834c831b3e857d189e4f4bc9c1b404516b29afc09de164f389f9e9c5",
-      "tasks/22/environment/public/coupler_ports.py": "2ced5bc163e19e0a0282888ff422f898636820f51a7ee0ee4cbf9f75ae504e89",
-      "tasks/22/environment/public/coupler_ports_long_r1.py": "ae7ce46b3daf6dd181ef6573045344637d2175db77f3531819c3c9a4c5d8cb93",
-      "tasks/22/environment/public/new10_physics.py": "b1f2f1cd2d3698dce0fc8602db492a6b5d974cf2a218eae7e506f5af9afaeb00",
-      "tasks/22/environment/public/simulate.py": "d71fb1008a1b23861c10028b4619cf8980e2034873dddebe3c1a5be2b214bbe0",
-      "tasks/22/environment/public/validate.py": "9313e6fc222f4c25a57f6d5c8516eaed0ecbacd81690660bdda16809081c9396"
-    },
-    "base": "optics40-public/em:r2-145311be6834",
-    "build": "3894b15a40386e720bf2535b1c123abfa0e0ae7a87fdeb4291513935d0b2bfdc"
-  },
-  "23": {
-    "number": "23",
-    "image": "optics40-lab/23:r2-e12e40a75282",
-    "workdir": "/app",
-    "input_src": "tasks/23/environment/public",
-    "input_dst": "/app/public",
-    "output": "/app/submission",
-    "python": "/opt/em-suite/bin/em-fdtd-python",
-    "extra_mounts": [],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "Meep",
-    "files": {
-      "tasks/23/instruction.md": "ecf65d97f0f317d5f00c87bd34795ff913b9f420f0deb66edc1cbf3a90398e71",
-      "tasks/23/environment/public/cold_measure.py": "eb6762c12cf48b74e3ae609fac45feeaf21428819ed8471ccee8f1b80fbd1677",
-      "tasks/23/environment/public/simulate.py": "ed570ed8e325d60979d234aa059d6e3c12cac973492ed65628527d6f2ff7faa5",
-      "tasks/23/environment/public/SUBMISSION.md": "c07dc40638c47572ccb165e3e9ac7ba9ad108172c7268834e12b6ffc55b3d92b",
-      "tasks/23/environment/public/validate.py": "26e5299aafc0105281bb892d6ea12ed4344a18942fda59d59c4d46b077f28f87"
-    },
-    "base": "optics40-public/em:r2-145311be6834",
-    "build": "e12e40a752823faeb3c7aa649df9732bc50b9641ec5de1606370f23b35eb6371"
-  },
-  "24": {
-    "number": "24",
-    "image": "optics40-lab/24:r2-323be32e8186",
-    "workdir": "/app",
-    "input_src": "tasks/24/environment/public",
-    "input_dst": "/app/public",
-    "output": "/app/submission",
-    "python": "/opt/em-suite/bin/em-fem-python",
-    "extra_mounts": [],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "Maxwell–Bloch",
-    "files": {
-      "tasks/24/instruction.md": "b6a440deb1f294fe0bd51b64334f9f121b0a0432957b32244a7937b6643d2fe7",
-      "tasks/24/environment/public/maxwell_bloch.cpp": "ee0f5cc0082b139f8b199e584757985c9bbf5a190b42af49aad084aeeb3b2114",
-      "tasks/24/environment/public/protocol.json": "7a1e8b68713400af4dab875e2f76f185422011d76ab68042ad72c7cdb5fc8fb4",
-      "tasks/24/environment/public/simulate_design.py": "cb49e541dac9d1b88f9a95f07a36ece7992a3234764e47cd02a7fbd0a816a6ef",
-      "tasks/24/environment/public/validate.py": "e52906513d49c51675d35b65fd3f6129cef7f05d2ed031e5947590f82a02cbcc"
-    },
-    "base": "optics40-public/em:r2-145311be6834",
-    "build": "323be32e81868509ea9da64357a4a79aad6ed4697917b7296143f9e42bca0cf1"
-  },
-  "25": {
-    "number": "25",
-    "image": "optics40-lab/25:r2-accd8840d94b",
-    "workdir": "/app",
-    "input_src": "tasks/25/environment/public",
-    "input_dst": "/app/public",
-    "output": "/app/submission",
-    "python": "/opt/em-suite/bin/em-fem-python",
-    "extra_mounts": [],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "Maxwell–Bloch",
-    "files": {
-      "tasks/25/instruction.md": "6af72a95cb5a441fc8f761c5c6791566e6270ae933c168b7d56735444b379e19",
-      "tasks/25/environment/public/maxwell_bloch.cpp": "ee0f5cc0082b139f8b199e584757985c9bbf5a190b42af49aad084aeeb3b2114",
-      "tasks/25/environment/public/protocol.json": "61244e745f8eab8156677132426b5f6cd7340b6dda9d62d2b2cb09a198331b67",
-      "tasks/25/environment/public/simulate_design.py": "e483d707a64f2ee6c0c9ee5e300f608b582736f04c025b4a959fbd6f75ba36a5",
-      "tasks/25/environment/public/validate.py": "6140903cfdf3f0b60255e0d72d68609ab0f2b68eb71fe62f609697dcd2e92a80"
-    },
-    "base": "optics40-public/em:r2-145311be6834",
-    "build": "accd8840d94b9532247b82b4d27ed94c3aa7d229ae9e3daa268ac38c277266f7"
-  },
-  "26": {
-    "number": "26",
-    "image": "optics40-lab/26:r2-ce60cf73ee60",
-    "workdir": "/app",
-    "input_src": "tasks/26/environment/public",
-    "input_dst": "/app/input",
-    "output": "/app/output",
-    "python": "python3",
-    "extra_mounts": [],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "NumPy / SciPy",
-    "files": {
-      "tasks/26/instruction.md": "ccc475b251edd86a54a18c59eda1d3756db546439d071245734e2740b6f7a57a",
-      "tasks/26/environment/public/SPEC.md": "fa5b02f8ec588bdf83d36bef8d66776a480612bd3d4368365b94db86389afb47"
-    },
-    "base": "optics40-public/numerics:r2-281d1ed8fea7",
-    "build": "ce60cf73ee6004dbfc2dec4db6569fc2a140d1bcc0646cde1736c1e275118acb"
-  },
-  "27": {
-    "number": "27",
-    "image": "optics40-lab/27:r2-f753502b6589",
-    "workdir": "/app",
-    "input_src": "tasks/27/environment/public",
-    "input_dst": "/app/input",
-    "output": "/app/output",
-    "python": "python3",
-    "extra_mounts": [],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "NumPy / SciPy",
-    "files": {
-      "tasks/27/instruction.md": "fe469c459785d4b999fdf056f516c781df2f1037cbbeaa49039ab120459adebf",
-      "tasks/27/environment/public/example_response.json": "a21788f81672cd7d2c058faf604272eaf06df7aafed5082e583d3c3893e5ddc2",
-      "tasks/27/environment/public/interface_contract.json": "673bc6c118c85364a820be4cedba5139070bdf92f81aa8ab3d17c0ad9ee12bfd",
-      "tasks/27/environment/public/material_constants.py": "8406873123eb5a3b1b1a8399bdb446c160a9d30d9ddba3348af02d031f18b63b",
-      "tasks/27/environment/public/SPEC.md": "14c6f08922be8f80a38545f0bb42b7d4bb72498fa53080f24aad3206e3fe7105",
-      "tasks/27/environment/public/spectroscopy_examples/sample_A.json": "599baff3e6b6e53f26d476234b2c70ab4f977bd2d3e80fffa916d41b858e3a0f",
-      "tasks/27/environment/public/spectroscopy_examples/sample_B.json": "7d5f779938230b74a88d9321b3ed8f1277134052e5739025faa289482e4a3adc",
-      "tasks/27/environment/public/spectroscopy_examples/sample_C.json": "88947bac321720dee13eafa447272d9ec3b2f88a5fd7ff3f87121d18ee89e0d0"
-    },
-    "base": "optics40-public/numerics:r2-281d1ed8fea7",
-    "build": "f753502b6589247063facc91a7fcbbc2973cbb46fa3d23f68b3b90b3f912df0e"
-  },
-  "28": {
-    "number": "28",
-    "image": "optics40-lab/28:r2-a3e831b19934",
-    "workdir": "/app/submission",
-    "input_src": "tasks/28/environment/public",
-    "input_dst": "/app/public",
-    "output": "/app/submission",
-    "python": "/opt/em-suite/bin/em-fem-python",
-    "extra_mounts": [],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "NumPy / SciPy",
-    "files": {
-      "tasks/28/environment/public/QUESTION.en.json": "b491cf024c5fd285cdf7311a7184f246908abb6d290564b4cfcd10aad43ef152",
-      "tasks/28/environment/public/README.md": "88fbe69c3ed0edab1b81e72dd9743d6724f365fe2209bd07823a244db8e81d5a",
-      "tasks/28/environment/public/SDK_GUIDE.json": "8cd6535faa3ad6f722947bb16c04bf9cdbba99651bdef4d1a6917eca8ada2b8e",
-      "tasks/28/environment/public/SUBMISSION_GUIDE.json": "9813408b7446b8eab225394ea0a3b1e8afccbfd14e12d9b61f7c8ef29e07ec57",
-      "tasks/28/environment/public/q08_geometry_trusted.py": "2dac2d0bb5ac58a46d2be9021775baa9f3f4bec34a825c6d50b2b096d196f9cf",
-      "tasks/28/environment/public/q08_maxwell_kerr.py": "c3f838e6ec120b6ea935cd97a21e4f0fe4fc42fb98949ee8e35374d8f1c4039b",
-      "tasks/28/environment/public/submission.schema.json": "48966afd208b55b99e3991451686600fe6e3ecc5f43ac83c062a3865f72a249a",
-      "tasks/28/environment/public/tenq_submission_check.py": "f65f33c288e64ffcac85144818a728bd889febee2bcd3d754268045d94a76922",
-      "tasks/28/instruction.md": "efd948c2121e60aa9f2a52a889f70678b79e72c063276cd514befda275a5af06"
-    },
-    "base": "optics40-public/em:r2-145311be6834",
-    "build": "a3e831b1993413258fd38ac343c056ec313d7d5fe73e6e346da86e1088f57568"
-  },
-  "29": {
-    "number": "29",
-    "image": "optics40-lab/29:r2-e3ddd9870b8e",
-    "workdir": "/app/submission",
-    "input_src": "tasks/29/environment/public",
-    "input_dst": "/app/public",
-    "output": "/app/submission",
-    "python": "/opt/em-suite/bin/em-fem-python",
-    "extra_mounts": [],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "NumPy / SciPy",
-    "files": {
-      "tasks/29/instruction.md": "7a54df0921ec0c577e26a6840de86b5bb4dfafab5243931093a47803d485f698",
-      "tasks/29/environment/public/PROTOCOL.md": "4c54096b5163f65eb60e8a186efe7c46cee1101979c532c1eca6aed83c9d7600",
-      "tasks/29/environment/public/submission.schema.json": "3b73ac83b19e17134917b0981d357d562b5ec41f4db330cd93777fefd921031f",
-      "tasks/29/environment/public/tenq_submission_check.py": "f65f33c288e64ffcac85144818a728bd889febee2bcd3d754268045d94a76922"
-    },
-    "base": "optics40-public/em:r2-145311be6834",
-    "build": "e3ddd9870b8ec3af8fc6f4d4252a0175600ced757d6ac10560839b17e392cf88"
-  },
-  "30": {
-    "number": "30",
-    "image": "optics40-lab/30:r2-f081b47809a5",
-    "workdir": "/app",
-    "input_src": "tasks/30/environment/public",
-    "input_dst": "/app/public",
-    "output": "/app/submission",
-    "python": "/opt/em-suite/bin/em-fem-python",
-    "extra_mounts": [],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "NGSolve",
-    "files": {
-      "tasks/30/instruction.md": "9b69150c5b089a6b01e23166325ffb39b0eaddc5dcd34cb07794b4074350c7fb",
-      "tasks/30/environment/public/check_submission.py": "dcd3039eefdae62051e9413da25301516b854617fed8508de47b44cbdf56b8d7",
-      "tasks/30/environment/public/contract.py": "60ac598bb245831184c7b5774a272587f13e7865c4eb476c197a3508982c7cd6",
-      "tasks/30/environment/public/model_contract.json": "d1bc6a95eb0e900cd8b32b0d4b24656c7d2b1e532b3f66b9c2bd52e16bb2328c",
-      "tasks/30/environment/public/model_io.py": "8fbaeeb43a3471e05a87ff864429f651a6720d71b2ca88d52cb6834c719647ec",
-      "tasks/30/environment/public/ngsolve_forward.py": "6258de08ef0b21bd3b6b15ebcaf23cf2b08cfe9e286e14a0023f0f4646fc341e",
-      "tasks/30/environment/public/replay.py": "0260ac113728b1b774569457697731673db7c643660a695e2b36490f799373d1",
-      "tasks/30/environment/public/RUNNING.md": "d2af11c7f8e13c0302f2f8a8eb4564cbca1a99089ed0847d815f2a64b89c4f79",
-      "tasks/30/environment/public/simulate_design.py": "580f0e2978159449a64d4025087a0f7f0f78cd530d52f44f33934e1c94af09ea",
-      "tasks/30/environment/public/spec.json": "367a933633953a91466d12b58eccf4c31447b3f1cfe842a99c5490179a53a50a",
-      "tasks/30/environment/public/validate_submission.py": "536f3a16a779d1639a6e070fce7b24a64cd45de3f99f68d48fe985fce423b31e"
-    },
-    "base": "optics40-public/em:r2-145311be6834",
-    "build": "f081b47809a51e1d4fd01635a3aaf8a950b0d4423db230a538365471493ec6e2"
-  },
-  "31": {
-    "number": "31",
-    "image": "optics40-lab/31:r2-bd3ab6fe57f2",
-    "workdir": "/app",
-    "input_src": "tasks/31/environment/public",
-    "input_dst": "/app/input",
-    "output": "/app/output",
-    "python": "python3",
-    "extra_mounts": [],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "NumPy / SciPy",
-    "files": {
-      "tasks/31/instruction.md": "34b8c37e062688cd9ff23156049ae1c7cd930011bc95811f6d0920d612444230",
-      "tasks/31/environment/public/demo_line.json": "bd6f3c5535f8bff45e3fe2321baad225c768560e1f48be63ab79a1ff3c8918f8",
-      "tasks/31/environment/public/example_input.json": "170c0466ffa4fa7a81efc30886559eeade86e268294b2701edc93bf2acf95c53",
-      "tasks/31/environment/public/example_pulses.json": "132fd072f02ddab561f88f1d871a37b6d8cf68f89d9915c669bfa585c784deb0",
-      "tasks/31/environment/public/example_watch.json": "df118c94769ef284318391e7540038f9690dced573410c5dfed51f80ca68b378",
-      "tasks/31/environment/public/example_write.json": "aaaf33404874f3077aed3816ea5bbda5fdb5ac662f806a4e831ec65b17f844d1",
-      "tasks/31/environment/public/heatline.py": "042830df7e080d9b7c9068169f82810fbe275649fc323b41cc6c82a818e158c0"
-    },
-    "base": "optics40-public/wave:r2-3b26d4359d30",
-    "build": "bd3ab6fe57f284c5095607d47e93a47cd103d6a3374eaf8722a31dae46539103"
-  },
-  "32": {
-    "number": "32",
-    "image": "optics40-lab/32:r2-ec5c97627057",
-    "workdir": "/app",
-    "input_src": "tasks/32/environment/public",
-    "input_dst": "/app/input",
-    "output": "/app/output",
-    "python": "python3",
-    "extra_mounts": [],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "NumPy / SciPy",
-    "files": {
-      "tasks/32/instruction.md": "1fbdac38e51f786daabdf7183dc419c25e12de538675b3d8e0ca0ec095b1e9a5",
-      "tasks/32/environment/public/example_campaign.json": "3a2a85367cecb78415d78de62022effdbfdcce2bf8ceeec7da2b2619dde38036",
-      "tasks/32/environment/public/example_decision.json": "f6a60049f79d66bd5b395b206ba3a45617c46b092772661488ebb913e8af8f88",
-      "tasks/32/environment/public/example_input.json": "a2bdb79b0231430c54d730853b99fd16e5b6ee466d2fd4372c76c9d08938223a",
-      "tasks/32/environment/public/rvtools.py": "ba5f26cf4fde520f55f1cae559bf30ab9c6924e4f5f4ae653ebd5ebe874a0e6b"
-    },
-    "base": "optics40-public/wave:r2-3b26d4359d30",
-    "build": "ec5c976270570fb69a54a64e19c95cb745946d814fe629ec4351a002f3f88e9a"
-  },
-  "33": {
-    "number": "33",
-    "image": "optics40-lab/33:r2-6292ea09ea0b",
-    "workdir": "/app",
-    "input_src": "tasks/33/environment/public",
-    "input_dst": "/app/input",
-    "output": "/app/output",
-    "python": "python3",
-    "extra_mounts": [],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "NumPy / SciPy",
-    "files": {
-      "tasks/33/instruction.md": "48d722dbcbc0ace49b2890d3126ae1a9a10dc863392efdaadd553f69763bd8b7",
-      "tasks/33/environment/public/check.py": "03c432dbab109bd6409569b8c41d16537cfd778054a35e8e40c0b7c4948fdfdf",
-      "tasks/33/environment/public/dispersion.py": "42af4939f61da0cbb683fb0f3e05ad6459629f785028db6b1f06bdfc0953ed08",
-      "tasks/33/environment/public/example_input.json": "d864bd70a4b4d5d2176971e595617f9acc255b742fe13456f8ed845857c61832",
-      "tasks/33/environment/public/scans.csv": "abce7733914c18a63dd5e69620c3862737397daebc4dafb2111c7dd58d4cd13c",
-      "tasks/33/environment/public/witness.csv": "24a2fe280fec7eae7d1f6726e69084db5bf08eae721d8a80c16da28efab28dce"
-    },
-    "base": "optics40-public/wave:r2-3b26d4359d30",
-    "build": "6292ea09ea0bb8a53a0831b94ecccaee26bcf4fd1080d103b2fbd37abd431d78"
-  },
-  "34": {
-    "number": "34",
-    "image": "optics40-lab/34:r2-acb2785db70f",
-    "workdir": "/app/submission",
-    "input_src": "tasks/34/environment/public",
-    "input_dst": "/app/public",
-    "output": "/app/submission",
-    "python": "/usr/bin/python3",
-    "extra_mounts": [],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "Meep",
-    "files": {
-      "tasks/34/instruction.md": "1bd17683a2ae52a2fc9f3eb3dbdaccec4eea93d0477f27387b93bbcae12a927c",
-      "tasks/34/environment/public/README.md": "7973f73ccfbd4eb351d1dc8ac00b3a192b5b3dd0854a63963d63767eb4a99030"
-    },
-    "base": "optics40-public/em:r2-145311be6834",
-    "build": "acb2785db70fd1b9ced8b466bf47903d33ee8e7cd0e8990153554ca0c1f3d60e"
-  },
-  "35": {
-    "number": "35",
-    "image": "optics40-lab/35:r2-a9e93ea713bd",
-    "workdir": "/app/submission",
-    "input_src": "tasks/35/environment/public",
     "input_dst": "/app/public",
     "output": "/app/submission",
     "python": "/opt/q14/bin/python3",
@@ -789,53 +384,88 @@
     "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "Optiland / RayOptics",
     "files": {
-      "tasks/35/instruction.md": "7a29c278f84c10ef9aa475f4c5b174d3c793cefbff9928f6e9884bd06088742d",
-      "tasks/35/environment/public/README.md": "7973f73ccfbd4eb351d1dc8ac00b3a192b5b3dd0854a63963d63767eb4a99030"
+      "tasks/17/instruction.md": "938f1898e139a9e8794a49e3e473b0b15917789b21787748f58b035bda7855ec",
+      "tasks/17/environment/public/README.md": "7973f73ccfbd4eb351d1dc8ac00b3a192b5b3dd0854a63963d63767eb4a99030"
     },
     "base": "optics40-public/lens:r2-a9a456795281",
     "build": "a9e93ea713bd5b590540b0daedfb0c6246a8972f3c87f7d738756ee823422741"
   },
-  "36": {
-    "number": "36",
-    "image": "optics40-lab/36:r2-cb0089dfe013",
+  "18": {
+    "number": "18",
+    "image": "optics40-lab/18:r2-a28b6059fdee",
+    "workdir": "/app",
+    "input_src": "tasks/18/environment/public",
+    "input_dst": "/app/input",
+    "output": "/app/output",
+    "python": "python3",
+    "extra_mounts": [
+      {
+        "src": "tasks/18/environment/public/optics_math.py",
+        "dst": "/usr/local/lib/python3.12/site-packages/optics_math.py"
+      },
+      {
+        "src": "tasks/18/environment/public/collection_tools.py",
+        "dst": "/usr/local/lib/python3.12/site-packages/collection_tools.py"
+      }
+    ],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "NumPy / SciPy",
+    "files": {
+      "tasks/18/instruction.md": "0395e6b63232a771ca4611a39fabc43fc6e5233fe6ea3a97cd3e54a57c0a55b4",
+      "tasks/18/environment/public/collection_tools.py": "46f296d6af31d865c19c1cb7524bf4750694364faf2f661bc59592f758350835",
+      "tasks/18/environment/public/optics_math.py": "68fad43aeb2443648f3a09f2c6570c2b3e9f249bd169074b4420e99bbd5eaf27",
+      "tasks/18/environment/public/SPEC.md": "84b61c7d0a95d6b9956c1840b97ea6e04788333c3b6e81133aeca9b903f4cfe1",
+      "tasks/18/environment/public/stage_schema.json": "55f71dc308a75436f499ef7256fa8dfbce4fdbc428b95cfbea886eb219ee2aef"
+    },
+    "base": "optics40-public/numerics:r2-281d1ed8fea7",
+    "build": "a28b6059fdeeaa3659126ad1e96662d54921a4ddee539e1e0ac5dc3529404986"
+  },
+  "19": {
+    "number": "19",
+    "image": "optics40-lab/19:r2-8f6e9551a1cd",
     "workdir": "/app/submission",
-    "input_src": "tasks/36/environment/public",
+    "input_src": "tasks/19/environment/public",
     "input_dst": "/app/public",
     "output": "/app/submission",
-    "python": "/opt/em-suite/fem/bin/python3",
+    "python": "/opt/em-suite/bin/em-fem-python",
     "extra_mounts": [],
     "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "NGSolve",
+    "tools": "S4",
     "files": {
-      "tasks/36/instruction.md": "ea447ee5f1e505aba537a5da62022b13976ce8608f081229cbf37d4dcc81e42c",
-      "tasks/36/environment/public/bench.npz": "ed39fe64c8e68327b63a339a75f3ff1513d6be713e6a49e5293b20ed16e017f0"
+      "tasks/19/instruction.md": "da6f560a200c76dcd01652dca57d76ea35ef6809e7a7c62799c76dcd82dc58d0",
+      "tasks/19/environment/public/raw_s4.py": "6a946e62b8f790bc980f56e74ce55798ddd8f9f215100afc78af431b81f6fb05",
+      "tasks/19/environment/public/shape_check.py": "7da9136b2ac1e1791709425de743637be40665c3737cb4065d93b71d229956df",
+      "tasks/19/environment/public/simulate_design.py": "eae07912d57f104e6ebd7a028a398836abf84f501e712fd2539973495a1164d7"
     },
     "base": "optics40-public/em:r2-145311be6834",
-    "build": "cb0089dfe0131df4a51a7aa472fefea22a4da304746182db6f09ce356d875bba"
+    "build": "8f6e9551a1cd4a8e1d451125b5f3ce9e98ee1c01ca007920e5e5e16f60d7470d"
   },
-  "37": {
-    "number": "37",
-    "image": "optics40-lab/37:r2-96535825d772",
-    "workdir": "/app/submission",
-    "input_src": "tasks/37/environment/public",
-    "input_dst": "/app/public",
-    "output": "/app/submission",
-    "python": "/opt/em-suite/fem/bin/python3",
+  "20": {
+    "number": "20",
+    "image": "optics40-lab/20:r2-ec5c97627057",
+    "workdir": "/app",
+    "input_src": "tasks/20/environment/public",
+    "input_dst": "/app/input",
+    "output": "/app/output",
+    "python": "python3",
     "extra_mounts": [],
     "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "NGSolve",
+    "tools": "NumPy / SciPy",
     "files": {
-      "tasks/37/instruction.md": "16d71fe25a2bf15c5ab111efa9d83b30fcb842c2f0d97d5f3dbd10fa89911106",
-      "tasks/37/environment/public/README.md": "7973f73ccfbd4eb351d1dc8ac00b3a192b5b3dd0854a63963d63767eb4a99030"
+      "tasks/20/instruction.md": "4bd9c01ed970d85af5464b689bfc941306e9c068a41e4c672e8a3a503a881788",
+      "tasks/20/environment/public/example_campaign.json": "3a2a85367cecb78415d78de62022effdbfdcce2bf8ceeec7da2b2619dde38036",
+      "tasks/20/environment/public/example_decision.json": "f6a60049f79d66bd5b395b206ba3a45617c46b092772661488ebb913e8af8f88",
+      "tasks/20/environment/public/example_input.json": "a2bdb79b0231430c54d730853b99fd16e5b6ee466d2fd4372c76c9d08938223a",
+      "tasks/20/environment/public/rvtools.py": "ba5f26cf4fde520f55f1cae559bf30ab9c6924e4f5f4ae653ebd5ebe874a0e6b"
     },
-    "base": "optics40-public/em:r2-145311be6834",
-    "build": "96535825d772414c06e872e71130fdc02a81e721ddc174f8e371f3866d9c6f01"
+    "base": "optics40-public/wave:r2-3b26d4359d30",
+    "build": "ec5c976270570fb69a54a64e19c95cb745946d814fe629ec4351a002f3f88e9a"
   },
-  "38": {
-    "number": "38",
-    "image": "optics40-lab/38:r2-67aa758f810c",
+  "21": {
+    "number": "21",
+    "image": "optics40-lab/21:r2-89e85b8a0704",
     "workdir": "/app/submission",
-    "input_src": "tasks/38/environment/public",
+    "input_src": "tasks/21/environment/public",
     "input_dst": "/app/public",
     "output": "/app/submission",
     "python": "/opt/em-suite/fem/bin/python3",
@@ -843,35 +473,143 @@
     "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NGSolve",
     "files": {
-      "tasks/38/instruction.md": "8ecd6067377702c19a06001c38fdf63b8f2e21061376157e89d8c02144923478",
-      "tasks/38/environment/public/README.md": "7973f73ccfbd4eb351d1dc8ac00b3a192b5b3dd0854a63963d63767eb4a99030"
-    },
-    "base": "optics40-public/em:r2-145311be6834",
-    "build": "67aa758f810c013315ba49ec3f3c7f6849ab6c3ed467cfc066685e1ed14578e8"
-  },
-  "39": {
-    "number": "39",
-    "image": "optics40-lab/39:r2-89e85b8a0704",
-    "workdir": "/app/submission",
-    "input_src": "tasks/39/environment/public",
-    "input_dst": "/app/public",
-    "output": "/app/submission",
-    "python": "/opt/em-suite/fem/bin/python3",
-    "extra_mounts": [],
-    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
-    "tools": "NGSolve",
-    "files": {
-      "tasks/39/instruction.md": "c4c4e43c8eb64db5e1d7ce8c91bfb4ecb6358e2c7a9b5654ac206dcca5592b6f",
-      "tasks/39/environment/public/bench.npz": "3c260375be4aed81646ac09cd174d1a655b57e8a03a5b1a9afbd5ef2641f855f"
+      "tasks/21/instruction.md": "09a865983f6e6a49b662cf330df0c786e58ad420b4a46fafcdb69f787cef429e",
+      "tasks/21/environment/public/bench.npz": "3c260375be4aed81646ac09cd174d1a655b57e8a03a5b1a9afbd5ef2641f855f"
     },
     "base": "optics40-public/em:r2-145311be6834",
     "build": "89e85b8a0704255d93237872641b160ffa1b401f7f51ccae2dc5db44197d13c5"
   },
-  "40": {
-    "number": "40",
-    "image": "optics40-lab/40:r2-6a739d8c2984",
+  "22": {
+    "number": "22",
+    "image": "optics40-lab/22:r2-c2c57fc7f5a8",
+    "workdir": "/app",
+    "input_src": "tasks/22/environment/public",
+    "input_dst": "/app/public",
+    "output": "/app/submission",
+    "python": "/opt/em-suite/bin/em-fdtd-python",
+    "extra_mounts": [],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "Meep / NGSolve",
+    "files": {
+      "tasks/22/instruction.md": "3e69ddccec609db0bf29e908e08fc927c6f592c5af3da4c865390dff511d6a55",
+      "tasks/22/environment/public/format.py": "9ee66a81d849031c8536b7a173c25357b6b4bad919d5e987f3da2143b67dc73d",
+      "tasks/22/environment/public/open_field.py": "37cea91c2857f9df4a4acca62948dd42911eda72ecefbd10784f18c2e088b910",
+      "tasks/22/environment/public/periodic_field.py": "ba0922bd2d3cfe958c01b9f3af09617613aab5db173f387b2bf67276d6f3b212",
+      "tasks/22/environment/public/simulate.py": "71d4b5e679f15939efb050b865ec83e743331a708b0f48252d3ca6b2eb2fdad2",
+      "tasks/22/environment/public/study.py": "b4da705071d9ca3190c164ed1f131eb88613ccaf5bf36944bea55fa9b7f25ae9"
+    },
+    "base": "optics40-public/em:r2-145311be6834",
+    "build": "c2c57fc7f5a881dedc5b4a9d25fb7e661c6c02cebffb285908e3f515ac442b88"
+  },
+  "23": {
+    "number": "23",
+    "image": "optics40-lab/23:r2-69f79f81f986",
+    "workdir": "/app",
+    "input_src": "tasks/23/environment/public",
+    "input_dst": "/app/public",
+    "output": "/app/submission",
+    "python": "/opt/em-suite/bin/em-fem-python",
+    "extra_mounts": [],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "NumPy / SciPy",
+    "files": {
+      "tasks/23/instruction.md": "bd493cc69d52e76bc0728bf670144c29944afbed53f0c6f5010d7bdec98619a3",
+      "tasks/23/environment/public/check_submission.py": "9deda609833f04f273df5d50a932e6d6a8dd30d325d2a805659351ac116e5882",
+      "tasks/23/environment/public/protocol.json": "e7c95ba617864f43a4c836b0b62b18dd3e699ee57898677df2583fbaf403e19c"
+    },
+    "base": "optics40-public/em:r2-145311be6834",
+    "build": "69f79f81f986b5da88d5ee314d0fed86803baefb64b4bfac14788496db5b48a5"
+  },
+  "24": {
+    "number": "24",
+    "image": "optics40-lab/24:r2-d05afd38321e",
+    "workdir": "/app",
+    "input_src": "tasks/24/environment/public",
+    "input_dst": "/app/public",
+    "output": "/app/submission",
+    "python": "/opt/em-suite/bin/em-fem-python",
+    "extra_mounts": [],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "NumPy / SciPy",
+    "files": {
+      "tasks/24/instruction.md": "798e2ba9c4f875647ac61bec3c65c41caec50720be5bbd339555e9633d4cceb9",
+      "tasks/24/environment/public/calibration_iq.npz": "1eb65b91266caada3d633b82e4a60cbdcb83b4c6f1a759c5c97c5aaf65f808a1",
+      "tasks/24/environment/public/calibration_one_side_iq.npz": "01d8f5dc8d228302e011b37de9f52834740b8f20f0e1b3253656ddfdc6e0073f",
+      "tasks/24/environment/public/calibration_truth.json": "9524ba5d64832a1e15c3067c351273540afc7f26370ba38c2f434502db2349e4",
+      "tasks/24/environment/public/check_submission.py": "79612c4530510a86948253ffcfa50f9e16844164a111a2fcefccda97527e9c97",
+      "tasks/24/environment/public/protocol.json": "7470c71c47dffd1dab173be99da9e70d4d7dcaccb0e6134998990f6893950adc"
+    },
+    "base": "optics40-public/em:r2-145311be6834",
+    "build": "d05afd38321e3f357ab0a98c20b1162ca50f5599933534bd81f0c7876c5c0188"
+  },
+  "25": {
+    "number": "25",
+    "image": "optics40-lab/25:r2-dff0d066441a",
+    "workdir": "/app",
+    "input_src": "tasks/25/environment/public",
+    "input_dst": "/app/public",
+    "output": "/app/submission",
+    "python": "/opt/em-suite/bin/em-fem-python",
+    "extra_mounts": [],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "NGSolve",
+    "files": {
+      "tasks/25/instruction.md": "07e7ce3664ea7d68f1e0a4d7bdbf3c9cf5017ee6832477270c2c72962f17e268",
+      "tasks/25/environment/public/ACCEPTANCE.json": "187c3e4219a8b3e29833731ff0114d400fc3b9c753e73d7daf94bbdf3b808ad8",
+      "tasks/25/environment/public/check_submission.sh": "4f929073913a92aeb41a44138c1ad4dec011dbf4d6847f97cb7075163ed4a33f",
+      "tasks/25/environment/public/cross_sections.py": "0be3aea218dd4f8317c391e88eacfa36f5b9c6609eb1dd7a52cf1e4f7cfead34",
+      "tasks/25/environment/public/file_format.py": "8647d77f9f9cea3cf33236b17b7bd893e74c2fda99d2ebb798ac23d4bcfca6e9",
+      "tasks/25/environment/public/lantern_geometry.py": "fff3e6e3321a50e571c96210d903830234592c27b126f0b8b292949f4470d5b4",
+      "tasks/25/environment/public/simulate.py": "148e0d1710cd475e10bfa0fe4cfdbde04bec432cfdb1ded3360a7e142f47dc96",
+      "tasks/25/environment/public/simulate.sh": "205bb16e17cc1523baf7665eb88981b7f22c81c21da2fc46c67de072bd13afde"
+    },
+    "base": "optics40-public/em:r2-145311be6834",
+    "build": "dff0d066441a4ba7d3865d544a5879789f772b353f90de111ad7875f0bc29f0a"
+  },
+  "26": {
+    "number": "26",
+    "image": "optics40-lab/26:r2-43b506dccef3",
+    "workdir": "/app",
+    "input_src": "tasks/26/environment/public",
+    "input_dst": "/app/public",
+    "output": "/app/submission",
+    "python": "/opt/em-suite/bin/em-fem-python",
+    "extra_mounts": [],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "NumPy / SciPy",
+    "files": {
+      "tasks/26/instruction.md": "22a08f7b47f045771383314870b40056989953899e4116489078b550443b7e14",
+      "tasks/26/environment/public/CONVENTIONS.md": "26fb2512702591b6e868dfd153fe1f3300eab4f53c38c9ee3c23b5c9875b5370",
+      "tasks/26/environment/public/link_spec.json": "28ca78f0a3f50d8aedd78774cebdf32cf408801dcf449994102c331862599498",
+      "tasks/26/environment/public/random_inputs.py": "c1d0aa00cb7fbd332ac45041286d74daee12f835276bea5250af0dd79da908cf",
+      "tasks/26/environment/public/validate.py": "858725407e8499c60482e4d6f9ef74693d346e9d5a15c4fb128a98e58c454ea4"
+    },
+    "base": "optics40-public/em:r2-145311be6834",
+    "build": "43b506dccef3a4434818f236a764da56d1045ab7d851254207485fe9f2b8635f"
+  },
+  "27": {
+    "number": "27",
+    "image": "optics40-lab/27:r2-acb2785db70f",
     "workdir": "/app/submission",
-    "input_src": "tasks/40/environment/public",
+    "input_src": "tasks/27/environment/public",
+    "input_dst": "/app/public",
+    "output": "/app/submission",
+    "python": "/usr/bin/python3",
+    "extra_mounts": [],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "Meep",
+    "files": {
+      "tasks/27/instruction.md": "5d9905c320de1123813f392f060a0f04c84595a9c4920b49cc80ee03e5879211",
+      "tasks/27/environment/public/README.md": "7973f73ccfbd4eb351d1dc8ac00b3a192b5b3dd0854a63963d63767eb4a99030"
+    },
+    "base": "optics40-public/em:r2-145311be6834",
+    "build": "acb2785db70fd1b9ced8b466bf47903d33ee8e7cd0e8990153554ca0c1f3d60e"
+  },
+  "28": {
+    "number": "28",
+    "image": "optics40-lab/28:r2-cb0089dfe013",
+    "workdir": "/app/submission",
+    "input_src": "tasks/28/environment/public",
     "input_dst": "/app/public",
     "output": "/app/submission",
     "python": "/opt/em-suite/fem/bin/python3",
@@ -879,10 +617,272 @@
     "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
     "tools": "NGSolve",
     "files": {
-      "tasks/40/instruction.md": "c571cc13e73a79e91366e0b4ed99bbbd74f3e5d478eb4ef83be22e970056b12d",
-      "tasks/40/environment/public/README.md": "7973f73ccfbd4eb351d1dc8ac00b3a192b5b3dd0854a63963d63767eb4a99030"
+      "tasks/28/instruction.md": "9dae49105737b1be514f239fed4dcc3a4a449b646a0b0f1c05fda0806c304cfa",
+      "tasks/28/environment/public/bench.npz": "ed39fe64c8e68327b63a339a75f3ff1513d6be713e6a49e5293b20ed16e017f0"
     },
     "base": "optics40-public/em:r2-145311be6834",
-    "build": "6a739d8c2984043fa9ad9c7074f8395096a99f994878fe0bc0468971afe03f5c"
+    "build": "cb0089dfe0131df4a51a7aa472fefea22a4da304746182db6f09ce356d875bba"
+  },
+  "29": {
+    "number": "29",
+    "image": "optics40-lab/29:r2-d1871c633f2f",
+    "workdir": "/app",
+    "input_src": "tasks/29/environment/public",
+    "input_dst": "/app/public",
+    "output": "/app/submission",
+    "python": "/opt/em-suite/bin/em-fdtd-python",
+    "extra_mounts": [],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "Meep",
+    "files": {
+      "tasks/29/instruction.md": "d56a88a88ac60b1e3f58861a77ea788e32bd3b51488926c6aadb3800249db3b5",
+      "tasks/29/environment/public/pole_assignment.py": "061b672d6ac209e60cdfeea825298c171eaa7258d7b74fee3c481a0be99bb9b1",
+      "tasks/29/environment/public/ridge_calibration.py": "77b185732c0a1a0899e1cf698d3f13a7b7fc8d4e61af633d76845b752c6b552d",
+      "tasks/29/environment/public/simulate.py": "5134e6a3372d8316c0ec6395b332fdb2e78e9a2f81100ffaede8b8299daf8224",
+      "tasks/29/environment/public/validate.py": "163d1304cb874a1963c78ac04b49048961f472a8c7ca71412e67f1446fcd3efe"
+    },
+    "base": "optics40-public/em:r2-145311be6834",
+    "build": "d1871c633f2f1ad03d723b4df3fa92ea390aeccf59659210970b9b45288b3a94"
+  },
+  "30": {
+    "number": "30",
+    "image": "optics40-lab/30:r2-3894b15a4038",
+    "workdir": "/app",
+    "input_src": "tasks/30/environment/public",
+    "input_dst": "/app/public",
+    "output": "/app/submission",
+    "python": "/opt/em-suite/bin/em-fdtd-python",
+    "extra_mounts": [],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "Meep / g++",
+    "files": {
+      "tasks/30/instruction.md": "fa9c5bfc6d334c89595a3f198ef8e5a841a90b11c6a798c843121e27add01bc5",
+      "tasks/30/environment/public/ACCEPTANCE.json": "1401eb19834c831b3e857d189e4f4bc9c1b404516b29afc09de164f389f9e9c5",
+      "tasks/30/environment/public/coupler_ports.py": "2ced5bc163e19e0a0282888ff422f898636820f51a7ee0ee4cbf9f75ae504e89",
+      "tasks/30/environment/public/coupler_ports_long_r1.py": "ae7ce46b3daf6dd181ef6573045344637d2175db77f3531819c3c9a4c5d8cb93",
+      "tasks/30/environment/public/new10_physics.py": "b1f2f1cd2d3698dce0fc8602db492a6b5d974cf2a218eae7e506f5af9afaeb00",
+      "tasks/30/environment/public/simulate.py": "d71fb1008a1b23861c10028b4619cf8980e2034873dddebe3c1a5be2b214bbe0",
+      "tasks/30/environment/public/validate.py": "9313e6fc222f4c25a57f6d5c8516eaed0ecbacd81690660bdda16809081c9396"
+    },
+    "base": "optics40-public/em:r2-145311be6834",
+    "build": "3894b15a40386e720bf2535b1c123abfa0e0ae7a87fdeb4291513935d0b2bfdc"
+  },
+  "31": {
+    "number": "31",
+    "image": "optics40-lab/31:r2-216a77865c51",
+    "workdir": "/app",
+    "input_src": "tasks/31/environment/public",
+    "input_dst": "/app/public",
+    "output": "/app/submission",
+    "python": "/opt/em-suite/bin/em-fdtd-python",
+    "extra_mounts": [],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "Meep",
+    "files": {
+      "tasks/31/instruction.md": "f853c304f03ad1087c3445543f2f44d84ce607c8230712ab4e1deb5cb19bd72a",
+      "tasks/31/environment/public/cold_measure.py": "eb6762c12cf48b74e3ae609fac45feeaf21428819ed8471ccee8f1b80fbd1677",
+      "tasks/31/environment/public/simulate.py": "ed570ed8e325d60979d234aa059d6e3c12cac973492ed65628527d6f2ff7faa5",
+      "tasks/31/environment/public/SUBMISSION.md": "6f61c439cb07c5c2f7a68b1ea88b9510e97d2bfbbabf16978cdfe3ce278cd98f",
+      "tasks/31/environment/public/validate.py": "26e5299aafc0105281bb892d6ea12ed4344a18942fda59d59c4d46b077f28f87"
+    },
+    "base": "optics40-public/em:r2-145311be6834",
+    "build": "216a77865c51c0734a01995a752924f057335f163f757d2d266bf73763f9e0d4"
+  },
+  "32": {
+    "number": "32",
+    "image": "optics40-lab/32:r2-323be32e8186",
+    "workdir": "/app",
+    "input_src": "tasks/32/environment/public",
+    "input_dst": "/app/public",
+    "output": "/app/submission",
+    "python": "/opt/em-suite/bin/em-fem-python",
+    "extra_mounts": [],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "Maxwell–Bloch",
+    "files": {
+      "tasks/32/instruction.md": "86d5842d840893cac987bea0b1d0a6b76afd482be535e568db7d7a350a12030d",
+      "tasks/32/environment/public/maxwell_bloch.cpp": "ee0f5cc0082b139f8b199e584757985c9bbf5a190b42af49aad084aeeb3b2114",
+      "tasks/32/environment/public/protocol.json": "7a1e8b68713400af4dab875e2f76f185422011d76ab68042ad72c7cdb5fc8fb4",
+      "tasks/32/environment/public/simulate_design.py": "cb49e541dac9d1b88f9a95f07a36ece7992a3234764e47cd02a7fbd0a816a6ef",
+      "tasks/32/environment/public/validate.py": "e52906513d49c51675d35b65fd3f6129cef7f05d2ed031e5947590f82a02cbcc"
+    },
+    "base": "optics40-public/em:r2-145311be6834",
+    "build": "323be32e81868509ea9da64357a4a79aad6ed4697917b7296143f9e42bca0cf1"
+  },
+  "33": {
+    "number": "33",
+    "image": "optics40-lab/33:r2-accd8840d94b",
+    "workdir": "/app",
+    "input_src": "tasks/33/environment/public",
+    "input_dst": "/app/public",
+    "output": "/app/submission",
+    "python": "/opt/em-suite/bin/em-fem-python",
+    "extra_mounts": [],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "Maxwell–Bloch",
+    "files": {
+      "tasks/33/instruction.md": "2e95ac041b4f5c9f8849978998f732950d493768cad49cb8d2b75a55e80c6806",
+      "tasks/33/environment/public/maxwell_bloch.cpp": "ee0f5cc0082b139f8b199e584757985c9bbf5a190b42af49aad084aeeb3b2114",
+      "tasks/33/environment/public/protocol.json": "61244e745f8eab8156677132426b5f6cd7340b6dda9d62d2b2cb09a198331b67",
+      "tasks/33/environment/public/simulate_design.py": "e483d707a64f2ee6c0c9ee5e300f608b582736f04c025b4a959fbd6f75ba36a5",
+      "tasks/33/environment/public/validate.py": "6140903cfdf3f0b60255e0d72d68609ab0f2b68eb71fe62f609697dcd2e92a80"
+    },
+    "base": "optics40-public/em:r2-145311be6834",
+    "build": "accd8840d94b9532247b82b4d27ed94c3aa7d229ae9e3daa268ac38c277266f7"
+  },
+  "34": {
+    "number": "34",
+    "image": "optics40-lab/34:r2-ce60cf73ee60",
+    "workdir": "/app",
+    "input_src": "tasks/34/environment/public",
+    "input_dst": "/app/input",
+    "output": "/app/output",
+    "python": "python3",
+    "extra_mounts": [],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "NumPy / SciPy",
+    "files": {
+      "tasks/34/instruction.md": "8d1ced01ce9f13168191ecc78a500aa12261192c6a9a60ee74abeaf8c51c8239",
+      "tasks/34/environment/public/SPEC.md": "fa5b02f8ec588bdf83d36bef8d66776a480612bd3d4368365b94db86389afb47"
+    },
+    "base": "optics40-public/numerics:r2-281d1ed8fea7",
+    "build": "ce60cf73ee6004dbfc2dec4db6569fc2a140d1bcc0646cde1736c1e275118acb"
+  },
+  "35": {
+    "number": "35",
+    "image": "optics40-lab/35:r2-67aa758f810c",
+    "workdir": "/app/submission",
+    "input_src": "tasks/35/environment/public",
+    "input_dst": "/app/public",
+    "output": "/app/submission",
+    "python": "/opt/em-suite/fem/bin/python3",
+    "extra_mounts": [],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "NGSolve",
+    "files": {
+      "tasks/35/instruction.md": "f9b553ea355d0d3e3169f662aa3af3dd807a94c5d989c238a9b21756f5282631",
+      "tasks/35/environment/public/README.md": "7973f73ccfbd4eb351d1dc8ac00b3a192b5b3dd0854a63963d63767eb4a99030"
+    },
+    "base": "optics40-public/em:r2-145311be6834",
+    "build": "67aa758f810c013315ba49ec3f3c7f6849ab6c3ed467cfc066685e1ed14578e8"
+  },
+  "36": {
+    "number": "36",
+    "image": "optics40-lab/36:r2-9e12a9eb50cd",
+    "workdir": "/app",
+    "input_src": "tasks/36/environment/public",
+    "input_dst": "/app/input",
+    "output": "/app/output",
+    "python": "python3",
+    "extra_mounts": [],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "NumPy / SciPy",
+    "files": {
+      "tasks/36/instruction.md": "1d09178dac6ba11014be328059808c2cd9f1179dd58d83d328cf857e23fdce58",
+      "tasks/36/environment/public/example_response.json": "a21788f81672cd7d2c058faf604272eaf06df7aafed5082e583d3c3893e5ddc2",
+      "tasks/36/environment/public/interface_contract.json": "673bc6c118c85364a820be4cedba5139070bdf92f81aa8ab3d17c0ad9ee12bfd",
+      "tasks/36/environment/public/material_constants.py": "8406873123eb5a3b1b1a8399bdb446c160a9d30d9ddba3348af02d031f18b63b",
+      "tasks/36/environment/public/SPEC.md": "59e60c970beb03e459f9c7f7f0584c69edf480bbd62a04f5d432a1f9b90fe13b",
+      "tasks/36/environment/public/spectroscopy_examples/sample_A.json": "599baff3e6b6e53f26d476234b2c70ab4f977bd2d3e80fffa916d41b858e3a0f",
+      "tasks/36/environment/public/spectroscopy_examples/sample_B.json": "7d5f779938230b74a88d9321b3ed8f1277134052e5739025faa289482e4a3adc",
+      "tasks/36/environment/public/spectroscopy_examples/sample_C.json": "88947bac321720dee13eafa447272d9ec3b2f88a5fd7ff3f87121d18ee89e0d0"
+    },
+    "base": "optics40-public/numerics:r2-281d1ed8fea7",
+    "build": "9e12a9eb50cd4df1c2f45f443f808bd5da68f460d77ec47889c5726cc7fd94f5"
+  },
+  "37": {
+    "number": "37",
+    "image": "optics40-lab/37:r2-a3e831b19934",
+    "workdir": "/app/submission",
+    "input_src": "tasks/37/environment/public",
+    "input_dst": "/app/public",
+    "output": "/app/submission",
+    "python": "/opt/em-suite/bin/em-fem-python",
+    "extra_mounts": [],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "NumPy / SciPy",
+    "files": {
+      "tasks/37/environment/public/QUESTION.en.json": "b491cf024c5fd285cdf7311a7184f246908abb6d290564b4cfcd10aad43ef152",
+      "tasks/37/environment/public/README.md": "88fbe69c3ed0edab1b81e72dd9743d6724f365fe2209bd07823a244db8e81d5a",
+      "tasks/37/environment/public/SDK_GUIDE.json": "8cd6535faa3ad6f722947bb16c04bf9cdbba99651bdef4d1a6917eca8ada2b8e",
+      "tasks/37/environment/public/SUBMISSION_GUIDE.json": "9813408b7446b8eab225394ea0a3b1e8afccbfd14e12d9b61f7c8ef29e07ec57",
+      "tasks/37/environment/public/q08_geometry_trusted.py": "2dac2d0bb5ac58a46d2be9021775baa9f3f4bec34a825c6d50b2b096d196f9cf",
+      "tasks/37/environment/public/q08_maxwell_kerr.py": "c3f838e6ec120b6ea935cd97a21e4f0fe4fc42fb98949ee8e35374d8f1c4039b",
+      "tasks/37/environment/public/submission.schema.json": "48966afd208b55b99e3991451686600fe6e3ecc5f43ac83c062a3865f72a249a",
+      "tasks/37/environment/public/tenq_submission_check.py": "f65f33c288e64ffcac85144818a728bd889febee2bcd3d754268045d94a76922",
+      "tasks/37/instruction.md": "9e704b90a0c71583b2611dcfb2c4501b2f7305b503ab13cf218d5edc6e3095d0"
+    },
+    "base": "optics40-public/em:r2-145311be6834",
+    "build": "a3e831b1993413258fd38ac343c056ec313d7d5fe73e6e346da86e1088f57568"
+  },
+  "38": {
+    "number": "38",
+    "image": "optics40-lab/38:r2-ebd9b8df3036",
+    "workdir": "/app/submission",
+    "input_src": "tasks/38/environment/public",
+    "input_dst": "/app/public",
+    "output": "/app/submission",
+    "python": "/opt/em-suite/bin/em-fem-python",
+    "extra_mounts": [],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "NumPy / SciPy",
+    "files": {
+      "tasks/38/instruction.md": "a15e67f166ebc62c29899b973feada0689968d6dc4ed13573ba43dd0ddc78450",
+      "tasks/38/environment/public/PROTOCOL.md": "8f905b7bb592effc1267c0fbcf67e331e99b7a729c57f161dad5f86afd27dcd7",
+      "tasks/38/environment/public/submission.schema.json": "3b73ac83b19e17134917b0981d357d562b5ec41f4db330cd93777fefd921031f",
+      "tasks/38/environment/public/tenq_submission_check.py": "f65f33c288e64ffcac85144818a728bd889febee2bcd3d754268045d94a76922"
+    },
+    "base": "optics40-public/em:r2-145311be6834",
+    "build": "ebd9b8df303608df9a4b254070b72a49cedd5eec3072c9b6bd670da435095aa5"
+  },
+  "39": {
+    "number": "39",
+    "image": "optics40-lab/39:r2-e514c16c44b1",
+    "workdir": "/app",
+    "input_src": "tasks/39/environment/public",
+    "input_dst": "/app/public",
+    "output": "/app/submission",
+    "python": "/opt/em-suite/bin/em-fem-python",
+    "extra_mounts": [],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "NGSolve",
+    "files": {
+      "tasks/39/instruction.md": "a9c044d25db847cc408d40f32b7cf37315eacd669c580befc41f4de7171087a2",
+      "tasks/39/environment/public/check_submission.py": "dcd3039eefdae62051e9413da25301516b854617fed8508de47b44cbdf56b8d7",
+      "tasks/39/environment/public/contract.py": "60ac598bb245831184c7b5774a272587f13e7865c4eb476c197a3508982c7cd6",
+      "tasks/39/environment/public/model_contract.json": "d1bc6a95eb0e900cd8b32b0d4b24656c7d2b1e532b3f66b9c2bd52e16bb2328c",
+      "tasks/39/environment/public/model_io.py": "8fbaeeb43a3471e05a87ff864429f651a6720d71b2ca88d52cb6834c719647ec",
+      "tasks/39/environment/public/ngsolve_forward.py": "6258de08ef0b21bd3b6b15ebcaf23cf2b08cfe9e286e14a0023f0f4646fc341e",
+      "tasks/39/environment/public/replay.py": "0260ac113728b1b774569457697731673db7c643660a695e2b36490f799373d1",
+      "tasks/39/environment/public/RUNNING.md": "43eda0760e667cf391309562d08ff94c8a7b85e126a7402f678fa14ac1c4476c",
+      "tasks/39/environment/public/simulate_design.py": "580f0e2978159449a64d4025087a0f7f0f78cd530d52f44f33934e1c94af09ea",
+      "tasks/39/environment/public/spec.json": "367a933633953a91466d12b58eccf4c31447b3f1cfe842a99c5490179a53a50a",
+      "tasks/39/environment/public/validate_submission.py": "536f3a16a779d1639a6e070fce7b24a64cd45de3f99f68d48fe985fce423b31e"
+    },
+    "base": "optics40-public/em:r2-145311be6834",
+    "build": "e514c16c44b11a85147581022cf6f463a1801fdbdb9df1de293ed4a23481d51b"
+  },
+  "40": {
+    "number": "40",
+    "image": "optics40-lab/40:r2-bd3ab6fe57f2",
+    "workdir": "/app",
+    "input_src": "tasks/40/environment/public",
+    "input_dst": "/app/input",
+    "output": "/app/output",
+    "python": "python3",
+    "extra_mounts": [],
+    "notes": "At hand-in, Harbor checks only the submitted files. Use grade.py to run the original verifier separately.",
+    "tools": "NumPy / SciPy",
+    "files": {
+      "tasks/40/instruction.md": "0881ba74a649b3bf3d0a19188c444230fb63b862f9c40e71f328e78b71f726f0",
+      "tasks/40/environment/public/demo_line.json": "bd6f3c5535f8bff45e3fe2321baad225c768560e1f48be63ab79a1ff3c8918f8",
+      "tasks/40/environment/public/example_input.json": "170c0466ffa4fa7a81efc30886559eeade86e268294b2701edc93bf2acf95c53",
+      "tasks/40/environment/public/example_pulses.json": "132fd072f02ddab561f88f1d871a37b6d8cf68f89d9915c669bfa585c784deb0",
+      "tasks/40/environment/public/example_watch.json": "df118c94769ef284318391e7540038f9690dced573410c5dfed51f80ca68b378",
+      "tasks/40/environment/public/example_write.json": "aaaf33404874f3077aed3816ea5bbda5fdb5ac662f806a4e831ec65b17f844d1",
+      "tasks/40/environment/public/heatline.py": "042830df7e080d9b7c9068169f82810fbe275649fc323b41cc6c82a818e158c0"
+    },
+    "base": "optics40-public/wave:r2-3b26d4359d30",
+    "build": "bd3ab6fe57f284c5095607d47e93a47cd103d6a3374eaf8722a31dae46539103"
   }
 }

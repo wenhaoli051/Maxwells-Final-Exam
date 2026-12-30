@@ -92,7 +92,7 @@ def proof_data(args,q,v,src,public,work):
         rows=freeze(src,stopped,plain=True)
         receipt=bundle/'q14-stopped-snapshot.json'
         dump(receipt,dict(snapshot_origin='offline-replay-of-frozen-input',host_artifact_path=str(stopped),artifact_entries=rows,post_collection_agent_state=dict(Running=False)))
-        if q=='10':
+        if q=='13':
             host=load_host(q,'camera_replay_host')
             host.PUBLIC=public
             result=host.prepare_host(work,receipt)
@@ -137,7 +137,7 @@ def execute(args,q,v,src,tests,public,bundle,out,image):
     mem=str(v['memory_mb'])+'m'
     cmd=['docker','run','--rm','--pull=never','--name',name,'--network','none','--read-only','--user','0:0','--cap-drop','ALL',
          '--security-opt','no-new-privileges','--cpus',str(v['cpus']),'--memory',mem,'--memory-swap',mem,'--pids-limit','512',
-         '--tmpfs',('/tmp:rw,exec,nosuid,nodev,size=2048m,mode=1777' if q=='22' else '/tmp:rw,nosuid,nodev,size=2048m,mode=1777'),'--tmpfs','/run:rw,nosuid,nodev,size=256m,mode=0700',
+         '--tmpfs',('/tmp:rw,exec,nosuid,nodev,size=2048m,mode=1777' if q=='30' else '/tmp:rw,nosuid,nodev,size=2048m,mode=1777'),'--tmpfs','/run:rw,nosuid,nodev,size=256m,mode=0700',
          '--workdir','/app','-e','HOME=/tmp','-e','PYTHONDONTWRITEBYTECODE=1','-e','OMP_NUM_THREADS=1','-e','OPENBLAS_NUM_THREADS=1','-e','MKL_NUM_THREADS=1']
     for f,target,mode in binds:
         cmd+=['--mount','type=bind,src='+str(f)+',dst='+target+(','+mode if mode else '')]

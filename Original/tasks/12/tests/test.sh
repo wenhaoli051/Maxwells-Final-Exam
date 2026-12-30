@@ -1,5 +1,7 @@
-#!/bin/sh
+#!/bin/bash
 set -eu
 cd /tests
-/opt/q14/bin/python -I -B /tests/grade.py
-exec /opt/q14/bin/python -I -B /tests/require_solver.py
+mkdir -p /logs/verifier
+ln -s /app/public public
+export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+/opt/em-suite/fem/bin/python3 -I /tests/judge.py check.py

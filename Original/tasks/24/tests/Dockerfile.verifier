@@ -1,4 +1,4 @@
-FROM q33-injected-microlaser-agent:r2
+FROM new08-frequency-comb-agent:review-r1
 USER root
 COPY tests/ /tests/
 RUN chmod 0755 /tests/test.sh

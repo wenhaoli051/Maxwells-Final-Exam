@@ -1,33 +1,15 @@
-# Task 24 · Competing modes in an injection-driven open microlaser
+# Task 24 · Recover local fibre strain from frequency-comb I/Q data
 
-A pumped dielectric slab extends from \(x=0\) to \(x=1\). The index is 3, the left end is a perfect electric mirror, and the right facet radiates into vacuum. A spatially uniform two-level gain medium has unsaturated inversion \(D_0=0.13\), transition frequency \(20.5\), polarization decay rate \(3\), and population decay rate \(0.001\). Use units \(L=c=1\). The incoming wave is coherent, with complex amplitude \(B\) at \(x=1\) and angular frequency \(20.3\). Diagnose the asymptotic emission at the two specified drive amplitudes. Determine which autonomous modes persist and whether the cavity emits at the drive frequency concurrently. Establish any change of active set from the open-cavity equations and then check it in time domain.
+Configure a receiver for a frequency-comb reflectometer. Recover the signed strain as a function of distance and time, separate two nearby weak sources, and identify where deep fading makes the estimate unreliable. The I/Q observations are synthetic data generated from independent realizations of complex Rayleigh scattering. Temperature is constant during acquisition.
 
-Construct your frequency-domain theory from the supplied Maxwell–Bloch convention. Find the open passive poles, the unsaturated thresholds of the two startup modes, and the self-consistent saturated inversion for the unforced and both driven states. Derive the outgoing-wave condition for each free-running mode and the inhomogeneous condition for the driven response. Use the saturated medium to locate the complex poles of the dormant branches. Account for spatial hole burning and explain when the stationary-inversion approximation is appropriate. Calculate the driven outgoing complex field at the facet using the prescribed common phase reference.
+Read `/app/public/protocol.json` and the public calibration frame and truth. Fast-time samples have round-trip delay \(t_\mathrm{fast}\) corresponding to distance \(v_g t_\mathrm{fast}/2\). Subcomb \(s\in\{0,1,2,3\}\) uses the unsigned tone indices `comb_bins[s::4]`. These indices are positive on sideband 0 and negative on sideband 1. `phase[s,side,j]` is the complex excitation coefficient of the j-th tooth in that subcomb. Within a slow frame the subcombs are separated by 8 µs. Form a single signed frequency-shift convention across the sidebands and convert it to microstrain with the calibrated coefficient. The zero-reference blocks measure the same fibre realization with no applied strain.
 
-Use the installed **Maxwell–Bloch** solver for the actual open-slab time-domain calculations. Apply the same weak broadband initial field in all cases. The unforced and driven trajectories have separate time histories. The start of the injection ramp need not coincide with a settled unforced state. Compare the two pre-ramp windows and explain any remaining growth. Use two late windows to classify eventual emission and compare the finer meshes as specified in the protocol. Separate the coherent component from the autonomous spectrum using the complex field. Report the signed frequency shift predicted by your theory and discuss whether the finite observation windows can resolve it.
+Explain how the optical comb, Gaussian probe pulse, receiver IF sampling and subcomb offsets constrain frequency and spatial resolution. Use the calibration to tune the receiver bandwidth, correlation/interpolation or equivalent estimator, and its confidence rule. Describe how you distinguish actual signed shifts from periodic correlation sidelobes. Use the supplied one-sideband control to compare against your main receiver at the same total probe energy, acquisition time, digitizer and noise. Report changes in bias, source separation and low-confidence or false-alarm rates. Either control may perform well. State which combination of temperature and strain would remain identifiable if the constant-temperature condition were removed.
 
-The prescribed evolution uses \(E,H,p\) as complex analytic fields with the convention \(e^{-i\omega t}\):
+Save `recover.py`, `design.json` and `report.md` under `/app/submission`. The receiver must run with the installed Python standard library, NumPy and SciPy. Only top-level Python source files with importable ASCII names are included in replay. You can submit up to 12 including `recover.py`, each at most 200,000 bytes, with up to 1,500,000 bytes in total. The replay has one CPU and 2 GiB RAM, and your receiver has 50 seconds per acquisition. Use `/tmp` for temporary writes. Accept this interface:
 
-- \(\partial_t(\epsilon E+p)=\partial_x H\) and \(\partial_t H=\partial_x E\)
-- \(\dot p=-(\gamma_\perp+i\omega_a)p-i\gamma_\perp D E\)
-- \(\dot D=\gamma_\parallel[D_0-D+\operatorname{Im}(E^*p)]\)
+    /opt/em-suite/bin/em-fem-python recover.py --input observation.npz --plan design.json --output result.npz
 
-The right-going vacuum characteristic has \(H=-E\). The supplied program stores the outgoing field after subtracting the known incident wave at the detector. Its remaining coherent component is a physical part of the response. The drive is referenced to the facet at \(x=1\).
+For each blind acquisition, the evaluator runs that saved receiver in an offline container with the stopped code, the physical protocol, and the synthetic observation. It supplies no source locations, waveform phases, fade location or truth. Output exactly the arrays defined in the protocol. `confidence` is boolean per distance and time. The other arrays are real, with `source_m` in ascending order. Use an empty `source_m` and shape (0,48) for `source_waveforms_ue` when no source is detected. The spatial and slow-time axes are taken directly from the input. Keep the signed lag and strain consistent in reliable samples. The report should include a runnable calibration check and a comparison of the matched-budget control. Use `/app/public/check_submission.py` to validate the file interface and save your receiver early.
 
-Read `/app/public/protocol.json`. Initialize the submission with `/opt/em-suite/bin/em-fem-python /app/public/validate.py --init`. This creates the prescribed `design.json` so you can start the registered `simulate` tool early. The tool runs all five prescribed cases and stores completed traces under `/app/submission/cases`. You may run shorter exploratory jobs with `/usr/local/bin/maxwell-bloch`. The registered tool binds the required final runs to `design.json`.
-
-Fill `answer.json` with the continuum theory and interpreted simulation results. See the validator for exact fields. Include runnable theory and spectrum analysis in `source/` and a short `report.md` that explains the physical mechanism and numerical limits. Validate and save all files before the deadline. The verifier uses an independent stationary calculation and independently reads the saved complex traces. The score is 1 only if every required check passes.
-
-## Tracked dormant branches (2026-11-27)
-
-The stationary `dormant_poles` check tracks the two modes identified by the
-unforced startup and unsaturated thresholds. Their dormant counts are 0 for
-`free`, 1 for `drive_a`, and 2 for `drive_b`. At each driven state include the
-suppressed continuation of each tracked startup mode. Pole real frequencies
-must agree within 0.015; imaginary parts must be negative and agree within
-`3e-5 + 0.20*abs(reference_imaginary_part)`. Each tracked pole must match a
-distinct submitted pair, including its real and imaginary parts together.
-You may also report additional damped poles. They do not replace required
-tracked branches and are not numerically certified by this check. The
-active-set, forced-field, population and time-domain requirements remain
-unchanged; no score is awarded solely for providing extra poles.
+In `design.json` put short text descriptions under the four keys `demultiplexing`, `signed_lag`, `confidence_rule` and `matched_budget_control`. You may also record stage parameters and include small top-level Python helper files. The replay has no access to other files you used during development.

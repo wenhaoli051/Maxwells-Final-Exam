@@ -1,23 +1,50 @@
 schema_version = "1.4"
-artifacts = [{ source = "/app/submission", destination = "submission" }]
+artifacts = ["/app/output/solve.py"]
 
 [task]
 name = "optics40-original/34"
-version = "r206"
+description = "Infer hidden carrier memory and design transient modal switching"
+authors = []
+keywords = ["optics", "numerical-modeling", "dynamic-control"]
+
+[metadata]
+status = "development-prototype-native-acceptance-pending"
+tags = ["optics", "numerical-modeling", "dynamic-control"]
+resource_status = "inherited-3600s-8cpu-16gib-0gpu-not-native-qualified"
+native_isolation_status = "pending-linux-harbor-validation"
+expert_time_status = "pending-human-estimate"
+author_name = ""
+author_email = ""
+author_organization = ""
+author_profile = ""
+relevant_experience = ""
+conflicts_of_interest = ""
+domain = "physical-sciences"
+field = "physics"
+subfield = "classical-optics"
 
 [agent]
-timeout_sec = 10800
-user = "65534"
+# Exploratory candidate only; no model trial has been launched for this candidate.
+timeout_sec = 10800.0
+user = "agent"
 
 [environment]
-docker_image = "optics-h40-h08:r206"
+build_timeout_sec = 1200.0
+network_mode = "no-network"
 cpus = 8
 memory_mb = 16384
+storage_mb = 4096
 gpus = 0
-network_mode = "no-network"
-workdir = "/app/submission"
 
 [verifier]
+timeout_sec = 1800.0
 environment_mode = "separate"
-timeout_sec = 12600
 user = "root"
+
+[verifier.environment]
+build_timeout_sec = 1200.0
+network_mode = "no-network"
+cpus = 1
+memory_mb = 4096
+storage_mb = 1024
+gpus = 0

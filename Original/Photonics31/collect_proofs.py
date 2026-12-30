@@ -13,9 +13,9 @@ import re
 import stat
 import sys
 
-SOLVER = frozenset("1 2 3 4 7 12 15 16 19 21 22 23 24 25 30".split())
-STUDENT = frozenset(("6", "8"))
-SNAPSHOT = STUDENT | {"30", "22", "23"}
+SOLVER = frozenset("1 2 3 4 7 15 19 22 25 29 30 31 32 33 39".split())
+STUDENT = frozenset(("6", "10"))
+SNAPSHOT = STUDENT | {"39", "30", "31"}
 TASKS = SOLVER | STUDENT
 MAX_JSON = 64 * 1024 * 1024
 HOST = {

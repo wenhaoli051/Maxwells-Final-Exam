@@ -6,8 +6,7 @@ RUN --network=none install -d -m 0755 -o 65534 -g 65534 /app/submission && \
     find /app/public -type d -exec chmod 0555 {} + && \
     find /app/public -type f -exec chmod 0444 {} + && \
     find /app/public -type f -name "*.sh" -exec chmod 0555 {} + && \
-    g++ -std=c++17 -O3 -DNDEBUG /app/public/maxwell_bloch.cpp -o /usr/local/bin/maxwell-bloch && \
     printf '%s\n' '#!/bin/sh' 'exec /opt/em-suite/bin/em-fem-python "$@"' > /usr/local/bin/optics-python && chmod 755 /usr/local/bin/optics-python
 WORKDIR /app
 CMD ["sleep", "infinity"]
-LABEL optics40.build="accd8840d94b9532247b82b4d27ed94c3aa7d229ae9e3daa268ac38c277266f7"
+LABEL optics40.build="dff0d066441a4ba7d3865d544a5879789f772b353f90de111ad7875f0bc29f0a"

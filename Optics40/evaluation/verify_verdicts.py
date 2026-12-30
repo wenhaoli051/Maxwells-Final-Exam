@@ -33,7 +33,7 @@ def main():
     tasks = [str(i) for i in range(1, 41)]
     require([(r['number'], r['question']) for r in table('tasks')] == [(q, q) for q in tasks], 'Task numbering')
     require(len(models)==10 and x.keys()=={(q,m) for q in tasks for m in models}, 'Coverage')
-    require(rev.keys()=={(q,m) for q in ('37','39','40') for m in models}, 'Review coverage')
+    require(rev.keys()=={(q,m) for q in ('9','12','21') for m in models}, 'Review coverage')
 
     # Bind the reported decisions without embedding preliminary grades.
     fields = (
@@ -64,7 +64,7 @@ def main():
             require(r['review_note_en'].strip(), key)
         if r['audit_category'] != 'other':
             require(score == '0' and r['audit_check_en'].strip(), key)
-    require(digest.hexdigest() == '085d83cf01bd961bbeb83a7d574c3a2866e05c700efa1d025590a78c15bd1dba',
+    require(digest.hexdigest() == 'bf985b5821ccf4a88e9643c9c861de7797bb0f24fb02cb8346b8cbedebd4cd50',
             'The final score matrix differs from the published results')
     require(sum(bool(r['review_note_en']) for r in x.values()) == 41, 'Review coverage')
 
@@ -73,11 +73,11 @@ def main():
         require((r['effective_score'],r['reason_en'])==
                 (original['effective_score'],original['review_note_en']),key)
         if r['grid_max']:
-            require(key[0]=='37' and all(re.fullmatch(r'\d+\.\d+%',r[k]) for k in ('grid_min','grid_max')),key)
+            require(key[0]=='12' and all(re.fullmatch(r'\d+\.\d+%',r[k]) for k in ('grid_min','grid_max')),key)
             low, high = [Decimal(r[k][:-1]) for k in ('grid_min','grid_max')]
             require(low<=high and (high<=Decimal('0.60'))==(r['effective_score']=='1'),key)
     require(sum(bool(r['grid_max']) for r in rev.values())==5,'Grid reviews')
-    expected = {'37': 2, '39': 0, '40': 2}
+    expected = {'9': 2, '12': 2, '21': 0}
     for q in expected:
         require(sum(int(rev[q,m]['effective_score']) for m in models)==expected[q],q)
     totals=table('by_task')

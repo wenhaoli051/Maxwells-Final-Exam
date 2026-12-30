@@ -1,94 +1,97 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "q05 submission contract draft",
+  "title": "q09 submission contract draft",
   "type": "object",
   "properties": {
     "schema_version": {
       "const": "1.0"
     },
     "question": {
-      "const": "q05"
+      "const": "q09"
     },
     "geometry": {
       "type": "object",
       "properties": {
-        "epsilon": {
+        "cavity_x": {
           "type": "number",
-          "minimum": 8,
-          "maximum": 14
+          "minimum": 1.6,
+          "maximum": 2.4
         },
-        "radius": {
+        "cavity_y": {
           "type": "number",
-          "minimum": 0.07,
-          "maximum": 0.2
+          "minimum": 1.6,
+          "maximum": 2.4
         },
-        "thickness": {
+        "lead": {
           "type": "number",
-          "minimum": 0.35,
-          "maximum": 0.7
+          "minimum": 1,
+          "maximum": 2.5
         },
-        "spacer": {
-          "type": "number",
-          "minimum": 0.1,
-          "maximum": 2.3
-        },
-        "backing": {
-          "type": "number",
-          "minimum": 0.03,
-          "maximum": 0.15
+        "rods": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              },
+              "y": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              },
+              "r": {
+                "type": "number",
+                "minimum": 0.12,
+                "maximum": 0.42
+              },
+              "epsilon": {
+                "type": "number",
+                "minimum": 1.5,
+                "maximum": 6
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "r",
+              "epsilon"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 3
         }
       },
       "required": [
-        "epsilon",
-        "radius",
-        "thickness",
-        "spacer",
-        "backing"
+        "cavity_x",
+        "cavity_y",
+        "lead",
+        "rods"
       ],
       "additionalProperties": false
     },
-    "frequency": {
+    "k": {
       "type": "number",
-      "minimum": 0.35,
-      "maximum": 0.55
+      "minimum": 3.4,
+      "maximum": 5.9
     },
-    "control_geometry": {
-      "type": "object",
-      "properties": {
-        "epsilon": {
+    "input_vector": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
           "type": "number",
-          "minimum": 8,
-          "maximum": 14
+          "minimum": -1000000000000,
+          "maximum": 1000000000000
         },
-        "radius": {
-          "type": "number",
-          "minimum": 0.07,
-          "maximum": 0.2
-        },
-        "thickness": {
-          "type": "number",
-          "minimum": 0.35,
-          "maximum": 0.7
-        },
-        "spacer": {
-          "type": "number",
-          "minimum": 0.1,
-          "maximum": 2.3
-        },
-        "backing": {
-          "type": "number",
-          "minimum": 0.03,
-          "maximum": 0.15
-        }
+        "minItems": 2,
+        "maxItems": 2
       },
-      "required": [
-        "epsilon",
-        "radius",
-        "thickness",
-        "spacer",
-        "backing"
-      ],
-      "additionalProperties": false
+      "minItems": 2,
+      "maxItems": 2
     },
     "evidence": {
       "type": "object",
@@ -98,27 +101,32 @@
           "minLength": 1,
           "maxLength": 256
         },
-        "gamma_modes": {
+        "effective_model": {
           "type": "string",
           "minLength": 1,
           "maxLength": 256
         },
-        "complex_bands": {
+        "model_predictions": {
           "type": "string",
           "minLength": 1,
           "maxLength": 256
         },
-        "complex_jones": {
+        "complex_scattering": {
           "type": "string",
           "minLength": 1,
           "maxLength": 256
         },
-        "vector_image": {
+        "coherent_fields": {
           "type": "string",
           "minLength": 1,
           "maxLength": 256
         },
-        "same_symmetry_control": {
+        "complex_zeros": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "mode_participation": {
           "type": "string",
           "minLength": 1,
           "maxLength": 256
@@ -127,37 +135,28 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 256
-        },
-        "predictions": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 256
         }
       },
       "required": [
         "theory",
-        "gamma_modes",
-        "complex_bands",
-        "complex_jones",
-        "vector_image",
-        "same_symmetry_control",
-        "convergence",
-        "predictions"
+        "effective_model",
+        "model_predictions",
+        "complex_scattering",
+        "coherent_fields",
+        "complex_zeros",
+        "mode_participation",
+        "convergence"
       ],
       "additionalProperties": false
-    },
-    "frequency_rule": {
-      "const": "gamma_zero_of_declared_E_doublet"
     }
   },
   "required": [
     "schema_version",
     "question",
     "geometry",
-    "frequency",
-    "control_geometry",
-    "evidence",
-    "frequency_rule"
+    "k",
+    "input_vector",
+    "evidence"
   ],
   "additionalProperties": false
 }

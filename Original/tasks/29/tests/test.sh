@@ -1,4 +1,3 @@
 #!/bin/sh
 set -eu
-cd /tests
-exec /opt/em-suite/bin/em-fem-python -B /tests/native_verifier.py
+exec /opt/em-suite/bin/em-fdtd-python -I -B /tests/grade.py

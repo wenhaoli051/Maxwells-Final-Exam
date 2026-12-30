@@ -1,4 +1,4 @@
 {
-  "entry": "from q05_analytic_rcwa_r3 import AnalyticRCWA; from q05_vector_rcwa import Budget",
-  "use": "AnalyticRCWA(geometry, Fourier_order). Supply all five geometry fields. Inspect methods for complex vector scattering; Budget(max_calls,seconds) limits evaluation. No resonance seeds or optimal geometry supplied."
+  "entry": "from q09_pec_dtn import Junction, Budget",
+  "use": "Junction(geometry,n), solve(k,budget) returns complex S and equation residual; solve(k,budget,incident=vector) solves the independently assembled coherent source. operator(k,incoming_ports) exposes the boundary-value problem. Develop your own effective model, pole/zero algorithm and geometry prediction. No success geometry, seeds, or search driver supplied."
 }

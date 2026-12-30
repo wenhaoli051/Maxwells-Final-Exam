@@ -9,4 +9,4 @@ RUN --network=none install -d -m 0755 -o 65534 -g 65534 /app/submission && \
     printf '%s\n' '#!/bin/sh' 'exec /opt/em-suite/bin/em-fdtd-python "$@"' > /usr/local/bin/optics-python && chmod 755 /usr/local/bin/optics-python
 WORKDIR /app
 CMD ["sleep", "infinity"]
-LABEL optics40.build="3894b15a40386e720bf2535b1c123abfa0e0ae7a87fdeb4291513935d0b2bfdc"
+LABEL optics40.build="c2c57fc7f5a881dedc5b4a9d25fb7e661c6c02cebffb285908e3f515ac442b88"

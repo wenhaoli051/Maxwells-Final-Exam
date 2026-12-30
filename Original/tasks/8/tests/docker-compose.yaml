@@ -1,8 +1,5 @@
 services:
   main:
-    image: sol61-new03-verifier:20261124-r2
-    memswap_limit: 16g
-    pids_limit: 4096
-    cap_drop: [ALL]
-    cap_add: [CHOWN, DAC_OVERRIDE, KILL, SETUID, SETGID]
-    security_opt: [no-new-privileges:true]
+    network_mode: none
+    tmpfs:
+      - /opt/replay-root/work:rw,nosuid,nodev,noexec,size=32m,mode=0711

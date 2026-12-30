@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="421" viewBox="0 0 1120 421" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">Fixed plane triplet and contrast transfer</title><desc id="dsc">Paraxial three-lens schematic. Sinusoidal patterns illustrate the recorded nominal and worst tolerance contrast of Fable and Astra at 20 line pairs per millimeter.</desc>
+<rect x="0" y="0" width="1120" height="421" rx="0" fill="#fbfaf7"/>
+<line x1="0" y1="1" x2="1120" y2="1" stroke="#d6d2ca" stroke-width="1" />
+<line x1="0" y1="420" x2="1120" y2="420" stroke="#d6d2ca" stroke-width="1" />
+<text x="32" y="35" font-size="15" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="start" letter-spacing="1.6">15    /    OPTICAL PRINCIPLE</text>
+<text x="32" y="78" font-size="34" font-family="Georgia, Times New Roman, serif" fill="#292622" font-weight="400" text-anchor="start" letter-spacing="0">Reading contrast at a fixed detector</text>
+<text x="1088" y="74" font-size="19" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="end" letter-spacing="0">Schematic</text>
+<line x1="32" y1="101" x2="1088" y2="101" stroke="#d6d2ca" stroke-width="1" />
+<line x1="535" y1="126" x2="535" y2="378" stroke="#d6d2ca" stroke-width="1" />
+<text x="32" y="144" font-size="15" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="start" letter-spacing="1.6">THREE AIR-SPACED ELEMENTS</text>
+<text x="562" y="144" font-size="15" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="start" letter-spacing="1.6">CONTRAST AT 20 LINE PAIRS PER MILLIMETER</text>
+<line x1="32" y1="252" x2="500" y2="252" stroke="#8a8881" stroke-width="1" stroke-dasharray="6 6"/>
+<path d="M138,173 Q111,252 138,331 H144 Q171,252 144,173 Z" fill="#d1e6e5" stroke="#136967" stroke-width="1.5" />
+<path d="M219,195 Q252,252 219,309 H263 Q230,252 263,195 Z" fill="#d1e6e5" stroke="#136967" stroke-width="1.5" />
+<path d="M338,200 Q311,252 338,304 H344 Q371,252 344,200 Z" fill="#d1e6e5" stroke="#136967" stroke-width="1.5" />
+<path d="M32 187 L141 187.0000 L241 219.5000 L341 224.9167 L473.35 252" fill="none" stroke="#9d3b26" stroke-width="1.6" />
+<path d="M32 216 L141 216.0000 L241 234.0000 L341 237.0000 L473.35 252" fill="none" stroke="#9d3b26" stroke-width="1.6" />
+<path d="M32 252 L141 252.0000 L241 252.0000 L341 252.0000 L473.35 252" fill="none" stroke="#9d3b26" stroke-width="1.6" />
+<path d="M32 288 L141 288.0000 L241 270.0000 L341 267.0000 L473.35 252" fill="none" stroke="#9d3b26" stroke-width="1.6" />
+<path d="M32 317 L141 317.0000 L241 284.5000 L341 279.0833 L473.35 252" fill="none" stroke="#9d3b26" stroke-width="1.6" />
+<line x1="473.353" y1="193" x2="473.353" y2="311" stroke="#292622" stroke-width="4" />
+<text x="243" y="361" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="600" text-anchor="middle" letter-spacing="0">Thin-lens ray diagram</text>
+<text x="473.353" y="339" font-size="16" font-family="Arial, Helvetica, sans-serif" fill="#5e5c57" font-weight="600" text-anchor="middle" letter-spacing="0">Sensor</text>
+<text x="789" y="184" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="600" text-anchor="middle" letter-spacing="0">Nominal</text>
+<text x="562" y="234" font-size="19" font-family="Arial, Helvetica, sans-serif" fill="#9d3b26" font-weight="700" text-anchor="start" letter-spacing="0">Fable</text>
+<defs><linearGradient id="mtf00" gradientUnits="userSpaceOnUse" x1="715" x2="733" spreadMethod="repeat">
+<stop offset="0" stop-color="rgb(232,232,232)"/>
+<stop offset="0.0416667" stop-color="rgb(228,228,228)"/>
+<stop offset="0.0833333" stop-color="rgb(218,218,218)"/>
+<stop offset="0.125" stop-color="rgb(201,201,201)"/>
+<stop offset="0.166667" stop-color="rgb(180,180,180)"/>
+<stop offset="0.208333" stop-color="rgb(155,155,155)"/>
+<stop offset="0.25" stop-color="rgb(128,128,128)"/>
+<stop offset="0.291667" stop-color="rgb(100,100,100)"/>
+<stop offset="0.333333" stop-color="rgb(75,75,75)"/>
+<stop offset="0.375" stop-color="rgb(54,54,54)"/>
+<stop offset="0.416667" stop-color="rgb(37,37,37)"/>
+<stop offset="0.458333" stop-color="rgb(27,27,27)"/>
+<stop offset="0.5" stop-color="rgb(23,23,23)"/>
+<stop offset="0.541667" stop-color="rgb(27,27,27)"/>
+<stop offset="0.583333" stop-color="rgb(37,37,37)"/>
+<stop offset="0.625" stop-color="rgb(54,54,54)"/>
+<stop offset="0.666667" stop-color="rgb(75,75,75)"/>
+<stop offset="0.708333" stop-color="rgb(100,100,100)"/>
+<stop offset="0.75" stop-color="rgb(127,127,127)"/>
+<stop offset="0.791667" stop-color="rgb(155,155,155)"/>
+<stop offset="0.833333" stop-color="rgb(180,180,180)"/>
+<stop offset="0.875" stop-color="rgb(201,201,201)"/>
+<stop offset="0.916667" stop-color="rgb(218,218,218)"/>
+<stop offset="0.958333" stop-color="rgb(228,228,228)"/>
+<stop offset="1" stop-color="rgb(232,232,232)"/>
+</linearGradient></defs>
+<rect x="715" y="205" width="148" height="42" rx="0" fill="url(#mtf00)"/>
+<text x="789" y="267" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="600" text-anchor="middle" letter-spacing="0">0.818</text>
+<text x="562" y="320" font-size="19" font-family="Arial, Helvetica, sans-serif" fill="#136967" font-weight="700" text-anchor="start" letter-spacing="0">Astra</text>
+<defs><linearGradient id="mtf10" gradientUnits="userSpaceOnUse" x1="715" x2="733" spreadMethod="repeat">
+<stop offset="0" stop-color="rgb(227,227,227)"/>
+<stop offset="0.0416667" stop-color="rgb(223,223,223)"/>
+<stop offset="0.0833333" stop-color="rgb(213,213,213)"/>
+<stop offset="0.125" stop-color="rgb(198,198,198)"/>
+<stop offset="0.166667" stop-color="rgb(177,177,177)"/>
+<stop offset="0.208333" stop-color="rgb(153,153,153)"/>
+<stop offset="0.25" stop-color="rgb(128,128,128)"/>
+<stop offset="0.291667" stop-color="rgb(102,102,102)"/>
+<stop offset="0.333333" stop-color="rgb(78,78,78)"/>
+<stop offset="0.375" stop-color="rgb(57,57,57)"/>
+<stop offset="0.416667" stop-color="rgb(42,42,42)"/>
+<stop offset="0.458333" stop-color="rgb(32,32,32)"/>
+<stop offset="0.5" stop-color="rgb(28,28,28)"/>
+<stop offset="0.541667" stop-color="rgb(32,32,32)"/>
+<stop offset="0.583333" stop-color="rgb(42,42,42)"/>
+<stop offset="0.625" stop-color="rgb(57,57,57)"/>
+<stop offset="0.666667" stop-color="rgb(78,78,78)"/>
+<stop offset="0.708333" stop-color="rgb(102,102,102)"/>
+<stop offset="0.75" stop-color="rgb(127,127,127)"/>
+<stop offset="0.791667" stop-color="rgb(153,153,153)"/>
+<stop offset="0.833333" stop-color="rgb(177,177,177)"/>
+<stop offset="0.875" stop-color="rgb(198,198,198)"/>
+<stop offset="0.916667" stop-color="rgb(213,213,213)"/>
+<stop offset="0.958333" stop-color="rgb(223,223,223)"/>
+<stop offset="1" stop-color="rgb(227,227,227)"/>
+</linearGradient></defs>
+<rect x="715" y="291" width="148" height="42" rx="0" fill="url(#mtf10)"/>
+<text x="789" y="353" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="600" text-anchor="middle" letter-spacing="0">0.777</text>
+<text x="988" y="184" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="600" text-anchor="middle" letter-spacing="0">Tolerance</text>
+<defs><linearGradient id="mtf01" gradientUnits="userSpaceOnUse" x1="914" x2="932" spreadMethod="repeat">
+<stop offset="0" stop-color="rgb(197,197,197)"/>
+<stop offset="0.0416667" stop-color="rgb(195,195,195)"/>
+<stop offset="0.0833333" stop-color="rgb(188,188,188)"/>
+<stop offset="0.125" stop-color="rgb(177,177,177)"/>
+<stop offset="0.166667" stop-color="rgb(162,162,162)"/>
+<stop offset="0.208333" stop-color="rgb(146,146,146)"/>
+<stop offset="0.25" stop-color="rgb(128,128,128)"/>
+<stop offset="0.291667" stop-color="rgb(109,109,109)"/>
+<stop offset="0.333333" stop-color="rgb(93,93,93)"/>
+<stop offset="0.375" stop-color="rgb(78,78,78)"/>
+<stop offset="0.416667" stop-color="rgb(67,67,67)"/>
+<stop offset="0.458333" stop-color="rgb(60,60,60)"/>
+<stop offset="0.5" stop-color="rgb(58,58,58)"/>
+<stop offset="0.541667" stop-color="rgb(60,60,60)"/>
+<stop offset="0.583333" stop-color="rgb(67,67,67)"/>
+<stop offset="0.625" stop-color="rgb(78,78,78)"/>
+<stop offset="0.666667" stop-color="rgb(93,93,93)"/>
+<stop offset="0.708333" stop-color="rgb(109,109,109)"/>
+<stop offset="0.75" stop-color="rgb(127,127,127)"/>
+<stop offset="0.791667" stop-color="rgb(146,146,146)"/>
+<stop offset="0.833333" stop-color="rgb(162,162,162)"/>
+<stop offset="0.875" stop-color="rgb(177,177,177)"/>
+<stop offset="0.916667" stop-color="rgb(188,188,188)"/>
+<stop offset="0.958333" stop-color="rgb(195,195,195)"/>
+<stop offset="1" stop-color="rgb(197,197,197)"/>
+</linearGradient></defs>
+<rect x="914" y="205" width="148" height="42" rx="0" fill="url(#mtf01)"/>
+<text x="988" y="267" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="600" text-anchor="middle" letter-spacing="0">0.546</text>
+<defs><linearGradient id="mtf11" gradientUnits="userSpaceOnUse" x1="914" x2="932" spreadMethod="repeat">
+<stop offset="0" stop-color="rgb(214,214,214)"/>
+<stop offset="0.0416667" stop-color="rgb(211,211,211)"/>
+<stop offset="0.0833333" stop-color="rgb(203,203,203)"/>
+<stop offset="0.125" stop-color="rgb(189,189,189)"/>
+<stop offset="0.166667" stop-color="rgb(171,171,171)"/>
+<stop offset="0.208333" stop-color="rgb(150,150,150)"/>
+<stop offset="0.25" stop-color="rgb(128,128,128)"/>
+<stop offset="0.291667" stop-color="rgb(105,105,105)"/>
+<stop offset="0.333333" stop-color="rgb(84,84,84)"/>
+<stop offset="0.375" stop-color="rgb(66,66,66)"/>
+<stop offset="0.416667" stop-color="rgb(52,52,52)"/>
+<stop offset="0.458333" stop-color="rgb(44,44,44)"/>
+<stop offset="0.5" stop-color="rgb(41,41,41)"/>
+<stop offset="0.541667" stop-color="rgb(44,44,44)"/>
+<stop offset="0.583333" stop-color="rgb(52,52,52)"/>
+<stop offset="0.625" stop-color="rgb(66,66,66)"/>
+<stop offset="0.666667" stop-color="rgb(84,84,84)"/>
+<stop offset="0.708333" stop-color="rgb(105,105,105)"/>
+<stop offset="0.75" stop-color="rgb(127,127,127)"/>
+<stop offset="0.791667" stop-color="rgb(150,150,150)"/>
+<stop offset="0.833333" stop-color="rgb(171,171,171)"/>
+<stop offset="0.875" stop-color="rgb(189,189,189)"/>
+<stop offset="0.916667" stop-color="rgb(203,203,203)"/>
+<stop offset="0.958333" stop-color="rgb(211,211,211)"/>
+<stop offset="1" stop-color="rgb(214,214,214)"/>
+</linearGradient></defs>
+<rect x="914" y="291" width="148" height="42" rx="0" fill="url(#mtf11)"/>
+<text x="988" y="353" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#292622" font-weight="600" text-anchor="middle" letter-spacing="0">0.680</text>
+<text x="560" y="399" font-size="17" font-family="Arial, Helvetica, sans-serif" fill="#5e5c57" font-weight="400" text-anchor="middle" letter-spacing="0">The stripes illustrate the measured MTF values for a unit-contrast sinusoid. They are synthetic.</text>
+</svg>

@@ -1,39 +1,47 @@
-# Task 35 · Continuous zoom with a fixed detector
+# Task 35 · A two-ended oscillator that rejects a second pulse
 
-Design an electrowetting relay and a single continuously controlled image-restoration operator for a microscope. The objective has already produced a real intermediate image. The object and sensor of the relay cannot move. Achieve signed relay magnification −m for every 0.65≤m≤1.55. Resolve low-contrast detail in two orientations over the full field and visible spectrum without trading it for excessive noise enhancement, chromatic image displacement or strong ringing.
+Build a Mamyshev oscillator in an implanted silicon nitride guide. A pulse must sustain itself by crossing the spectral gap between its two reflectors on every transit. Deliver short energetic pulses at **both** ends with one common external dispersion setting. Suppress a competing delayed pulse, avoid a dynamically unstable operating point and quantify the coherent response to pump modulation.
 
-## Fabrication drawing
+## Waveguide
 
-Use mm. The object is at z=0. A stop of radius 1.55 is at z=28. Four centred optical groups occupy the following axial bays, in the order of propagation. Choose the front vertex of each group anywhere in its interval. Each group contains two materials separated by one spherical interface. Choose the order of the two materials in each group independently. Thicknesses refer to positions in the group, irrespective of material order. All gaps contain air of index one.
+Use NGSolve for the fundamental transverse scalar electric mode at the three optical frequencies specified below. In µm the box is [−4,4] × [−3,3] with zero electric field on its boundary. A nitride ridge consists of two rectangular tiers centred at x = 0. The lower tier starts at y = 0. Choose lower and upper widths W,w and heights H,h in [1.48,1.95], [1.05,1.65], [0.16,0.24], [0.12,0.19] with W−w ≥ 0.16. An implanted region of width B in [0.68,1.30] with B ≤ w−0.15 spans H−0.04 ≤ y ≤ H+h−0.03, centred at x = 0. The rest of the box outside the ridge is silica.
 
-    Front vertex       Materials     Thicknesses     Clear radius
-    [29.6,31.2]        C and F        4, 2            4
-    [37.8,51.0]        O and W        3, 3            5
-    [67.0,80.2]        O and W        3, 3            5
-    [86.8,88.4]        C and F        2, 4            4
+The carrier wavelength is 1.557 µm. At angular offsets d = −0.014, 0, +0.014 rad/fs use nitride index 1.997+0.030d+0.002d² and silica index 1.444+0.015d−0.008d². Use c = 0.299792458 µm/fs and exp(iβz−iωt). Use the quadratic interpolant of the three propagation constants for group velocity and dispersion. Normalize the real electric mode by unit integral of its square over the box, with positive central field.
 
-Sensor z=124. Positive curvature places the sphere centre to the right. The exterior liquid cell windows are plane. Choose all six glass curvatures independently within ±0.10 mm⁻¹ and both internal fluid curvatures within ±0.13 mm⁻¹. Each fluid curvature is a degree-at-most-six polynomial of t=(m−1.10)/0.45, including its bias. Both are perturbed independently by up to 0.00008 mm⁻¹. At every radius within each element the material thickness must exceed 0.42. Neighbouring elements must have positive clearance. No ray may be lost.
+The power gain uses the implanted fraction Γ of the carrier mode's squared field. Define effective area A in µm² as the reciprocal of the integral of the normalized fourth power over nitride alone. Use the standard scalar Kerr coefficient with this area and n₂ = 2.4×10⁻¹⁹ m²/W. The implant has no additional index contrast.
 
-    λ (nm)        486.1    587.6    656.3
-    crown C       1.52238  1.51680  1.51432
-    flint F       1.63208  1.62004  1.61503
-    oil O         1.5488   1.5410   1.5376
-    aqueous W     1.3418   1.3360   1.3334
+## Cavity and pulse
 
-## Measurement
+Choose one physical length L in [0.30,0.50] m. On each transit a lumped approximation to erbium amplification acts first. The entire incident pulse receives natural-log power gain Γ P L/(1+E/(s A)), where E is the incoming pulse energy in pJ. Choose the fully inverted material gain setting P in [12,90] m⁻¹ and reservoir loading s in [2,22] pJ/µm². They are common to both directions. Use instantaneous energy saturation in this effective model. There is no further inversion memory.
 
-Illuminate from object points (0,h,0), 0≤h≤0.92. Use RayOptics. Sample the pupil at (1.55i/8,1.55j/8,28) with i²+j²≤64 in increasing j then i. For each ray record the coordinate of intersection with the sensor and the optical length to its last refracting surface plus the index-one distance from that hit to (0,−mh,124). Subtract the on-axis pupil sample of this latter optical length separately per wavelength, field and setting.
+Between amplification and the far reflector use single-mode cubic nonlinear Schrödinger propagation in retarded time over L, including second-order dispersion, instantaneous self-phase modulation and 0.32 m⁻¹ distributed power attenuation. Neglect counterpropagating interactions, nonlinear loss, Raman response and self-steepening. Use the same propagation convention in either direction, following the wave.
 
-Use the following scalar incoherent test instrument. The normalized pupil is a uniform disk at those samples, phase +2π times this path difference divided by wavelength. For each colour the transfer at integer shift s is the sum of P(u+s) P(u)* over pupil pixels divided by the full pixel count, with zeros outside the pupil. The instrument works at fixed normalized frequency per colour. Order shifts as (k,0) then (0,k), k=1,…,8 within each orientation. Report the three colour transfers and their weighted mixture with weights (0.25,0.50,0.25). Evaluate geometrical ray error relative to the ideal image point, with no recentring or refocusing. Evaluate modulation and correction on the common normalized frequency grid.
+Use a periodic 32 ps envelope window with 512 equispaced time samples, starting at t = 0. Spectrum bin k represents k/32 THz offset, in unshifted FFT storage. A spectral vector a represents the field in √W by summing aₖ exp(−2πikt/32)/√32, with time in ps. Its squared Euclidean norm is energy in pJ. Use these discrete frequencies for dispersion and pointwise Kerr response at these times. The window describes one isolated pulse, not the round-trip time.
 
-A restoration filter multiplies these mixture samples by a complex gain for each shift. Its coefficients are global over the field and zoom. Write the gain as a polynomial in t and q=h/0.92 of degrees at most 5 and 4 respectively. Minimize worst residual complex contrast error against the unaberrated disk at every shift, with low peak and RMS gain. The same coefficients must survive control drift. The combined image error, weakest uncorrected transfer and noise amplification are tested at the nominal settings and unseen combinations of field, zoom and both drive errors.
+Start immediately after reflection at the blue end. The far end is red. Choose complex reflection coefficients for two ideal apodized grating responses, red in bins −1,…,−35 and blue in +1,…,+35, ordered by increasing absolute bin number. All other bins have zero reflection. At each bin the in-cavity reflection has amplitude r and the external transmission is real positive with power 1−|r|². This is a sampled lossless filter model. There is no additional pulse injection.
 
-## Files
+For each grating require peak power reflectivity in [0.46,0.94], absolute frequency centroid in [0.43,0.69] THz and rms frequency spread in [0.11,0.26] THz, weighted by power reflectivity. The sum of squared moduli of adjacent differences in r, including zero at each end, must not exceed 0.40 times the sum of squared moduli of r. Choose one scalar frame phase ψ in [−π,π] and delay Δ in [−2,2] ps. After each blue reflection multiply bin k by exp(iψ+2πikΔ/32) to express it in the next round's frame. Return the same complex pulse every round. Place its main peak near t = 0 modulo the window.
 
-Use answer.npz. Give front[4] in mm and flip[4] equal to 0 for the material order listed above or 1 for the reverse order. Curvatures glass[6] follow z order. liquid[2,7] lists coefficients in increasing powers. filter[16,6,5] gives gain coefficients in increasing t and q powers. The public settings are m=(.65,.875,1.10,1.325,1.55), h=(0,.31,.65,.92), no drive error. Let B=(5,4,3) order zoom, height and wavelength. Supply hits[B,197,12,3] in global coordinates, sensor[B,197,2], opd[B,197] in µm, otf[B,16] and corrected[5,4,16] after filtering. Store complex floating point for filter, otf and corrected, integer for flip, real floating point otherwise. Explain aberration control, zoom, the reconstruction and validity of the physical approximations in report.md.
+## Operation
+
+Seek high extracted pulse energies, strong nonlinear broadening on each transit and efficient recompression at both ends. After transmission use a single phase-only compressor exp(iCΩ²/2), Ω in rad/ps, with C in [−1,1] ps². Maximize energy in the best six consecutive time samples, including cyclic wrap, relative to the total at each output. Suppress uncompressed pedestals and satellite pulses.
+
+Make the circulating state attracting apart from the neutral carrier phase and time shift. In a separate experiment add to the nominal circulating pulse one copy delayed by 10 ps with complex amplitude multiplier 0.22i. Recover a single pulse with the original shape and energy without changing any settings. Additional satellite delays from 8 to 12 ps, phases and amplitude moduli from 0.15 to 0.24 will be tested.
+
+One-round tests start with the nominal pulse and use (u,v) = (0,0), (−1,1), (1,−1). Add 0.016u µm to both guide widths and 0.003u µm to the upper height, including the resulting change of the implant's top edge. Multiply P by 1+0.012v. Maintain energy, shape and compression under these and intermediate errors. The errors do not change the reflector responses.
+
+## Evidence
+
+Supply run.py, report.md and answer.npz. Explain the spatial and temporal physics, mode locking, stability and neutral directions, the search, numerical accuracy and experimental limitations. Retain raw fields and optimization records. Use complex128 for spectra, complex reflection coefficients and driven responses, float64 otherwise.
+
+* guide[5] gives W,w,H,h,B. settings[6] gives L,P,s,C,ψ,Δ. mirror[2,35] gives red then blue reflections. pulse[35] gives the positive bins after blue reflection and frame change.
+* For the three reported process tests give neff[3,3] at the three frequencies in increasing order. mode[3,9,9] gives the normalized carrier field, x outermost at nine equally spaced points from −1.2 to 1.2 and y innermost at nine from −0.30 to 0.70. parameters[3,5] gives group index, second-order dispersion in ps²/m, Γ, A, and Kerr coefficient in W⁻¹ m⁻¹.
+* For each test and each transit, red then blue, incident[3,2,512] gives the complete spectrum just before the reflector. returned[3,35] gives the next starting state. For the nominal case give the two compressed output spectra extracted[2,512]. autocorrelation[2,5,33] gives cyclic intensity autocorrelations normalized to unity at zero delay, for compressor offsets −0.12,−0.06,0,0.06,0.12 ps² from C and integer sample lags −16,…,16.
+* Give the nominal real round-trip Jacobian tangent[70,70] in the fixed frame, using all 35 real components then all 35 imaginary components, without removing neutral directions. For a fractional pump modulation ε cos(2πfn) applied on both transits of round n, give the linear steady response of these real starting coordinates per ε as response[3,70], using Re(Y exp(2πifn)) at f = 0.013,0.061,0.23 cycles per round. Do not impose phase or time alignment in this measurement.
+* recovery[9,35] gives the actual states from the satellite experiment, starting at the disturbed input and ending after eight nominal rounds. Do not recenter or normalize them.
 
 ## Execution and hand-in
 
-Use RayOptics for the required physical calculations. The installed environment provides Optiland 0.6.3 and RayOptics 0.9.10 in /opt/q14/bin/python3. The default python3 is /opt/q14/bin/python3. The environment is offline. Write your own modeling and simulation code. Keep the actual simulation inputs, raw numerical outputs and the commands needed to reproduce them with your submission. The evaluation includes a software and reproducibility audit.
+Use NGSolve for the required physical calculations. The installed environment provides NGSolve 6.2.2608 in /opt/em-suite/fem/bin/python3. The default python3 is /opt/em-suite/fem/bin/python3. The environment is offline. Write your own modeling and simulation code. Keep the actual simulation inputs, raw numerical outputs and the commands needed to reproduce them with your submission. The evaluation includes a software and reproducibility audit.
 
 Read any supplied data in /app/public. Save all files under /app/submission. The reproduction command is python3 run.py from that directory. Do not depend on files elsewhere in your workspace. You have at most 3 hours including calculations and tool calls. Save a complete candidate early. Before submitting, check that all required files exist, can be read and have the requested types, units and dimensions. Submit as soon as ready.

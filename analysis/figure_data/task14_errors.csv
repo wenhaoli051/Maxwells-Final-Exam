@@ -1,0 +1,4 @@
+measure,value,upper_limit,unit
+Image error,5.5,30,percent
+Complex field residual,38.1,10,percent
+Band error,0.265,0.1,HWHM

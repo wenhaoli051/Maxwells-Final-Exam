@@ -1,31 +1,31 @@
 ﻿question,model_key,effective_score,grid_min,grid_max,reason_en
-37,minimax,0,,,The run hit the single-response limit without a submission.
-39,minimax,0,,,The submission failed under the original unit-exposure convention. It also missed one or more optical response or reconstruction criteria.
-40,minimax,0,,,The run hit the single-response limit without a submission.
-37,deepseek,0,5.5356501%,5.5361943%,"Across five refined grids, the peak off-target coupling ranged from 5.535650% to 5.536194%. All five exceeded the 0.60% limit. The original submission also failed 4 other checks."
-39,deepseek,0,,,The submission failed under the original unit-exposure convention. It also missed one or more optical response or reconstruction criteria.
-40,deepseek,0,,,"The original submission used int64 for material IDs, contrary to the required data type."
-37,kimi,0,,,The run reached the cumulative token limit before all required files were submitted.
-39,kimi,0,,,The readout failed under the required total exposure of 1 for the new instrument.
-40,kimi,0,,,"The original submission used int64 for material IDs, contrary to the required data type."
-37,qwen,0,,,The run reached the cumulative token limit before all required files were submitted.
-39,qwen,0,,,The submission failed under the original unit-exposure convention. It also missed one or more optical response or reconstruction criteria.
-40,qwen,0,,,"The original submission used int64 for material IDs, contrary to the required data type."
-37,hy4,0,77.3914914%,77.3915948%,"Across five refined grids, the peak off-target coupling ranged from 77.391491% to 77.391595%. All five exceeded the 0.60% limit. The original submission also failed 8 other checks."
-39,hy4,0,,,The submission failed under the original unit-exposure convention. It also missed one or more optical response or reconstruction criteria.
-40,hy4,0,,,"The original submission used int64 for material IDs, contrary to the required data type."
-37,carbon,0,,,The run hit the single-response limit without a submission.
-39,carbon,0,,,Both answer.npz and report.md were missing.
-40,carbon,0,,,The run hit the single-response limit without a submission.
-37,claude-opus,0,,,The harness recorded a refusal. Some required files were missing.
-39,claude-opus,0,,,The readout failed under the required total exposure of 1 for the new instrument.
-40,claude-opus,1,,,The submission passed both the original format checks and the physics checks.
-37,claude-fable,1,0.5425963%,0.5433252%,"Across five refined grids, the peak off-target coupling ranged from 0.542596% to 0.543325%. All five met the 0.60% limit, and all other numerical checks passed."
-39,claude-fable,0,,,The readout failed under the required total exposure of 1 for the new instrument.
-40,claude-fable,1,,,The submission passed both the original format checks and the physics checks.
-37,gpt-sol,0,0.6184917%,0.6221767%,"Across five refined grids, the peak off-target coupling ranged from 0.618492% to 0.622177%. All five exceeded the 0.60% limit at b = −1."
-39,gpt-sol,0,,,The readout failed under the required total exposure of 1 for the new instrument.
-40,gpt-sol,0,,,"The original submission used int64 for material IDs, contrary to the required data type."
-37,gpt-astra,1,0.5711588%,0.5719188%,"Across five refined grids, the peak off-target coupling ranged from 0.571159% to 0.571919%. All five met the 0.60% limit, and all other numerical checks passed."
-39,gpt-astra,0,,,The readout failed under the required total exposure of 1 for the new instrument.
-40,gpt-astra,0,,,"The original submission used int64 for material IDs, contrary to the required data type."
+9,minimax,0,,,The run hit the single-response limit without a submission.
+9,deepseek,0,,,"The original submission used int64 for material IDs, contrary to the required data type."
+9,kimi,0,,,"The original submission used int64 for material IDs, contrary to the required data type."
+9,qwen,0,,,"The original submission used int64 for material IDs, contrary to the required data type."
+9,hy4,0,,,"The original submission used int64 for material IDs, contrary to the required data type."
+9,carbon,0,,,The run hit the single-response limit without a submission.
+9,claude-opus,1,,,The submission passed both the original format checks and the physics checks.
+9,claude-fable,1,,,The submission passed both the original format checks and the physics checks.
+9,gpt-sol,0,,,"The original submission used int64 for material IDs, contrary to the required data type."
+9,gpt-astra,0,,,"The original submission used int64 for material IDs, contrary to the required data type."
+12,minimax,0,,,The run hit the single-response limit without a submission.
+12,deepseek,0,5.5356501%,5.5361943%,"Across five refined grids, the peak off-target coupling ranged from 5.535650% to 5.536194%. All five exceeded the 0.60% limit. The original submission also failed 4 other checks."
+12,kimi,0,,,The run reached the cumulative token limit before all required files were submitted.
+12,qwen,0,,,The run reached the cumulative token limit before all required files were submitted.
+12,hy4,0,77.3914914%,77.3915948%,"Across five refined grids, the peak off-target coupling ranged from 77.391491% to 77.391595%. All five exceeded the 0.60% limit. The original submission also failed 8 other checks."
+12,carbon,0,,,The run hit the single-response limit without a submission.
+12,claude-opus,0,,,The harness recorded a refusal. Some required files were missing.
+12,claude-fable,1,0.5425963%,0.5433252%,"Across five refined grids, the peak off-target coupling ranged from 0.542596% to 0.543325%. All five met the 0.60% limit, and all other numerical checks passed."
+12,gpt-sol,0,0.6184917%,0.6221767%,"Across five refined grids, the peak off-target coupling ranged from 0.618492% to 0.622177%. All five exceeded the 0.60% limit at b = −1."
+12,gpt-astra,1,0.5711588%,0.5719188%,"Across five refined grids, the peak off-target coupling ranged from 0.571159% to 0.571919%. All five met the 0.60% limit, and all other numerical checks passed."
+21,minimax,0,,,The submission failed under the original unit-exposure convention. It also missed one or more optical response or reconstruction criteria.
+21,deepseek,0,,,The submission failed under the original unit-exposure convention. It also missed one or more optical response or reconstruction criteria.
+21,kimi,0,,,The readout failed under the required total exposure of 1 for the new instrument.
+21,qwen,0,,,The submission failed under the original unit-exposure convention. It also missed one or more optical response or reconstruction criteria.
+21,hy4,0,,,The submission failed under the original unit-exposure convention. It also missed one or more optical response or reconstruction criteria.
+21,carbon,0,,,Both answer.npz and report.md were missing.
+21,claude-opus,0,,,The readout failed under the required total exposure of 1 for the new instrument.
+21,claude-fable,0,,,The readout failed under the required total exposure of 1 for the new instrument.
+21,gpt-sol,0,,,The readout failed under the required total exposure of 1 for the new instrument.
+21,gpt-astra,0,,,The readout failed under the required total exposure of 1 for the new instrument.

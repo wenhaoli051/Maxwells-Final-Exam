@@ -1,5 +1,5 @@
 schema_version = "1.4"
-artifacts = [{source = "/app/output", destination = "submission"}]
+artifacts = [{source = "/app/submission", destination = "submission"}]
 
 [task]
 name = "optics40-public/14"
@@ -11,12 +11,12 @@ timeout_sec = 10800
 user = "65534"
 
 [environment]
-docker_image = "optics40-lab/14:r2-a28b6059fdee"
+docker_image = "optics40-lab/14:r2-cfe416c8eaa7"
 cpus = 8
 memory_mb = 16384
 gpus = 0
 network_mode = "no-network"
-workdir = "/app"
+workdir = "/app/submission"
 
 [verifier]
 environment_mode = "shared"

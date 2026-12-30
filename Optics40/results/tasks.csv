@@ -6,36 +6,36 @@
 5,5,retained,Material-selective probing and safe pumping in a χ⁽³⁾ device,5-chi3-selective-material-intervention-v2-20261121,O2,D,L2,K3
 6,6,retained,Ideal Weyl points and their topological charges,Version in the 31-task report (scientific revision unspecified),O2,B,L2,K5
 7,7,retained,Directional emission from a deformed dielectric microdisk,Version in the 31-task report (scientific revision unspecified),O2,B,L2,K3
-8,8,retained,Lithium niobate acousto-optic isolator,Version in the 31-task report (scientific revision unspecified),O3,C,L2,K4
-9,9,retained,Coherent reflectionless excitation of a four-port junction,Version in the 31-task report (scientific revision unspecified),O3,B,L3,K1
-10,10,retained,Single-shot 3D fluorescence imaging,Version in the 31-task report (scientific revision unspecified),O4,A,L3,K3
-11,11,retained,Laplacian spatial filtering with a photonic crystal,Version in the 31-task report (scientific revision unspecified),O4,C,L2,K4
-12,12,retained,Wide-field achromatic triplet,Version in the 31-task report (scientific revision unspecified),O4,C,L3,K4
-13,13,retained,Reconstruction of two unknown complex optical sheets,13-unknown-complex-sheets-v1-20261121,O4,A,L3,K3
-14,14,retained,Continuous rotation of stress axes through a coating,14-continuous-depth-twisted-stress-v3-20261121,O5,A,L3,K3
-15,15,retained,Full-Stokes polarimetry with a dielectric diffraction cell,Version in the 31-task report (scientific revision unspecified),O5,A,L3,K3
-16,16,retained,Single-polarization core mode in a Dirac-vortex fiber,Version in the 31-task report (scientific revision unspecified),O6,C,L2,K4
-17,17,retained,Nonlinear fiber transmission of two data streams,Version in the 31-task report (scientific revision unspecified),O6,E,L4,K4
-18,18,retained,Distributed fiber strain sensing,Version in the 31-task report (scientific revision unspecified),O6,A,L4,K3
-19,19,retained,Mode-selective photonic lantern,Version in the 31-task report (scientific revision unspecified),O6,C,L2,K4
-20,20,retained,Broadband group delay compensation in a 12-mode fiber link,Version in the 31-task report (scientific revision unspecified),O6,E,L4,K4
-21,21,retained,Fundamental supermode selection in a semiconductor laser array,Version in the 31-task report (scientific revision unspecified),O7,C,L3,K4
-22,22,retained,Laser locking across multiple microring resonances,Version in the 31-task report (scientific revision unspecified),O7,C,L3,K4
-23,23,retained,Sideband competition in a one-dimensional semiconductor laser cavity,Version in the 31-task report (scientific revision unspecified),O7,C,L2,K4
-24,24,retained,Mode competition in an injection-driven open microlaser,Version in the 31-task report (scientific revision unspecified),O7,B,L2,K1
-25,25,retained,Multimode phase diffusion in an open two-slab laser,Version in the 31-task report (scientific revision unspecified),O7,B,L2,K3
-26,26,retained,Controlled mode switching in a microlaser,Controlled mode switching v3,O7,E,L2,K4
-27,27,retained,Coherent memory transfer with a fixed rank-one operator,November 23 revision calibrated to the authors’ baseline,O8,C,L2,K4
-28,28,retained,Kerr bistability near a bound state in the continuum of a dielectric grating,Version in the 31-task report (scientific revision unspecified),O8,B,L2,K1
-29,29,retained,Momentum bandgap in a photonic time crystal,Version in the 31-task report (scientific revision unspecified),O8,B,L1,K1
-30,30,retained,Second-harmonic generation in an open aperiodic cavity with double resonance and a cancellation control,Version in the 31-task report (scientific revision unspecified),O8,C,L2,K4
-31,31,added,Commissioning a frequency doubler with floating electrodes,v6 · s12,O8,C,L2,K4
-32,32,added,Separating stellar activity from planetary signals,v7 · s12,O5,D,L4,K3
-33,33,added,Graded dual-domain photodetector,r2,O2,A,L2,K2
-34,34,added,Wide-angle direction finding with a seven-core fiber,r206,O6,C,L3,K2
-35,35,added,Continuous zoom microscope relay with a fixed image plane,r284,O4,C,L3,K4
-36,36,added,Multipass self-imaging in a four-mode fiber link,r402,O6,E,L4,K5
-37,37,added,Dual-channel Brillouin amplifier,r456,O3,C,L2,K4
-38,38,added,Dual-ended mode locking and satellite pulse suppression,r481,O7,C,L3,K5
-39,39,added,Detecting constituent coexistence with single-pixel Raman measurements,r801,O5,A,L4,K3
-40,40,added,Reversing a Casimir rotor with two thermal cycles of the same orientation,r616,O2,C,L1,K1
+8,8,added,Graded dual-domain photodetector,r2,O2,A,L2,K2
+9,9,added,Reversing a Casimir rotor with two thermal cycles of the same orientation,r616,O2,C,L1,K1
+10,10,retained,Lithium niobate acousto-optic isolator,Version in the 31-task report (scientific revision unspecified),O3,C,L2,K4
+11,11,retained,Coherent reflectionless excitation of a four-port junction,Version in the 31-task report (scientific revision unspecified),O3,B,L3,K1
+12,12,added,Dual-channel Brillouin amplifier,r456,O3,C,L2,K4
+13,13,retained,Single-shot 3D fluorescence imaging,Version in the 31-task report (scientific revision unspecified),O4,A,L3,K3
+14,14,retained,Laplacian spatial filtering with a photonic crystal,Version in the 31-task report (scientific revision unspecified),O4,C,L2,K4
+15,15,retained,Wide-field achromatic triplet,Version in the 31-task report (scientific revision unspecified),O4,C,L3,K4
+16,16,retained,Reconstruction of two unknown complex optical sheets,13-unknown-complex-sheets-v1-20261121,O4,A,L3,K3
+17,17,added,Continuous zoom microscope relay with a fixed image plane,r284,O4,C,L3,K4
+18,18,retained,Continuous rotation of stress axes through a coating,14-continuous-depth-twisted-stress-v3-20261121,O5,A,L3,K3
+19,19,retained,Full-Stokes polarimetry with a dielectric diffraction cell,Version in the 31-task report (scientific revision unspecified),O5,A,L3,K3
+20,20,added,Separating stellar activity from planetary signals,v7 · s12,O5,D,L4,K3
+21,21,added,Detecting constituent coexistence with single-pixel Raman measurements,r801,O5,A,L4,K3
+22,22,retained,Single-polarization core mode in a Dirac-vortex fiber,Version in the 31-task report (scientific revision unspecified),O6,C,L2,K4
+23,23,retained,Nonlinear fiber transmission of two data streams,Version in the 31-task report (scientific revision unspecified),O6,E,L4,K4
+24,24,retained,Distributed fiber strain sensing,Version in the 31-task report (scientific revision unspecified),O6,A,L4,K3
+25,25,retained,Mode-selective photonic lantern,Version in the 31-task report (scientific revision unspecified),O6,C,L2,K4
+26,26,retained,Broadband group delay compensation in a 12-mode fiber link,Version in the 31-task report (scientific revision unspecified),O6,E,L4,K4
+27,27,added,Wide-angle direction finding with a seven-core fiber,r206,O6,C,L3,K2
+28,28,added,Multipass self-imaging in a four-mode fiber link,r402,O6,E,L4,K5
+29,29,retained,Fundamental supermode selection in a semiconductor laser array,Version in the 31-task report (scientific revision unspecified),O7,C,L3,K4
+30,30,retained,Laser locking across multiple microring resonances,Version in the 31-task report (scientific revision unspecified),O7,C,L3,K4
+31,31,retained,Sideband competition in a one-dimensional semiconductor laser cavity,Version in the 31-task report (scientific revision unspecified),O7,C,L2,K4
+32,32,retained,Mode competition in an injection-driven open microlaser,Version in the 31-task report (scientific revision unspecified),O7,B,L2,K1
+33,33,retained,Multimode phase diffusion in an open two-slab laser,Version in the 31-task report (scientific revision unspecified),O7,B,L2,K3
+34,34,retained,Controlled mode switching in a microlaser,Controlled mode switching v3,O7,E,L2,K4
+35,35,added,Dual-ended mode locking and satellite pulse suppression,r481,O7,C,L3,K5
+36,36,retained,Coherent memory transfer with a fixed rank-one operator,November 23 revision calibrated to the authors’ baseline,O8,C,L2,K4
+37,37,retained,Kerr bistability near a bound state in the continuum of a dielectric grating,Version in the 31-task report (scientific revision unspecified),O8,B,L2,K1
+38,38,retained,Momentum bandgap in a photonic time crystal,Version in the 31-task report (scientific revision unspecified),O8,B,L1,K1
+39,39,retained,Second-harmonic generation in an open aperiodic cavity with double resonance and a cancellation control,Version in the 31-task report (scientific revision unspecified),O8,C,L2,K4
+40,40,added,Commissioning a frequency doubler with floating electrodes,v6 · s12,O8,C,L2,K4

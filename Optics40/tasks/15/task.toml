@@ -11,7 +11,7 @@ timeout_sec = 10800
 user = "65534"
 
 [environment]
-docker_image = "optics40-lab/15:r2-8f6e9551a1cd"
+docker_image = "optics40-lab/15:r2-877268ae210d"
 cpus = 8
 memory_mb = 16384
 gpus = 0

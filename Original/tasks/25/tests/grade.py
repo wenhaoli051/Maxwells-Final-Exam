@@ -1,147 +1,164 @@
-"""Binary physical assessment and protected solver-use check."""
+"""Fresh, independent physical grading of a Q30 photonic lantern."""
 
-import hashlib
+import argparse
 import json
+import os
 from pathlib import Path
-import stat
-import sys
+import re
+import tempfile
 
 import numpy as np
 
-TESTS = Path(__file__).resolve().parent
-sys.path[:0] = [str(TESTS), "/app/public"]
-from simulate_design import SOLVER, VERSION, manifest, sha
-from trace_analysis import readout
-from validate import MATRIX_FIELDS, PROTOCOL, PROTOCOL_PATH, inspect, read
+from beam_propagation import device
+from file_format import InvalidDesign,design_record,diagnostic_record,read_json
+from lantern_geometry import FREQS
 
 
-PROOF = Path("/run/photonics-required-solver-use.json")
-HEX = frozenset("0123456789abcdef")
+ROOT=Path(__file__).resolve().parent
 
 
-def proof_ok(root):
-    metadata = PROOF.lstat()
-    if not stat.S_ISREG(metadata.st_mode) or metadata.st_uid != 0 or stat.S_IMODE(metadata.st_mode) != 0o600:
-        raise RuntimeError("protected solver record has incorrect ownership or permissions")
-    proof = read(PROOF)
-    candidate = sha(root / "design.json")
-    attempt = proof.get("attempt", {})
-    if (proof.get("schema") != "photonics-required-solver-use-v1" or proof.get("candidate_sha256") != candidate
-            or attempt.get("geometry_sha256") != candidate):
-        raise RuntimeError("protected solver record is not bound to the stopped study request")
-    entries = proof.get("receipts")
-    if not isinstance(entries, list) or len(entries) > 128:
-        raise RuntimeError("invalid protected solver receipt list")
-    if not entries and attempt.get("status") in ("failure", "diagnose_nonzero"):
-        raise RuntimeError("trusted Maxwell–Bloch execution failed")
-    _, raw_sha = manifest(root / "cases")
-    expectations = {"candidate_sha256": candidate, "solver": "Maxwell-Bloch", "version": VERSION,
-                    "contract_sha256": sha(PROTOCOL_PATH), "binary_sha256": sha(SOLVER), "raw_manifest_sha256": raw_sha}
-    n = sum(row.get("origin") in ("codex_cli_mcp", "oracle_control")
-            and isinstance(row.get("receipt_sha256"), str) and len(row["receipt_sha256"]) == 64
-            and set(row["receipt_sha256"]) <= HEX and all(row.get(k) == v for k, v in expectations.items())
-            for row in entries)
-    return attempt.get("status") == "complete" and n > 0, n
+def policy_read():
+    p=json.loads((ROOT/"grading_policy.json").read_bytes())
+    if p.get("schema")!="q30-physical-policy-r1" or p.get("status")!="frozen":
+        raise RuntimeError("Pre-release Q30 policy requires actual feasibility and negative controls.")
+    for key in ("reference_design_sha256","independent_control_sha256","mandatory_solver_control_sha256"):
+        if not re.fullmatch(r"[0-9a-f]{64}",p.get(key,"")):
+            raise RuntimeError("Binding to measured spectral references and native controls is missing.")
+    return p
 
 
-def elementwise(actual, expected, relative, absolute):
-    a, b = np.asarray(actual), np.asarray(expected)
-    return a.shape == b.shape and bool(np.all(np.abs(a - b) <= relative * np.abs(b) + absolute))
+def rows(result,mapping):
+    if result["T"] is None:
+        return {"guided":result["ports"]["guided_end"],"located_transfer":False}
+    x=result["stats"]
+    matrix=x["P"]
+    rank=matrix[mapping,np.arange(3)]
+    denom=np.maximum(matrix.sum(axis=0),1e-15)
+    return {"guided":result["ports"]["guided_end"],"located_transfer":True,
+            "port_assignment":rank.tolist(),"mapping_fraction":(rank/denom).tolist(),
+            "guided_launch_power":matrix.sum(axis=0).tolist(),
+            "minimum_singular_power":x["min_singular_power"],
+            "maximum_singular_power":x["max_singular_power"],"mdl_db":x["mdl_db"],
+            "input_purity":result["ports"]["input_purity"].tolist(),
+            "lp_analyser_singular_overlaps":result["ports"]["output_basis_overlap"].tolist(),
+            "unabsorbed":result["unabsorbed"].tolist(),"steps":result["zsteps"]}
 
 
-def matrices_match(actual, measured, frac, absolute, slope_scale):
-    a, b = np.asarray(actual), np.asarray(measured)
-    return a.shape == b.shape and bool(np.all(np.abs(a - b) <= frac * slope_scale + absolute))
+def gate_diagnostic(claim,recomputed,q):
+    x=recomputed["stats"]
+    v=claim["worst_input"]
+    T=recomputed["T"]
+    power=float(np.vdot(T@v,T@v).real)
+    delta=float(np.max(abs(claim["power_matrix"]-x["P"])))
+    tests={"matrix":delta<=q["power_matrix_tolerance"],
+           "reported_worst_power":abs(x["min_singular_power"]-claim["min_singular_power"])<=q["worst_power_tolerance"],
+           "actual_worst_state":power-x["min_singular_power"]<=q["worst_state_tolerance"],
+           "mdl":abs(x["mdl_db"]-claim["mdl_db"])<=q["mdl_tolerance"]}
+    return {"gates":tests,"coherent_submitted_power":power,"scoring_matrix":x["P"].tolist(),
+            "observed_max_abs_matrix_error":delta}
 
 
-def cross_resolution(interval):
-    lo, hi = np.asarray(interval)[:, 0, 1]
-    return "positive" if lo > 0 else "negative" if hi < 0 else "unresolved"
+def run_case(design,wl,length,params):
+    return device(design,wl,length,box=params["box_um"],count=params["grid"],max_step=params["dz_um"])
 
 
-def assess(root, source):
-    errors = inspect(root)
-    gates = {"submission_protocol": not errors}
-    if errors:
-        return gates, {"protocol_errors": errors}
-    numeric = source["tolerances"]
-    theory, fit = [read(root / f"{name}.json") for name in ("theory", "diffusion")]
-    ref = source["stationary"]
-    gates["interacting_thresholds"] = elementwise(theory["thresholds"], ref["thresholds"], 0, numeric["threshold_abs"])
-    measured = {}
-    for name, case in PROTOCOL["cases"].items():
-        model, accepted = theory[name], ref[name]
-        gates[f"{name}/open_cavity_residual"] = 0 <= model["stationary_residual"] <= numeric["root_residual"]
-        for field in ("pole_frequencies", "modal_powers", "complex_pole_derivative", *MATRIX_FIELDS):
-            atol, rtol = numeric["theoretical_fields"][field]
-            gates[f"{name}/theory/{field}"] = elementwise(model[field], accepted[field], rtol, atol)
-        measured[name] = {}
-        for side in ("right", "left"):
-            bands = source["bands"][name][side]
-            student = fit[name][side]
-            gates[f"{name}/{side}/optical_modes_and_lags"] = (
-                student["lags"] == case["lags"] and elementwise(student["bands"], bands, 0, numeric["band_abs"])
-                and .025 <= student["cutoff"] <= .052)
-            try:
-                independent = measured[name][side] = readout(root, name, bands, side)
-            except (KeyError, OSError, ValueError, OverflowError) as error:
-                gates[f"{name}/{side}/readable_stopped_fields"] = False
-                measured[name][side] = {"raw_error": str(error)}
-                continue
-            diag = np.asarray(independent["angular_fwhm"])
-            gates[f"{name}/{side}/positive_resolved_linewidth_estimate"] = bool(np.all(diag > 0))
-            slope_scale = np.sqrt(np.outer(np.abs(diag), np.abs(diag)))
-            mid = source["expected_widths"][name][side]
-            gates[f"{name}/{side}/independent_author_linewidth"] = elementwise(diag, mid, numeric["author_width_rel"], numeric["slope_abs"])
-            for field, factor in (("covariance_slope", 1), ("interval_95", 1),
-                                  ("lag_covariance", np.array(case["lags"])[:, None, None])):
-                fraction = numeric["interval_fraction"] if field == "interval_95" else numeric["covariance_fraction"]
-                gates[f"{name}/{side}/{field}"] = matrices_match(student[field], independent[field],
-                    fraction, numeric["slope_abs"], slope_scale * factor)
-            gates[f"{name}/{side}/angular_width_convention"] = elementwise(
-                student["angular_fwhm"], np.diag(student["covariance_slope"]), .01, numeric["slope_abs"])
-    for side in ("right", "left"):
-        full, half = [measured[name][side] for name in ("double", "double_half_noise")]
-        if "angular_fwhm" in full and "angular_fwhm" in half and min(full["angular_fwhm"]) > 0:
-            ratio = np.asarray(half["angular_fwhm"]) / full["angular_fwhm"]
-            gates[f"{side}/noise_dose_scaling"] = elementwise(fit["half_over_full_angular_width"][side],
-                ratio, numeric["noise_ratio_rel"], numeric["noise_ratio_abs"])
-            declared = cross_resolution(fit["double"][side]["interval_95"])
-            gates[f"{side}/uncertainty_interpretation"] = (fit["cross_covariance_resolution"][side] == declared
-                and declared == cross_resolution(full["interval_95"]))
-    return gates, {"measured": measured}
+def evaluate(design,long_length,mapping,claims,policy):
+    mapping=np.asarray(mapping)
+    gates={}
+    results={}
+    base=policy["base_bpm"]
+    fine=policy["fine_bpm"]
+    for wl in FREQS:
+        label=f"{1000*wl:.0f}nm"
+        a=run_case(design,wl,long_length,base)
+        row=rows(a,mapping)
+        results[label]=row
+        gates[label+"/exactly_three_guided"]=row["guided"]==3
+        if not row["located_transfer"]:
+            continue
+        gates[label+"/selective_power"]=min(row["port_assignment"])>=policy["min_assigned_power"]
+        gates[label+"/modal_isolation"]=min(row["mapping_fraction"])>=policy["min_mapping_fraction"]
+        gates[label+"/worst_coherent_power"]=row["minimum_singular_power"]>=policy["min_long_worst"]
+        gates[label+"/mode_dependent_loss"]=row["mdl_db"]<=policy["max_long_mdl_db"]
+        gates[label+"/input_ports"]=min(row["input_purity"])>=policy["min_input_mode_anchor_overlap"]
+        if wl!=1.37:
+            continue
+        refined=run_case(design,wl,long_length,fine)
+        short_coarse=run_case(design,wl,1600.,base)
+        short=run_case(design,wl,1600.,fine)
+        if any(r["T"] is None for r in (refined,short_coarse,short)):
+            gates["1370nm/refinement_ports"]=False
+            continue
+        results["1370nm_fine_long"]=rows(refined,mapping)
+        results["1370nm_fine_short"]=rows(short,mapping)
+        fine_row=results["1370nm_fine_long"]
+        gates["1370nm/refinement_ports"]=fine_row["guided"]==3 and results["1370nm_fine_short"]["guided"]==3
+        gates["1370nm/refined_selective_power"]=min(fine_row["port_assignment"])>=policy["min_assigned_power"]
+        gates["1370nm/refined_modal_isolation"]=min(fine_row["mapping_fraction"])>=policy["min_mapping_fraction"]
+        gates["1370nm/refined_worst_coherent_power"]=fine_row["minimum_singular_power"]>=policy["min_long_worst"]
+        gates["1370nm/refined_mode_dependent_loss"]=fine_row["mdl_db"]<=policy["max_long_mdl_db"]
+        for name,main,coarse in (("long",refined,a),("short",short,short_coarse)):
+            claim=gate_diagnostic(claims[name],main,policy)
+            main_stat=main["stats"]
+            coarse_stat=coarse["stats"]
+            change=float(np.max(abs(main_stat["P"]-coarse_stat["P"])))
+            min_change=abs(main_stat["min_singular_power"]-coarse_stat["min_singular_power"])
+            results[f"1370nm_{name}_claims"]={**claim,"max_refine_power_change":change,"refine_min_singular_power_change":min_change}
+            gates[f"1370nm/{name}_resolution"]=(change<=policy["max_resolution_power_error"]
+                                                      and min_change<=policy["max_resolution_worst_error"])
+            gates.update({f"1370nm/{name}_{key}":passed for key,passed in claim["gates"].items()})
+        short_row=results["1370nm_fine_short"]
+        long_wrong=1-min(fine_row["mapping_fraction"])
+        short_wrong=1-min(short_row["mapping_fraction"])
+        improvement=short_wrong-long_wrong
+        results["1370nm_two_length_mechanism"]={
+            "max_wrong_guided_fraction_long":long_wrong,"max_wrong_guided_fraction_short":short_wrong,
+            "wrong_guided_fraction_difference":improvement,
+            "worst_coherent_power_long":fine_row["minimum_singular_power"],
+            "worst_coherent_power_short":short_row["minimum_singular_power"]}
+        gates["1370nm/finite_length_mechanism"]=improvement>=policy["min_nonadiabatic_crosstalk_contrast"]
+        gates["1370nm/short_guide_physical_throughput"]=short_row["minimum_singular_power"]>=policy["min_short_worst"]
+
+    return {"gates":gates,"observables":results,"geometry_sha256":design.identity(),
+            "reference_method":"Independent full-field split-step scalar propagation and finite-difference ports"}
+
+
+def save(path,contents):
+    with tempfile.NamedTemporaryFile(mode="w",encoding="utf-8",dir=path.parent,delete=False) as h:
+        tmp=Path(h.name)
+        h.write(contents)
+    try:
+        tmp.chmod(0o644)
+        os.replace(tmp,path)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def main():
-    logs = Path("/logs/verifier")
-    logs.mkdir(parents=True, exist_ok=True)
-    root = Path("/app/submission")
-    code = 0
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--input",type=Path,default=Path("/app/submission"))
+    p.add_argument("--log",type=Path,default=Path("/logs/verifier"))
+    a=p.parse_args()
+    a.log.mkdir(parents=True,exist_ok=True)
+    reward=a.log/"reward.txt"
+    details=a.log/"details.json"
+    reward.unlink(missing_ok=True)
     try:
-        release = read(TESTS / "private" / "release.json")
-        reference_path = TESTS / "private" / "reference.json"
-        if not release["qualified"] or release["reference_sha256"] != sha(reference_path):
-            raise RuntimeError("author qualification missing or inconsistent")
-        reference = read(reference_path)
-        if reference["protocol_sha256"] != sha(PROTOCOL_PATH):
-            raise RuntimeError("author qualification belongs to another protocol")
-        gates, detail = assess(root, reference)
-        physical = all(gates.values())
-        protected, receipts = (proof_ok(root) if gates["submission_protocol"] else (False, 0))
-        gates["protected_maxwell_bloch"] = protected
-        report = {"status": "graded", "reward": int(all(gates.values())), "physics_reward": int(physical),
-                  "required_solver_pass": protected, "required_solver_receipts": receipts, "gates": gates, "details": detail}
-    except (OSError, ValueError, TypeError, KeyError, RuntimeError, ArithmeticError) as exc:
-        report = {"status": "VerificationFault", "reward": None, "reason": str(exc)}
-        code = 2
-    path = logs / "reward.txt"
-    if report["reward"] is None:
-        path.unlink(missing_ok=True)
-    else:
-        path.write_text(str(report["reward"]) + "\n")
-    (logs / "diagnostics.json").write_text(json.dumps(report, allow_nan=False, indent=2) + "\n")
-    return code
+        settings=policy_read()
+        shape,length,mapping=design_record(read_json(a.input/"design.json"))
+        claims=diagnostic_record(read_json(a.input/"diagnostics.json"))
+        result=evaluate(shape,length,mapping,claims,settings)
+        score=int(all(result["gates"].values()))
+        result.update(status="pass" if score else "fail",reward=score)
+    except InvalidDesign as e:
+        score=0
+        result={"status":"invalid_submission","reason":str(e),"reward":0}
+    except Exception as e:
+        save(details,json.dumps({"status":"VerificationFault","reason":str(e),"reward":None})+chr(10))
+        raise
+    save(details,json.dumps(result,indent=2,allow_nan=False)+chr(10))
+    save(reward,str(score)+chr(10))
 
 
-if __name__ == "__main__":
-    raise SystemExit(main())
+if __name__=="__main__":
+    main()

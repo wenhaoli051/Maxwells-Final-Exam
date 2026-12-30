@@ -8,14 +8,14 @@ These 40 research tasks cover eight areas of optics. Participants build models, 
 
 ## Start with one task
 
-[Task 19, the mode-selective photonic lantern](tasks/19/instruction.md), asks how a device handles several input modes, coherent superpositions and a shorter taper. You can build your model in the NGSolve environment and export your submission.
+[Task 25, the mode-selective photonic lantern](tasks/25/instruction.md), asks how a device handles several input modes, coherent superpositions and a shorter taper. You can build your model in the NGSolve environment and export your submission.
 
 On a Linux x86_64 host with Harbor installed, place the matching scientific runtime archive `Optics40_Public_Runtime_R2.tar` one directory above the repository. Run the following commands from `Optics40/`.
 
 ~~~bash
 python3.12 -B install.py ../../Optics40_Public_Runtime_R2.tar
-python3.12 -B lab.py smoke 19
-python3.12 -B lab.py demo 19 --out ../optics40-trials
+python3.12 -B lab.py smoke 25
+python3.12 -B lab.py demo 25 --out ../optics40-trials
 ~~~
 
 The last command runs a small numerical example inside an isolated Harbor container, saves the sample files and checks the archive. None of these commands calls a model. The [run guide](RUN.md) also covers batch checks, running your own program and connecting an existing Harbor agent.

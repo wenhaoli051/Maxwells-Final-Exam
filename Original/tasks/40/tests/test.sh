@@ -1,7 +1,8 @@
-#!/bin/bash
+#!/bin/sh
 set -eu
-cd /tests
+umask 077
 mkdir -p /logs/verifier
-ln -s /app/public public
-export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
-/opt/em-suite/fem/bin/python3 -I /tests/judge.py check.py
+chmod 0700 /logs/verifier
+python -I -B /tests/replay.py
+chmod 0644 /logs/verifier/reward.txt /logs/verifier/report.json
+chmod 0755 /logs/verifier
