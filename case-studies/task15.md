@@ -6,11 +6,11 @@ The agent designs a 50 mm, f/5.6 objective with three air-spaced glass elements.
 
 **Only GPT-6.2 Astra passed the full task.** Its lens ranked fourth in nominal contrast and first in the tolerance test. The nominal leader, Claude Fable 5.2, ranked third in the tolerance test.
 
-![Plate III. Lines trace eight lens designs between the nominal and tolerance rankings. Fifteen of twenty-eight pairs swap order.](../assets/plates/task15_lens.png)
+![Plate VIII. Lines trace eight lens designs between the nominal and tolerance rankings. Fifteen of twenty-eight pairs swap order.](../assets/plates/task15_lens.png)
 
 ## Reading the plates
 
-Each line in Plate III connects the same lens across two tests. Vertical position gives rank. Eight of ten attempts had comparable values for both tests. The remaining two still count toward the formal pass rate.
+Each line in Plate VIII connects the same lens across two tests. Vertical position gives rank. Eight of ten attempts had comparable values for both tests. The remaining two still count toward the formal pass rate.
 
 The modulation transfer function (MTF) measures how much contrast the lens preserves at a specified spatial frequency. At 20 line pairs per millimeter, a repeating pattern has a 50 µm period. Higher MTF means more contrast reaches the sensor.
 

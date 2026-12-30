@@ -4,13 +4,13 @@
 
 The task asks for a photonic crystal that suppresses uniform illumination and emphasizes edges in any direction. The agent must also predict how its resonances change with the angle of illumination and provide the complex optical field produced by the design.
 
-![Plate VII. A smooth disk, a schematic slab and a quadratic response lead to the ideal edge signal. The profiles locate the two disk boundaries.](../assets/plates/task14_edges.png)
-
-In a uniform region the Laplacian vanishes. At a sharp change it becomes large. Plate VII shows the magnitude of the analytic Laplacian of a smooth disk. Each profile is normalized to its own maximum. The grader uses the full vector field of the submitted design.
-
 **No system passed.** Claude Fable 5.2, Claude Opus 5.5 and Kimi K3.1 Pro each met 19 of the 20 required checks. Two missed the band test. The third produced too little edge signal.
 
-![Plate II. Four groups of checks for ten systems. Three systems met 19 checks. Astra passed the image error test and exceeded the field and band error limits.](../assets/plates/task14_filter.png)
+![Plate V. Four groups of checks for ten systems. Three systems met 19 checks. Astra passed the image error test and exceeded the field and band error limits.](../assets/plates/task14_filter.png)
+
+![Plate VI. A smooth disk, a schematic slab and a quadratic response lead to the ideal edge signal. The profiles locate the two disk boundaries.](../assets/plates/task14_edges.png)
+
+In a uniform region the Laplacian vanishes. At a sharp change it becomes large. Plate VI shows the magnitude of the analytic Laplacian of a smooth disk. Each profile is normalized to its own maximum. The grader uses the full vector field of the submitted design.
 
 ## What the checks measure
 
@@ -40,11 +40,11 @@ Astra met **17 of 20** checks. The independently computed field differed from th
 
 HWHM means half width at half maximum. The table shows selected diagnostics from the complete check set.
 
-![Plate VIII. Transmission matrix error relative to order 8 and the saved electric fields at orders 1 and 8, with the magnitude of their complex difference.](../assets/plates/task14_convergence.png)
+![Plate VII. Transmission matrix error relative to order 8 and the saved electric fields at orders 1 and 8, with the magnitude of their complex difference.](../assets/plates/task14_convergence.png)
 
 Rigorous coupled-wave analysis (RCWA) approximates a periodic structure using a finite set of spatial harmonics. Increasing the truncation order m retains more harmonics. Astra explored orders 1 through 8, yet the submitted bands and vector field still used order 1. At order 7 the transmission matrix was within 0.36% of the order-8 matrix. The last point is zero by construction because order 8 serves as the comparator.
 
-The right side of Plate VIII compares two fields saved by Astra. Red shows the magnitude of their complex difference. The **38.1%** grading error comes from comparing the submitted field with the grader’s independent calculation.
+The right side of Plate VII compares two fields saved by Astra. Red shows the magnitude of their complex difference. The **38.1%** grading error comes from comparing the submitted field with the grader’s independent calculation.
 
 When increasing resolution, recompute every dependent quantity and check that the saved bands and image describe the same device.
 

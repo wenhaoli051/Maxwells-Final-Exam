@@ -4,14 +4,14 @@
 
 ## Illustrated plates
 
-The [nine plates](../assets/plates) in the overview and case studies are high-resolution PNG illustrations. The numerical checks below use compact SVG charts generated from the released tables. Regenerating the charts leaves the illustrated plates intact.
+The [nine plates](../assets/plates) follow the reading order of the [analysis](../README.md#analysis) and [case studies](../README.md#case-studies), including the expandable figures. Each plate is a high-resolution PNG. The numerical checks below use compact SVG charts generated from the released tables. Regenerating the charts leaves the illustrated plates intact.
 
 | Plates | How to read them |
 | --- | --- |
-| [I · Fiber](../assets/plates/task22_fiber.png) | The air-hole outlines follow the submitted design. The slice thickness is illustrative. The field maps show energy density on a shared logarithmic scale. The [two controls](../case-studies/task22.md) compare different quantities. |
-| [II · Filter](../assets/plates/task14_filter.png) · [VII · Principle](../assets/plates/task14_edges.png) · [VIII · Resolution](../assets/plates/task14_convergence.png) | The ideal edge response, the two saved vector fields and the independent grading calculation answer separate questions. See the [filter study](../case-studies/task14.md). |
-| [III · Lenses](../assets/plates/task15_lens.png) · [IX · Contrast](../assets/plates/task15_contrast.png) | The instrument and ray paths are illustrative. The MTF measurements compare nominal and worst-case performance. Only the Task 15 row in the cross-task comparison can be reconstructed from the [lens table](figure_data/task15.csv). |
-| [IV · Domains](../assets/plates/domain_performance.png) · [V · Verification](../assets/plates/verification_failures.png) · [VI · Resources](../assets/plates/resource_efficiency.png) | The task and trial tables give the pass counts, timing and token use. The [failure table](figure_data/failures.csv) gives aggregate causes. Plate V also shows their per-model breakdown from the scientific review. |
+| [I · Domains](../assets/plates/domain_performance.png) · [II · Verification](../assets/plates/verification_failures.png) · [III · Resources](../assets/plates/resource_efficiency.png) | The task and trial tables give the pass counts, timing and token use. The [failure table](figure_data/failures.csv) gives aggregate causes. Plate II also shows their per-model breakdown from the scientific review. |
+| [IV · Fiber](../assets/plates/task22_fiber.png) | The air-hole outlines follow the submitted design. The slice thickness is illustrative. The field maps show energy density on a shared logarithmic scale. The [two controls](../case-studies/task22.md) compare different quantities. |
+| [V · Filter](../assets/plates/task14_filter.png) · [VI · Principle](../assets/plates/task14_edges.png) · [VII · Resolution](../assets/plates/task14_convergence.png) | The ideal edge response, the two saved vector fields and the independent grading calculation answer separate questions. See the [filter study](../case-studies/task14.md). |
+| [VIII · Lenses](../assets/plates/task15_lens.png) · [IX · Contrast](../assets/plates/task15_contrast.png) | The instrument and ray paths are illustrative. The MTF measurements compare nominal and worst-case performance. Only the Task 15 row in the cross-task comparison can be reconstructed from the [lens table](figure_data/task15.csv). |
 
 The [case archives](../examples/README.md) include the selected designs, saved fields and additional measurements. They are optional for the checks below.
 

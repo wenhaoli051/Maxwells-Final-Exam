@@ -63,19 +63,19 @@ Pilot runs informed task selection and revision. With one result per model and t
 
 Across the ten systems, pooled pass rates ranged from **5/50 in imaging (10%)** to **21/70 in fibers (30%)**. The strongest domain varied by model. For example, Claude Opus 5.5 passed all four optical-field tasks and one of the seven fiber tasks.
 
-![Plate IV. Model pass counts across eight optical domains. Each tick represents one task. Long ticks indicate passes, and red highlights the highest counts in each column.](assets/plates/domain_performance.png)
+![Plate I. Model pass counts across eight optical domains. Each tick represents one task. Long ticks indicate passes, and red highlights the highest counts in each column.](assets/plates/domain_performance.png)
 
 ### What happened after a design met its main target?
 
 Of 167 attempts that met the main optical target, **87 passed** and **80 failed a further check (47.9%)**. The review attributed 36 of those 80 failures to physical inconsistencies, 27 to unverified simulations and 17 to convergence or robustness issues.
 
-![Plate V. The top row follows 400 attempts through the primary target and further checks. Below, each symbol represents one failure, grouped by model and primary cause.](assets/plates/verification_failures.png)
+![Plate II. The top row follows 400 attempts through the primary target and further checks. Below, each symbol represents one failure, grouped by model and primary cause.](assets/plates/verification_failures.png)
 
 ### How much time and computation did the attempts use?
 
 Astra’s median solve took **34.1 minutes** and Fable’s **146.8 minutes**. The comparison includes all 40 attempts per system. Solve time includes tool calls and excludes setup and grading.
 
-![Plate VI. Recorded tokens on a logarithmic scale, solve time in minutes and pass rate. Lines span the middle half of observations. Open squares show median end-to-end time.](assets/plates/resource_efficiency.png)
+![Plate III. Recorded tokens on a logarithmic scale, solve time in minutes and pass rate. Lines span the middle half of observations. Open squares show median end-to-end time.](assets/plates/resource_efficiency.png)
 
 Eight trials carry usage flags. Token totals include known input and output usage, with cached input and reasoning output counted once. [Inspect the figure data and calculations](analysis/README.md).
 
@@ -89,53 +89,53 @@ Three designs illustrate what the graders check. A fiber confines light across s
 
 Can a pattern of air holes trap light inside silica? Astra’s design was the only one to pass all 13 checks. The modulation of its **451 air holes** makes one full turn around the core. The localized mode falls inside a frequency gap shared by all eight sampled phases.
 
-![Plate I. Astra’s 451-hole fiber and a detail of its core. The mode lies at 1.73782 in the common gap. Two controls compare the radial profile and the phase winding.](assets/plates/task22_fiber.png)
+![Plate IV. Astra’s 451-hole fiber and a detail of its core. The mode lies at 1.73782 in the common gap. Two controls compare the radial profile and the phase winding.](assets/plates/task22_fiber.png)
 
 Two controls isolate different effects. Changing the radial profile made the field decay **9.2 times as fast**. In a separate comparison at a single instant, the original design retained **22.3 times as much core energy** as the design without phase winding.
 
-[Read the fiber study](case-studies/task22.md) · [Open Task 22](Optics40/tasks/22/instruction.md) · [View Plate I](assets/plates/task22_fiber.png)
+[Read the fiber study](case-studies/task22.md) · [Open Task 22](Optics40/tasks/22/instruction.md) · [View Plate IV](assets/plates/task22_fiber.png)
 
 ### 14. Edge detection
 
 A photonic crystal had to suppress uniform illumination and highlight edges. The grader’s calculation for Astra’s design came within **5.5%** of the ideal image. But the electric field Astra submitted differed from that calculation by **38.1%**, well above the **10%** limit.
 
-![Plate II. The two-layer filter, four measurements from Astra and the checks for all ten systems. Three systems met 19 of 20 checks. None passed all 20.](assets/plates/task14_filter.png)
+![Plate V. The two-layer filter, four measurements from Astra and the checks for all ten systems. Three systems met 19 of 20 checks. None passed all 20.](assets/plates/task14_filter.png)
 
 Three systems missed just one check. Fable and Kimi missed the resonance prediction. Opus predicted the resonances accurately but produced too little edge contrast.
 
 <details>
-<summary><strong>Plates VII–VIII · How the filter works and why numerical resolution matters</strong></summary>
+<summary><strong>Plates VI–VII · How the filter works and why numerical resolution matters</strong></summary>
 
-The ideal filter suppresses slowly varying regions. A line through the test disk shows where the output peaks around its boundaries.
+Plate VI shows how the ideal filter suppresses slowly varying regions. A cross section through the disk shows a pair of peaks around each edge.
 
-![Plate VII. The input disk, patterned slab, quadratic response and ideal edge magnitude. Cross sections show how the disk boundaries produce peaks.](assets/plates/task14_edges.png)
+![Plate VI. The input disk, patterned slab, quadratic response and ideal edge magnitude. Cross sections show how the disk boundaries produce peaks.](assets/plates/task14_edges.png)
 
-Astra saved fields at several truncation orders but submitted the order-1 field. The left plot compares each transmission matrix with order 8. The maps on the right compare two fields saved by Astra. The grader measured the **38.1%** discrepancy in a separate, independent calculation.
+Astra saved fields at several truncation orders but submitted the order-1 field. In Plate VII, the left plot compares each transmission matrix with the order-8 matrix. The maps on the right compare two fields saved by Astra. The grader measured the **38.1%** discrepancy in a separate, independent calculation.
 
-![Plate VIII. Transmission matrix error relative to order 8 falls from 44.6% at order 1 to 0.36% at order 7. The maps show the two saved fields and the magnitude of their complex difference.](assets/plates/task14_convergence.png)
+![Plate VII. Transmission matrix error relative to order 8 falls from 44.6% at order 1 to 0.36% at order 7. The maps show the two saved fields and the magnitude of their complex difference.](assets/plates/task14_convergence.png)
 
 </details>
 
-[Read the filter study](case-studies/task14.md) · [Open Task 14](Optics40/tasks/14/instruction.md) · [View Plate II](assets/plates/task14_filter.png)
+[Read the filter study](case-studies/task14.md) · [Open Task 14](Optics40/tasks/14/instruction.md) · [View Plate V](assets/plates/task14_filter.png)
 
 ### 15. Lens tolerances
 
 Which lens holds its contrast after assembly? At 20 line pairs per millimeter, Astra’s triplet rose **from fourth to first** when ranked by its worst result across four perturbations. Fable’s fell from first to third. Among eight comparable designs, **15 of 28 pairs** changed order.
 
-![Plate III. A schematic optical bench and the rankings of eight triplet lenses. Lines connect each design’s nominal and worst-case contrast. The lower panel compares reversals across six tasks.](assets/plates/task15_lens.png)
+![Plate VIII. A schematic optical bench and the rankings of eight triplet lenses. Lines connect each design’s nominal and worst-case contrast. The lower panel compares reversals across six tasks.](assets/plates/task15_lens.png)
 
 The detector stayed fixed. The two tests sampled different field positions and pupil grids, so a rise in rank alone cannot establish that a manufacturing error improved a lens. Fable met the optical limits, but its final prescription lacked a matching Optiland run record.
 
 <details>
 <summary><strong>Plate IX · Compare the two lenses at the same detector plane</strong></summary>
 
-The stripes illustrate the measured modulation transfer function (MTF). Higher MTF means more contrast reaches the sensor. Centering produced Fable’s lowest value, while a combination of errors produced Astra’s.
+The stripes in Plate IX illustrate the measured modulation transfer function (MTF). Higher MTF means more contrast reaches the sensor. Centering produced Fable’s lowest value, while a combination of errors produced Astra’s.
 
 ![Plate IX. A ray diagram and sinusoidal patterns show how contrast changes. Fable’s MTF falls from 0.818 to 0.546 and Astra’s from 0.777 to 0.680.](assets/plates/task15_contrast.png)
 
 </details>
 
-[Read the lens study](case-studies/task15.md) · [Open Task 15](Optics40/tasks/15/instruction.md) · [View Plate III](assets/plates/task15_lens.png)
+[Read the lens study](case-studies/task15.md) · [Open Task 15](Optics40/tasks/15/instruction.md) · [View Plate VIII](assets/plates/task15_lens.png)
 
 > **Inspect the evidence.** The [case data guide](examples/README.md) covers four selected submissions, one each for Tasks 22 and 14 and two for Task 15. [Download the archives](https://github.com/wenhaoli051/Maxwells-Final-Exam/releases/tag/case-data-v1) separately and keep them outside blind evaluations.
 
