@@ -1,7 +1,7 @@
 ![Maxwell’s Final Exam — A benchmark for autonomous research in optics and photonics](docs/images/banner.png)
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2612.50918v1"><strong>Paper · arXiv:2612.50918</strong></a> &nbsp;·&nbsp;
+  <a href="https://arxiv.org/abs/2612.50918"><strong>Paper · arXiv:2612.50918</strong></a> &nbsp;·&nbsp;
   <a href="#benchmark-results">Results</a> &nbsp;·&nbsp;
   <a href="#benchmark-overview">Tasks</a> &nbsp;·&nbsp;
   <a href="#evaluation-protocol">Protocol</a> &nbsp;·&nbsp;
@@ -216,7 +216,7 @@ The first three checks recompute the [model](Optics40/results/by_model.csv), [ta
 
 ## Citation & License
 
-Wenhao Li, Yuang Pan, Jincheng Mi, Shuxing Yang, Junyao Wu, Hongsheng Chen, Jiaqi Cai, and Yihao Yang. [*Capabilities and limits of AI agents in optical research*](https://arxiv.org/abs/2612.50918v1). arXiv:2612.50918 [physics.optics] (2026).
+Wenhao Li, Yuang Pan, Jincheng Mi, Shuxing Yang, Junyao Wu, Hongsheng Chen, Jiaqi Cai, and Yihao Yang. [*Capabilities and limits of AI agents in optical research*](https://arxiv.org/abs/2612.50918). arXiv:2612.50918 [physics.optics] (2026).
 
 ```bibtex
 @misc{li2026capabilitieslimitsaiagents,
