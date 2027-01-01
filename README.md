@@ -1,6 +1,7 @@
 ![Maxwell’s Final Exam — A benchmark for autonomous research in optics and photonics](docs/images/banner.png)
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2612.50918v1"><strong>Paper · arXiv:2612.50918</strong></a> &nbsp;·&nbsp;
   <a href="#benchmark-results">Results</a> &nbsp;·&nbsp;
   <a href="#benchmark-overview">Tasks</a> &nbsp;·&nbsp;
   <a href="#evaluation-protocol">Protocol</a> &nbsp;·&nbsp;
@@ -214,6 +215,20 @@ The first three checks recompute the [model](Optics40/results/by_model.csv), [ta
 </details>
 
 ## Citation & License
+
+Wenhao Li, Yuang Pan, Jincheng Mi, Shuxing Yang, Junyao Wu, Hongsheng Chen, Jiaqi Cai, and Yihao Yang. [*Capabilities and limits of AI agents in optical research*](https://arxiv.org/abs/2612.50918v1). arXiv:2612.50918 [physics.optics] (2026).
+
+```bibtex
+@misc{li2026capabilitieslimitsaiagents,
+      title={Capabilities and limits of AI agents in optical research},
+      author={Wenhao Li and Yuang Pan and Jincheng Mi and Shuxing Yang and Junyao Wu and Hongsheng Chen and Jiaqi Cai and Yihao Yang},
+      year={2026},
+      eprint={2612.50918},
+      archivePrefix={arXiv},
+      primaryClass={physics.optics},
+      url={https://arxiv.org/abs/2612.50918},
+}
+```
 
 When citing [*Maxwell’s Final Exam*](https://github.com/wenhaoli051/Maxwells-Final-Exam), include the release tag or the commit you evaluated (`git rev-parse HEAD`).
 
